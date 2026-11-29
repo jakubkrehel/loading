@@ -27,7 +27,6 @@ const restrictedImports = {
   ],
 };
 
-// These pass a Base UI part through with no styles, so the caller styles them.
 const UNSTYLED_PRIMITIVES = [
   "DialogBackdrop",
   "DialogPopup",
