@@ -14,7 +14,7 @@ const FOCUS_RING =
 
 const TICKS = Array.from({ length: 9 }, (_, index) => index);
 
-export function SliderRow({
+export default function SliderRow({
   format,
   inverted = false,
   label,

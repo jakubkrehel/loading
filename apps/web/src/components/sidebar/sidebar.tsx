@@ -1,13 +1,12 @@
-import { ScrollArea } from "@base-ui/react/scroll-area";
-import { Credits } from "@/components/sidebar/credits";
-import { InterfacesCard } from "@/components/sidebar/interfaces-card";
-import { NavSections } from "@/components/sidebar/nav-sections";
-import { SidebarSearch } from "@/components/sidebar/sidebar-search";
-import { SocialLinks } from "@/components/sidebar/social-links";
+import Credits from "@/components/sidebar/credits";
+import InterfacesCard from "@/components/sidebar/interfaces-card";
+import NavSections from "@/components/sidebar/nav-sections";
+import SidebarSearch from "@/components/sidebar/sidebar-search";
+import SocialLinks from "@/components/sidebar/social-links";
 import { Logo } from "@/components/ui/logo";
-import { ScrollAreaScrollbar } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollAreaScrollbar } from "@/components/ui/scroll-area";
 
-export function Sidebar() {
+export default function Sidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-(--sidebar-width) flex-col gap-6 border-border border-r bg-background-subtle md:flex">
       <div className="px-6 pt-6 pb-2">

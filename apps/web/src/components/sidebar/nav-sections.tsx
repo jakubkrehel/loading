@@ -6,7 +6,7 @@ import { type NavLink, SPINNER_NAV, TOP_LEVEL_NAV } from "@/lib/navigation";
 
 const GROUPS: NavLink[][] = [TOP_LEVEL_NAV, SPINNER_NAV];
 
-export function NavSections() {
+export default function NavSections() {
   const pathname = usePathname();
 
   return (

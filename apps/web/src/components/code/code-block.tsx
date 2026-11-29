@@ -2,7 +2,7 @@ import type { CopyEvent } from "@/components/ui/copy-button";
 import { highlight } from "@/lib/highlight";
 import { CodeFrame, CodeFrameLine } from "./code-frame";
 
-export function CodeBlock({
+export default function CodeBlock({
   code,
   event,
 }: {

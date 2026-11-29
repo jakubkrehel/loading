@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { CopyButton, type CopyEvent } from "@/components/ui/copy-button";
+import CopyButton, { type CopyEvent } from "@/components/ui/copy-button";
 
 export function CodeFrameLine({ children }: { children: ReactNode }) {
   return <span data-line="">{children}</span>;

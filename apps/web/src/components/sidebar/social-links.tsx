@@ -1,7 +1,7 @@
 import { NavItem } from "@/components/ui/nav-item";
 import { SOCIAL_LINKS } from "@/lib/navigation";
 
-export function SocialLinks() {
+export default function SocialLinks() {
   return (
     <nav aria-label="Social" className="flex flex-col gap-0.5 px-4 pb-4">
       {SOCIAL_LINKS.map(({ href, icon: Icon, label }) => (

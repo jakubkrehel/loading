@@ -1,6 +1,6 @@
 import type { IconProps } from "./icon-base";
 
-export function MarkdownIcon(props: IconProps) {
+export default function MarkdownIcon(props: IconProps) {
   return (
     <svg
       aria-hidden="true"

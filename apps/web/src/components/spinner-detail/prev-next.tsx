@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Text } from "@/components/ui/text";
 import type { SpinnerItem } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
-import { PrevNextShortcut } from "./prev-next-shortcut";
+import PrevNextShortcut from "./prev-next-shortcut";
 
 const directions = {
   next: {
@@ -38,13 +38,13 @@ function PrevNextLink({
       href={item.href}
     >
       <Icon className="size-4 shrink-0 text-content-subtle transition-colors duration-200 ease-out hover-hover:group-hover:text-content" />
-      <span className={cn("flex min-w-0 flex-col", text)}>
-        <Text
-          as="span"
-          className="transition-colors duration-200 ease-out hover-hover:group-hover:text-content"
-          color="content-subtle"
-          size="sm"
-        >
+      <span
+        className={cn(
+          "flex min-w-0 flex-col text-content-subtle transition-colors duration-200 ease-out hover-hover:group-hover:text-content",
+          text
+        )}
+      >
+        <Text as="span" size="sm">
           {label}
         </Text>
         <Text
@@ -62,7 +62,7 @@ function PrevNextLink({
   );
 }
 
-export function PrevNext({
+export default function PrevNext({
   next,
   previous,
 }: {

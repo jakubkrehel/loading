@@ -24,7 +24,7 @@ const SIZES = {
   },
 };
 
-export function SegmentedControl<Value extends string | number>({
+export default function SegmentedControl<Value extends string | number>({
   disabled = false,
   label,
   onValueChange,

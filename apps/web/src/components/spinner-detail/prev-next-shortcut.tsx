@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useArrowStep } from "@/lib/keyboard";
 
-export function PrevNextShortcut({
+export default function PrevNextShortcut({
   next,
   previous,
 }: {

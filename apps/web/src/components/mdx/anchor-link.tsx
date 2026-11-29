@@ -1,8 +1,8 @@
 import { CheckCircledIcon, Link2Icon } from "@radix-ui/react-icons";
 import type { ReactNode } from "react";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
+import AnimatedIcon from "@/components/ui/animated-icon";
 
-export function AnchorLink({
+export default function AnchorLink({
   children,
   copied,
   id,

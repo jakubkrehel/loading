@@ -1,10 +1,10 @@
 "use client";
 
-import { CodeBlock } from "@/components/code/code-block";
+import CodeBlock from "@/components/code/code-block";
 import { initialCustomization, snippet } from "@/lib/customization";
 import { useCustomization } from "./spinner-customization";
 
-export function LiveSnippet() {
+export default function LiveSnippet() {
   const { customization, item } = useCustomization();
   const code = snippet(item, customization);
 

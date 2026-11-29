@@ -1,18 +1,25 @@
 "use client";
 
-import { Dialog } from "@base-ui/react/dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { InterfacesCard } from "@/components/sidebar/interfaces-card";
-import { IconButton } from "@/components/ui/icon-button";
+import InterfacesCard from "@/components/sidebar/interfaces-card";
+import {
+  Dialog,
+  DialogClose,
+  DialogPopup,
+  DialogPortal,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import IconButton from "@/components/ui/icon-button";
 import { Logo } from "@/components/ui/logo";
-import { NavigationMobileIcon } from "@/components/ui/navigation-mobile-icon";
+import NavigationMobileIcon from "@/components/ui/navigation-mobile-icon";
 import { Text } from "@/components/ui/text";
 import { NAV_ITEMS, SOCIAL_LINKS } from "@/lib/navigation";
 import { useBreakpointChange } from "@/lib/use-breakpoint-change";
 
-export function MobileNav() {
+export default function MobileNav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const [openedAt, setOpenedAt] = useState(pathname);
@@ -24,10 +31,10 @@ export function MobileNav() {
   useBreakpointChange(() => setOpen(false));
 
   return (
-    <Dialog.Root onOpenChange={setOpen} open={open}>
+    <Dialog onOpenChange={setOpen} open={open}>
       <header className="flex h-16 items-center justify-between gap-2 px-5 sm:px-6 md:hidden">
         <Logo />
-        <Dialog.Trigger
+        <DialogTrigger
           render={
             <IconButton
               aria-label="Open navigation"
@@ -41,13 +48,13 @@ export function MobileNav() {
         />
       </header>
 
-      <Dialog.Portal keepMounted>
-        <Dialog.Popup className="fixed inset-0 z-50 flex flex-col bg-surface px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-hidden transition-opacity duration-100 ease-out data-closed:opacity-0 data-starting-style:opacity-0 sm:px-6">
-          <Dialog.Title className="sr-only">Site navigation</Dialog.Title>
+      <DialogPortal keepMounted>
+        <DialogPopup className="fixed inset-0 z-50 flex flex-col bg-surface px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-hidden transition-opacity duration-100 ease-out data-closed:opacity-0 data-starting-style:opacity-0 sm:px-6">
+          <DialogTitle className="sr-only">Site navigation</DialogTitle>
 
           <div className="flex h-16 shrink-0 items-center justify-between">
             <Logo />
-            <Dialog.Close
+            <DialogClose
               render={
                 <IconButton
                   aria-label="Close navigation"
@@ -66,7 +73,7 @@ export function MobileNav() {
               <ul className="flex flex-col">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.href}>
-                    <Dialog.Close
+                    <DialogClose
                       nativeButton={false}
                       render={
                         <Text
@@ -112,8 +119,8 @@ export function MobileNav() {
               </ul>
             </div>
           </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+        </DialogPopup>
+      </DialogPortal>
+    </Dialog>
   );
 }

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { Heading } from "@/components/ui/heading";
+import Heading from "@/components/ui/heading";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
-export function PageHeader({
+export default function PageHeader({
   className,
   description,
   eyebrow,

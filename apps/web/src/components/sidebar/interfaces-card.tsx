@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 const INTERFACES_URL = "https://interfaces.dev/?utm_source=loading.dev";
 
-export function InterfacesCard({ className }: { className?: string }) {
+export default function InterfacesCard({ className }: { className?: string }) {
   return (
     <a
       className={cn(
@@ -36,7 +36,7 @@ export function InterfacesCard({ className }: { className?: string }) {
       </span>
       <Text
         as="span"
-        className="block px-2 pt-2 pb-1"
+        className="mx-2 mt-2 mb-1 block"
         color="content-subtle"
         size="sm"
       >

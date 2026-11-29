@@ -8,20 +8,21 @@ import {
 } from "@radix-ui/react-icons";
 import { SPINNER_MOTION, SPINNERS } from "loading-dev";
 import { type ReactNode, useRef, useState } from "react";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
-import { IconButton } from "@/components/ui/icon-button";
+import AnimatedIcon from "@/components/ui/animated-icon";
+import IconButton from "@/components/ui/icon-button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import UnstyledButton from "@/components/ui/unstyled-button";
 import type { ElementProps } from "@/lib/code";
 import { PREVIEW_SECTION_ID } from "@/lib/constants";
 import { customizationProps } from "@/lib/customization";
 import { usePlaybackRate } from "@/lib/use-playback-rate";
 import { cn } from "@/lib/utils";
-import { ContextStage } from "./context-stage";
-import { CustomizePanel } from "./customize-panel";
+import ContextStage from "./context-stage";
+import CustomizePanel from "./customize-panel";
 import { useCustomization } from "./spinner-customization";
 
 const CUSTOMIZE_PANEL_ID = "customize-panel";
@@ -39,13 +40,12 @@ function DrawerHandle({
     <Tooltip trackCursorAxis="y">
       <TooltipTrigger
         render={
-          <button
+          <UnstyledButton
             aria-controls={CUSTOMIZE_PANEL_ID}
             aria-expanded={open}
             aria-label={label}
             className="relative z-10 -mr-1 -ml-5 hidden h-full w-9 shrink-0 cursor-pointer items-center justify-end pr-1.5 text-content-subtle transition-colors duration-200 ease-out hover-hover:hover:text-content sm:flex"
             onClick={onToggle}
-            type="button"
           >
             <ChevronLeftIcon
               className={cn(
@@ -53,7 +53,7 @@ function DrawerHandle({
                 open ? "rotate-180" : "rotate-0"
               )}
             />
-          </button>
+          </UnstyledButton>
         }
       />
       <TooltipContent side="left">{label}</TooltipContent>
@@ -81,7 +81,7 @@ function CustomizeDrawer({
   );
 }
 
-export function SpinnerPreview() {
+export default function SpinnerPreview() {
   const [customizeOpen, setCustomizeOpen] = useState(true);
   const [inContext, setInContext] = useState(false);
   const { customization, item, paused, togglePaused } = useCustomization();
@@ -152,8 +152,8 @@ export function SpinnerPreview() {
             <TooltipTrigger
               render={
                 <IconButton
+                  active={inContext}
                   aria-label={contextLabel}
-                  className={cn(inContext && "bg-background text-content")}
                   onClick={() => setInContext((value) => !value)}
                   size="sm"
                   type="button"

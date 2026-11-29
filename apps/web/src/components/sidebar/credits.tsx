@@ -1,5 +1,5 @@
-import { Separator } from "@base-ui/react/separator";
 import Image from "next/image";
+import Separator from "@/components/ui/separator";
 import { Text } from "@/components/ui/text";
 import { BLOB_BASE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -32,10 +32,10 @@ function Nametag({
   );
 }
 
-export function Credits({ className }: { className?: string }) {
+export default function Credits({ className }: { className?: string }) {
   return (
     <div className={cn("flex flex-col gap-6 px-4 pb-4", className)}>
-      <Separator className="h-px bg-border" />
+      <Separator />
       <Text className="leading-relaxed" color="content-subtle" size="sm">
         Made with care by{" "}
         <Nametag

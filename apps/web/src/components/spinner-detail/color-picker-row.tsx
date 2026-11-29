@@ -15,14 +15,14 @@ import {
 import { Text } from "@/components/ui/text";
 import { useInheritedColor } from "@/lib/use-inherited-color";
 import { cn } from "@/lib/utils";
-import { PercentInput } from "./percent-input";
+import PercentInput from "./percent-input";
 
 const FIELD =
   "flex h-8 pointer-coarse:h-10 items-center gap-2 rounded-lg bg-popover-hovered px-2 has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-popover-content has-[input:focus-visible]:outline-offset-0";
 const FIELD_INPUT =
   "min-w-0 flex-1 bg-transparent font-paper-mono text-popover-content text-xs outline-none";
 
-export function ColorPickerRow({
+export default function ColorPickerRow({
   color,
   onChange,
   onOpacityChange,
@@ -47,7 +47,9 @@ export function ColorPickerRow({
       >
         <ControlLabel>Color</ControlLabel>
         <span className="flex items-center gap-2">
-          <ControlValue className="uppercase">{pickerColor}</ControlValue>
+          <ControlValue>
+            <span className="uppercase">{pickerColor}</span>
+          </ControlValue>
           <span
             aria-hidden="true"
             className="size-4 rounded-sm border border-border bg-current text-content"
@@ -60,7 +62,7 @@ export function ColorPickerRow({
         <PopoverContent
           align="end"
           aria-label="Choose a color"
-          className="flex flex-col gap-2 rounded-2xl p-2"
+          className="flex flex-col gap-2"
         >
           <HexColorPicker
             className="color-picker"

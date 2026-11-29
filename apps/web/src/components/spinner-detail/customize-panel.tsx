@@ -1,15 +1,15 @@
 "use client";
 
 import { ResetIcon } from "@radix-ui/react-icons";
-import { Button } from "@/components/ui/button";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { SliderRow } from "@/components/ui/slider-row";
+import Button from "@/components/ui/button";
+import SegmentedControl from "@/components/ui/segmented-control";
+import SliderRow from "@/components/ui/slider-row";
 import { SIZES } from "@/lib/customization";
 import { cn } from "@/lib/utils";
-import { ColorPickerRow } from "./color-picker-row";
+import ColorPickerRow from "./color-picker-row";
 import { useCustomization } from "./spinner-customization";
 
-export function CustomizePanel({
+export default function CustomizePanel({
   className,
   sizeDisabled,
 }: {

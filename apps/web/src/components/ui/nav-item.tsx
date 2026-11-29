@@ -32,9 +32,8 @@ export function NavItem({
   const { component: Component, props } = kinds[kind];
 
   return (
-    <Text
+    <Component
       aria-current={active ? "page" : undefined}
-      as={Component}
       className={cn(
         NAV_ROW,
         "h-8 gap-2",
@@ -43,12 +42,18 @@ export function NavItem({
           : "text-content-subtle hover-hover:hover:bg-background hover-hover:hover:text-content"
       )}
       href={href}
-      size="sm"
-      weight="semimedium"
       {...props}
     >
       {icon}
-      <span className="min-w-0 flex-1 truncate">{label}</span>
-    </Text>
+      <Text
+        as="span"
+        className="min-w-0 flex-1"
+        size="sm"
+        truncate
+        weight="semimedium"
+      >
+        {label}
+      </Text>
+    </Component>
   );
 }

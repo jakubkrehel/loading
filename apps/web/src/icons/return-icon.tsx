@@ -1,6 +1,6 @@
 import type { IconProps } from "./icon-base";
 
-export function ReturnIcon(props: IconProps) {
+export default function ReturnIcon(props: IconProps) {
   return (
     <svg
       aria-hidden="true"

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { interVariable, paperMono } from "./fonts";
 
-export function RootDocument({
+export default function RootDocument({
   children,
   className,
 }: {

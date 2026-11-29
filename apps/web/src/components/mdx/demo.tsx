@@ -1,11 +1,17 @@
 import { SPINNERS } from "loading-dev";
-import { CodeBlock } from "@/components/code/code-block";
-import { CodePanel } from "@/components/mdx/code-panel";
+import CodeBlock from "@/components/code/code-block";
+import CodePanel from "@/components/mdx/code-panel";
 import type { SpinnerItem } from "@/lib/catalog";
 import { DEMO_ROW } from "@/lib/code";
 import { demoCode, demoElements } from "@/lib/demos";
 
-export function Demo({ item, name }: { item: SpinnerItem; name: string }) {
+export default function Demo({
+  item,
+  name,
+}: {
+  item: SpinnerItem;
+  name: string;
+}) {
   const Spinner = SPINNERS[item.slug];
 
   return (

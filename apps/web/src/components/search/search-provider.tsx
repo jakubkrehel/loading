@@ -8,10 +8,10 @@ import {
   useState,
 } from "react";
 import { SearchContext } from "@/components/search/search-context";
-import { SearchDialog } from "@/components/search/search-dialog";
+import SearchDialog from "@/components/search/search-dialog";
 import { useGoToShortcut } from "@/lib/use-go-to-shortcut";
 
-export function SearchProvider({ children }: { children: ReactNode }) {
+export default function SearchProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const returnFocusRef = useRef<HTMLElement | null>(null);
 

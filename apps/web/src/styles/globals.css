@@ -28,6 +28,8 @@
     --color-content: oklch(0.191 0.002 106.586);
     --color-content-subtle: oklch(0.528 0.005 91.488);
 
+    --color-backdrop: oklch(0 0 0 / 0.1);
+
     --color-orange: oklch(0.651 0.2 38.329);
     --color-orange-subtle: oklch(0.651 0.2 38.329 / 0.102);
 
@@ -65,6 +67,8 @@
 
       --color-content: oklch(0.889 0.011 63.345);
       --color-content-subtle: oklch(0.696 0.008 61.399);
+
+      --color-backdrop: oklch(0 0 0 / 0.3);
 
       --shadow-custom: 0 0 0 1px oklch(1 0 0 / 0.1);
       --shadow-popover: none;
@@ -148,6 +152,7 @@
   --color-border: var(--color-border);
   --color-content: var(--color-content);
   --color-content-subtle: var(--color-content-subtle);
+  --color-backdrop: var(--color-backdrop);
   --color-orange: var(--color-orange);
   --color-orange-subtle: var(--color-orange-subtle);
   --shadow-custom: var(--shadow-custom);
@@ -160,6 +165,8 @@
 
 @theme {
   --font-weight-semimedium: 450;
+
+  --spacing-hairline: 0.5px;
 
   --text-2xs: 11px;
   --text-2xs--line-height: calc(16 / 11);
