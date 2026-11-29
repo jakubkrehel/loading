@@ -1,15 +1,20 @@
 "use client";
 
-import { Dialog } from "@base-ui/react/dialog";
-import { ScrollArea } from "@base-ui/react/scroll-area";
 import { CrossCircledIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { Command, useCommandState } from "cmdk";
 import { SPINNERS } from "loading-dev";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, type RefObject, useRef, useState } from "react";
-import { Kbd } from "@/components/ui/kbd";
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogPopup,
+  DialogPortal,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import Kbd from "@/components/ui/kbd";
 import { LogoMark } from "@/components/ui/logo";
-import { ScrollAreaScrollbar } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollAreaScrollbar } from "@/components/ui/scroll-area";
 import {
   GO_TO_KEY,
   type NavLink,
@@ -17,7 +22,7 @@ import {
   TOP_LEVEL_NAV,
 } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
-import { SearchFooter } from "./search-footer";
+import SearchFooter from "./search-footer";
 
 const ITEM_CLASSNAME =
   "group flex cursor-pointer select-none items-center gap-1 rounded-xl p-2 text-content text-sm data-[selected=true]:bg-background-hovered";
@@ -29,7 +34,7 @@ type CloseAction =
   | { reason: "dismiss" }
   | { reason: "navigate"; href: string; completed: boolean };
 
-export function SearchDialog({
+export default function SearchDialog({
   onOpenChange,
   open,
   returnFocusRef,
@@ -70,7 +75,7 @@ export function SearchDialog({
   };
 
   return (
-    <Dialog.Root
+    <Dialog
       onOpenChange={onOpenChange}
       onOpenChangeComplete={(isOpen) => {
         if (!isOpen) {
@@ -79,9 +84,9 @@ export function SearchDialog({
       }}
       open={open}
     >
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/10 transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 dark:bg-black/30" />
-        <Dialog.Popup
+      <DialogPortal>
+        <DialogBackdrop className="fixed inset-0 z-50 bg-backdrop transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0" />
+        <DialogPopup
           className={cn(
             "fixed top-[18%] left-1/2 z-50 w-[calc(100vw-2.5rem)] max-w-180 -translate-x-1/2",
             "overflow-clip rounded-2xl bg-modal outline-hidden",
@@ -99,7 +104,7 @@ export function SearchDialog({
             return inputRef.current;
           }}
         >
-          <Dialog.Title className="sr-only">Search spinners</Dialog.Title>
+          <DialogTitle className="sr-only">Search spinners</DialogTitle>
 
           <Command label="Search spinners">
             <div className="flex items-center p-2">
@@ -159,9 +164,9 @@ export function SearchDialog({
 
             <SearchFooter />
           </Command>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+        </DialogPopup>
+      </DialogPortal>
+    </Dialog>
   );
 }
 

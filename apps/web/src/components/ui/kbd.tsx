@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export function Kbd({
+export default function Kbd({
   children,
   className,
   pressed = false,

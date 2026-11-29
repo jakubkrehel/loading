@@ -1,8 +1,8 @@
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import type { SpinnerName } from "loading-dev";
 import type { ComponentType } from "react";
-import { MarkdownIcon } from "@/icons/markdown-icon";
-import { NpmIcon } from "@/icons/npm-icon";
+import MarkdownIcon from "@/icons/markdown-icon";
+import NpmIcon from "@/icons/npm-icon";
 import { SPINNER_ITEMS } from "@/lib/catalog";
 
 export const GO_TO_KEY = "G";

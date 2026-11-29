@@ -27,7 +27,7 @@ export type HeadingProps<E extends ElementType = "h1"> = HeadingOwnProps & {
   as?: E;
 } & Omit<ComponentPropsWithoutRef<E>, keyof HeadingOwnProps | "as">;
 
-export function Heading<E extends ElementType = "h1">({
+export default function Heading<E extends ElementType = "h1">({
   as,
   size,
   weight = "medium",

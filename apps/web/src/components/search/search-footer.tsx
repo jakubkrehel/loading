@@ -1,14 +1,14 @@
 "use client";
 
 import { ArrowDownIcon, ArrowUpIcon } from "@radix-ui/react-icons";
-import { Kbd } from "@/components/ui/kbd";
+import Kbd from "@/components/ui/kbd";
 import { LogoMark } from "@/components/ui/logo";
-import { ReturnIcon } from "@/icons/return-icon";
+import ReturnIcon from "@/icons/return-icon";
 import { useKeysPressed } from "@/lib/use-keys-pressed";
 
 const FOOTER_KEYS = ["arrowup", "arrowdown", "enter", "escape"] as const;
 
-export function SearchFooter() {
+export default function SearchFooter() {
   const pressed = useKeysPressed(FOOTER_KEYS);
 
   return (
@@ -16,7 +16,9 @@ export function SearchFooter() {
       aria-hidden
       className="hidden items-center justify-between border-border border-t bg-background-subtle p-3 text-sm text-content-subtle sm:flex"
     >
-      <LogoMark className="size-4.5 text-orange" />
+      <span className="flex text-orange">
+        <LogoMark className="size-4.5" />
+      </span>
       <div className="flex select-none items-center gap-4">
         <span className="flex items-center gap-2">
           <span className="flex items-center gap-1">

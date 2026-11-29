@@ -1,6 +1,6 @@
 import type { IconProps } from "./icon-base";
 
-export function OpenaiIcon(props: IconProps) {
+export default function OpenaiIcon(props: IconProps) {
   return (
     <svg
       aria-hidden="true"

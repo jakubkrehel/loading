@@ -55,9 +55,8 @@ function TocLink({
   visible: boolean;
 }) {
   return (
-    <Text
+    <a
       aria-current={current ? "location" : undefined}
-      as="a"
       className={cn(
         NAV_ROW,
         "transition-colors duration-200 ease-out",
@@ -66,16 +65,22 @@ function TocLink({
           : "text-content-subtle hover-hover:hover:text-content"
       )}
       href={`#${item.id}`}
-      size="sm"
       style={{ height: `${ROW_HEIGHT_REM}rem` }}
-      weight="semimedium"
     >
-      <span className="min-w-0 flex-1 truncate">{item.label}</span>
-    </Text>
+      <Text
+        as="span"
+        className="min-w-0 flex-1"
+        size="sm"
+        truncate
+        weight="semimedium"
+      >
+        {item.label}
+      </Text>
+    </a>
   );
 }
 
-export function Toc({ items }: { items: DocumentHeading[] }) {
+export default function Toc({ items }: { items: DocumentHeading[] }) {
   const [visible, setVisible] = useState<number[]>([]);
 
   useEffect(() => {

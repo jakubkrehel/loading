@@ -2,9 +2,9 @@
 
 import { CheckCircledIcon, CopyIcon } from "@radix-ui/react-icons";
 import { track } from "@vercel/analytics";
-import { AnimatedIcon } from "@/components/ui/animated-icon";
+import AnimatedIcon from "@/components/ui/animated-icon";
 import { BUTTON_BASE } from "@/components/ui/button-styles";
-import { CopyAnnouncement } from "@/components/ui/copy-announcement";
+import CopyAnnouncement from "@/components/ui/copy-announcement";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
@@ -13,13 +13,20 @@ export interface CopyEvent {
   properties?: Record<string, boolean | number | string>;
 }
 
-export function CopyButton({
+const sizes = {
+  lg: "size-10 rounded-xl",
+  sm: "size-7 rounded-md",
+};
+
+export default function CopyButton({
   className,
   event,
+  size = "sm",
   text,
 }: {
   className?: string;
   event?: CopyEvent;
+  size?: keyof typeof sizes;
   text: string;
 }) {
   const { announcement, copy, status } = useCopy("Copied");
@@ -30,7 +37,8 @@ export function CopyButton({
       aria-label={announcement || "Copy to clipboard"}
       className={cn(
         BUTTON_BASE,
-        "size-7 rounded-md hover-hover:hover:bg-background-hovered",
+        sizes[size],
+        "hover-hover:hover:bg-background-hovered",
         className
       )}
       onClick={() => {

@@ -1,6 +1,6 @@
 import type { IconProps } from "./icon-base";
 
-export function NpmIcon(props: IconProps) {
+export default function NpmIcon(props: IconProps) {
   return (
     <svg
       aria-hidden="true"

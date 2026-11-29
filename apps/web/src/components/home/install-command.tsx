@@ -1,7 +1,7 @@
-import { CopyButton } from "@/components/ui/copy-button";
+import CopyButton from "@/components/ui/copy-button";
 import { Text } from "@/components/ui/text";
 
-export function InstallCommand({ command }: { command: string }) {
+export default function InstallCommand({ command }: { command: string }) {
   const [manager, action, ...packages] = command.split(" ");
 
   return (
@@ -19,11 +19,7 @@ export function InstallCommand({ command }: { command: string }) {
         {manager} {action}{" "}
         <span className="text-orange">{packages.join(" ")}</span>
       </Text>
-      <CopyButton
-        className="size-10 rounded-xl"
-        event={{ name: "Install Copied" }}
-        text={command}
-      />
+      <CopyButton event={{ name: "Install Copied" }} size="lg" text={command} />
     </div>
   );
 }

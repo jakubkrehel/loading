@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Text } from "@/components/ui/text";
 import type { SpinnerItem } from "@/lib/catalog";
 
-export function SpinnerCard({ item }: { item: SpinnerItem }) {
+export default function SpinnerCard({ item }: { item: SpinnerItem }) {
   const Spinner = SPINNERS[item.slug];
 
   return (

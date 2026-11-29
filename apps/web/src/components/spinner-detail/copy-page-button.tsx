@@ -3,7 +3,7 @@
 import { ChevronDownIcon, CopyIcon } from "@radix-ui/react-icons";
 import { track } from "@vercel/analytics";
 import { FIELD_BUTTON } from "@/components/ui/button-styles";
-import { CopyAnnouncement } from "@/components/ui/copy-announcement";
+import CopyAnnouncement from "@/components/ui/copy-announcement";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,9 +12,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Text } from "@/components/ui/text";
-import { ClaudeIcon } from "@/icons/claude-icon";
-import { MarkdownIcon } from "@/icons/markdown-icon";
-import { OpenaiIcon } from "@/icons/openai-icon";
+import ClaudeIcon from "@/icons/claude-icon";
+import MarkdownIcon from "@/icons/markdown-icon";
+import OpenaiIcon from "@/icons/openai-icon";
 import { markdownHref } from "@/lib/catalog";
 import { DOMAIN } from "@/lib/constants";
 import { useCopy } from "@/lib/use-copy";
@@ -26,7 +26,7 @@ function assistantPrompt(markdownUrl: string) {
   );
 }
 
-export function CopyPageButton({
+export default function CopyPageButton({
   markdown,
   slug,
 }: {
@@ -114,7 +114,7 @@ export function CopyPageButton({
       </DropdownMenu>
 
       {status === "failed" && (
-        <Text as="p" className="px-2" color="content-subtle" size="sm">
+        <Text as="p" className="mx-2" color="content-subtle" size="sm">
           {announcement}
         </Text>
       )}

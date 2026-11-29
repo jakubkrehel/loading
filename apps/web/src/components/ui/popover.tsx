@@ -33,7 +33,7 @@ function PopoverContent({
       >
         <PopoverPrimitive.Popup
           className={cn(
-            "origin-(--transform-origin) rounded-xl border border-border bg-popover text-popover-content shadow-popover outline-hidden popup-transition",
+            "origin-(--transform-origin) rounded-2xl border border-border bg-popover p-2 text-popover-content shadow-popover outline-hidden popup-transition",
             className
           )}
           {...props}

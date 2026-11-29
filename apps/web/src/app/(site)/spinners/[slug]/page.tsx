@@ -1,13 +1,13 @@
-import { Separator } from "@base-ui/react/separator";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CodePanel } from "@/components/mdx/code-panel";
-import { Demo } from "@/components/mdx/demo";
-import { LiveSnippet } from "@/components/spinner-detail/live-snippet";
-import { PrevNext } from "@/components/spinner-detail/prev-next";
+import CodePanel from "@/components/mdx/code-panel";
+import Demo from "@/components/mdx/demo";
+import LiveSnippet from "@/components/spinner-detail/live-snippet";
+import PrevNext from "@/components/spinner-detail/prev-next";
 import { CustomizationProvider } from "@/components/spinner-detail/spinner-customization";
-import { SpinnerPreview } from "@/components/spinner-detail/spinner-preview";
-import { PageHeader } from "@/components/ui/page-header";
+import SpinnerPreview from "@/components/spinner-detail/spinner-preview";
+import PageHeader from "@/components/ui/page-header";
+import Separator from "@/components/ui/separator";
 import {
   getAdjacentSpinners,
   getSpinner,
@@ -82,7 +82,7 @@ export default async function SpinnerPage({
       </div>
       {(previous || next) && (
         <>
-          <Separator className="h-px bg-border" />
+          <Separator />
           <PrevNext next={next} previous={previous} />
         </>
       )}

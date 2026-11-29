@@ -13,7 +13,7 @@ interface AnimatedIconProps {
   idleIcon: React.ReactNode;
 }
 
-export function AnimatedIcon({
+export default function AnimatedIcon({
   active,
   activeIcon,
   idleIcon,

@@ -3,7 +3,8 @@
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { useSearchContext } from "@/components/search/search-context";
 import { FIELD_BUTTON } from "@/components/ui/button-styles";
-import { Kbd } from "@/components/ui/kbd";
+import Kbd from "@/components/ui/kbd";
+import UnstyledButton from "@/components/ui/unstyled-button";
 import { useKeysPressed } from "@/lib/use-keys-pressed";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ function SearchShortcutHint({ enabled }: { enabled: boolean }) {
 
   return (
     <span aria-hidden className="flex items-center gap-0.5">
-      <Kbd className="pt-[0.5px]" pressed={pressed.meta}>
+      <Kbd className="pt-hairline" pressed={pressed.meta}>
         ⌘
       </Kbd>
       <Kbd pressed={pressed.k}>K</Kbd>
@@ -22,18 +23,17 @@ function SearchShortcutHint({ enabled }: { enabled: boolean }) {
   );
 }
 
-export function SidebarSearch() {
+export default function SidebarSearch() {
   const { isSearchOpen, openSearch } = useSearchContext();
 
   return (
-    <button
+    <UnstyledButton
       aria-keyshortcuts="Meta+K Control+K"
       className={cn(
         FIELD_BUTTON,
         "border-transparent bg-surface pr-1.5 pl-2 shadow-custom hover-hover:hover:bg-background"
       )}
       onClick={openSearch}
-      type="button"
     >
       <MagnifyingGlassIcon
         aria-hidden="true"
@@ -43,6 +43,6 @@ export function SidebarSearch() {
         Search
       </span>
       <SearchShortcutHint enabled={!isSearchOpen} />
-    </button>
+    </UnstyledButton>
   );
 }

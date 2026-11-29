@@ -1,7 +1,7 @@
-import { InstallCommand } from "@/components/home/install-command";
-import { SpinnerCard } from "@/components/home/spinner-card";
-import { Credits } from "@/components/sidebar/credits";
-import { PageHeader } from "@/components/ui/page-header";
+import InstallCommand from "@/components/home/install-command";
+import SpinnerCard from "@/components/home/spinner-card";
+import Credits from "@/components/sidebar/credits";
+import PageHeader from "@/components/ui/page-header";
 import { SPINNER_ITEMS } from "@/lib/catalog";
 import { SITE_DESCRIPTION } from "@/lib/constants";
 

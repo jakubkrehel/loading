@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export function ContextStage({
+export default function ContextStage({
   spinner,
 }: {
   spinner: (size: number) => ReactNode;

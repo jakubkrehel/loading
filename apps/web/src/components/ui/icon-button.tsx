@@ -16,6 +16,7 @@ type IconButtonProps = Omit<
   React.ButtonHTMLAttributes<HTMLButtonElement>,
   "aria-label"
 > & {
+  active?: boolean;
   "aria-label": string;
   children: React.ReactNode;
   rounded?: boolean;
@@ -23,7 +24,8 @@ type IconButtonProps = Omit<
   variant?: ButtonVariant;
 };
 
-export function IconButton({
+export default function IconButton({
+  active = false,
   children,
   className,
   rounded = false,
@@ -38,6 +40,7 @@ export function IconButton({
         rounded ? "rounded-full" : "rounded-lg",
         sizes[size],
         buttonVariants[variant],
+        active && "bg-background text-content",
         className
       )}
       {...props}

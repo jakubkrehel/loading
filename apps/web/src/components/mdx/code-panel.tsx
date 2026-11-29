@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-export function CodePanel({
+export default function CodePanel({
   children,
   className,
 }: {

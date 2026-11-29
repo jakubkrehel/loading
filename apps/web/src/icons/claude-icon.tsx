@@ -1,6 +1,6 @@
 import type { IconProps } from "./icon-base";
 
-export function ClaudeIcon(props: IconProps) {
+export default function ClaudeIcon(props: IconProps) {
   return (
     <svg
       aria-hidden="true"

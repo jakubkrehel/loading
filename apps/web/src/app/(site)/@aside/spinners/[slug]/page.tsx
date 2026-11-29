@@ -1,6 +1,6 @@
-import { AsideShell } from "@/app/(site)/@aside/aside-shell";
-import { CopyPageButton } from "@/components/spinner-detail/copy-page-button";
-import { Toc } from "@/components/spinner-detail/toc";
+import AsideShell from "@/app/(site)/@aside/aside-shell";
+import CopyPageButton from "@/components/spinner-detail/copy-page-button";
+import Toc from "@/components/spinner-detail/toc";
 import { type SpinnerParams, spinnerParams } from "@/lib/catalog";
 import { PREVIEW_SECTION_ID } from "@/lib/constants";
 import {

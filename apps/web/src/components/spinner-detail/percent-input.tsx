@@ -7,7 +7,7 @@ const MIN = 0;
 
 const MAX = 100;
 
-export function PercentInput({
+export default function PercentInput({
   className,
   label,
   onChange,

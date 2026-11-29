@@ -3,9 +3,6 @@ import core from "ultracite/oxlint/core";
 import next from "ultracite/oxlint/next";
 import react from "ultracite/oxlint/react";
 import vitest from "ultracite/oxlint/vitest";
-import designSystemBaseline from "./lint/design-system-baseline.json" with {
-  type: "json",
-};
 
 const restrictedImports = {
   paths: [
@@ -30,26 +27,52 @@ const restrictedImports = {
   ],
 };
 
+// These pass a Base UI part through with no styles, so the caller styles them.
+const UNSTYLED_PRIMITIVES = [
+  "DialogBackdrop",
+  "DialogPopup",
+  "DropdownMenuTrigger",
+  "PopoverTrigger",
+  "ScrollArea.Root",
+  "ScrollArea.Viewport",
+  "UnstyledButton",
+];
+
+const webAlias = { "@/": "apps/web/src/" };
+
 export default defineConfig({
   extends: [core, react, vitest],
   jsPlugins: [{ name: "design-system", specifier: "outtrue" }],
   ignorePatterns: [...(core.ignorePatterns ?? [])],
+  settings: { "design-system": { primitives: "apps/web/src/components/ui" } },
   overrides: [
     {
       files: ["src/**", "tests/**", "examples/**"],
       rules: {
         "design-system/classname-passthrough": "off",
         "design-system/closed-variants": "off",
+        "design-system/complete-composition": "off",
         "design-system/icon-button-label": "off",
+        "design-system/index-in-sync": "off",
         "design-system/known-tokens": "off",
         "design-system/layout-only-classname": "off",
+        "design-system/no-boolean-variants": "off",
+        "design-system/no-cross-surface-imports": "off",
+        "design-system/no-deprecated": "off",
+        "design-system/no-duplicate-primitives": "off",
         "design-system/no-important": "off",
         "design-system/no-inline-style": "off",
         "design-system/no-raw-values": "off",
         "design-system/no-reach-in-selectors": "off",
+        "design-system/no-rebuilt-primitives": "off",
+        "design-system/no-template-classname": "off",
+        "design-system/no-theme-overrides": "off",
         "design-system/one-way-imports": "off",
         "design-system/prefer-shorthand": "off",
         "design-system/primitive-naming": "off",
+        "design-system/semantic-tokens-only": "off",
+        "design-system/single-export-default": "off",
+        "design-system/wrapped-libraries": "off",
       },
     },
     // Button primitives forward the caller’s type through their props.
@@ -57,6 +80,7 @@ export default defineConfig({
       files: [
         "apps/web/src/components/ui/button.tsx",
         "apps/web/src/components/ui/icon-button.tsx",
+        "apps/web/src/components/ui/unstyled-button.tsx",
       ],
       rules: { "react/button-has-type": "off" },
     },
@@ -151,17 +175,16 @@ export default defineConfig({
   ],
   // Preserve established syntax; new style preferences do not rewrite published demos.
   rules: {
-    "design-system/classname-passthrough": [
-      "error",
-      { primitives: ["apps/web/src/components/ui"] },
-    ],
-    "design-system/closed-variants": [
-      "error",
-      { primitives: ["apps/web/src/components/ui"] },
-    ],
+    "design-system/classname-passthrough": "error",
+    "design-system/closed-variants": "error",
+    "design-system/complete-composition": ["error", { alias: webAlias }],
     "design-system/icon-button-label": [
       "error",
       { components: ["Button", "IconButton"] },
+    ],
+    "design-system/index-in-sync": [
+      "error",
+      { index: "apps/web/src/components/ui/INDEX.md" },
     ],
     "design-system/known-tokens": [
       "error",
@@ -170,7 +193,7 @@ export default defineConfig({
     "design-system/layout-only-classname": [
       "error",
       {
-        baseline: designSystemBaseline["layout-only-classname"],
+        alias: webAlias,
         allow: [
           "^(?:inline-)?flex$",
           "^flex-(?:row|col)",
@@ -179,24 +202,40 @@ export default defineConfig({
           "^justify-",
           "^-?translate-",
           "^scroll-m",
+          "^pointer-events-",
+          "^text-(?:pretty|balance)$",
         ],
-        primitives: ["@/components/ui/"],
+        allowFor: {
+          ...Object.fromEntries(
+            UNSTYLED_PRIMITIVES.map((name) => [name, ["."]])
+          ),
+          Kbd: ["^p[xytrbl]?-"],
+          Text: ["^leading-"],
+        },
       },
     ],
+    "design-system/no-boolean-variants": "error",
+    "design-system/no-cross-surface-imports": [
+      "error",
+      {
+        alias: webAlias,
+        shared: ["code", "search"],
+        surfaces: ["apps/web/src/components"],
+      },
+    ],
+    "design-system/no-deprecated": "error",
+    "design-system/no-duplicate-primitives": "error",
     "design-system/no-important": "error",
     "design-system/no-inline-style": "error",
-    "design-system/no-raw-values": [
-      "error",
-      { baseline: designSystemBaseline["no-raw-values"] },
-    ],
-    "design-system/no-reach-in-selectors": [
-      "error",
-      { primitives: ["@/components/ui/"] },
-    ],
+    "design-system/no-raw-values": "error",
+    "design-system/no-reach-in-selectors": ["error", { alias: webAlias }],
+    "design-system/no-rebuilt-primitives": "error",
+    "design-system/no-template-classname": "error",
+    "design-system/no-theme-overrides": "error",
     "design-system/one-way-imports": [
       "error",
       {
-        alias: { "@/": "apps/web/src/" },
+        alias: webAlias,
         layers: [
           "apps/web/src/components/ui",
           "apps/web/src/components",
@@ -205,9 +244,12 @@ export default defineConfig({
       },
     ],
     "design-system/prefer-shorthand": "error",
-    "design-system/primitive-naming": [
+    "design-system/primitive-naming": "error",
+    "design-system/semantic-tokens-only": "error",
+    "design-system/single-export-default": "error",
+    "design-system/wrapped-libraries": [
       "error",
-      { primitives: ["apps/web/src/components/ui"] },
+      { libraries: ["@base-ui/react"] },
     ],
     // Count a switch once so explicit state cases do not inflate the limit.
     complexity: ["error", { max: 20, variant: "modified" }],

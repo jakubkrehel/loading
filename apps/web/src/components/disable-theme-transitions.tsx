@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-export function DisableThemeTransitions() {
+export default function DisableThemeTransitions() {
   useEffect(() => {
     const mql = window.matchMedia("(prefers-color-scheme: dark)");
 

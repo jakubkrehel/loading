@@ -1,4 +1,4 @@
-export function CopyAnnouncement({ children }: { children: string }) {
+export default function CopyAnnouncement({ children }: { children: string }) {
   return (
     <span className="sr-only" role="status">
       {children}

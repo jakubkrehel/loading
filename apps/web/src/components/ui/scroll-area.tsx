@@ -10,3 +10,5 @@ export function ScrollAreaScrollbar() {
     </ScrollArea.Scrollbar>
   );
 }
+
+export { ScrollArea };
