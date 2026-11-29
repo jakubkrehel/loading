@@ -6,4 +6,4 @@ allowBuilds:
   esbuild: true
   sharp: true
 minimumReleaseAgeExclude:
-  - outtrue@0.2.2
+  - outtrue@0.3.0
