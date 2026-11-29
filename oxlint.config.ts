@@ -37,16 +37,24 @@ const UNSTYLED_PRIMITIVES = [
   "UnstyledButton",
 ];
 
-const webAlias = { "@/": "apps/web/src/" };
+const webAlias = { "@/": "src/" };
 
 export default defineConfig({
   extends: [core, react, vitest],
   jsPlugins: [{ name: "design-system", specifier: "outtrue" }],
   ignorePatterns: [...(core.ignorePatterns ?? [])],
-  settings: { "design-system": { primitives: "apps/web/src/components/ui" } },
+  settings: { "design-system": { primitives: "src/components/ui" } },
   overrides: [
     {
-      files: ["src/**", "tests/**", "examples/**"],
+      files: [
+        "src/**",
+        "tests/**",
+        "examples/**",
+        "*.ts",
+        "*.mts",
+        "*.js",
+        "*.mjs",
+      ],
       rules: {
         "design-system/classname-passthrough": "off",
         "design-system/closed-variants": "off",
@@ -183,11 +191,11 @@ export default defineConfig({
     ],
     "design-system/index-in-sync": [
       "error",
-      { index: "apps/web/src/components/ui/INDEX.md" },
+      { index: "src/components/ui/INDEX.md" },
     ],
     "design-system/known-tokens": [
       "error",
-      { theme: ["apps/web/src/styles/globals.css"] },
+      { theme: ["src/styles/globals.css"] },
     ],
     "design-system/layout-only-classname": [
       "error",
@@ -219,7 +227,7 @@ export default defineConfig({
       {
         alias: webAlias,
         shared: ["code", "search"],
-        surfaces: ["apps/web/src/components"],
+        surfaces: ["src/components"],
       },
     ],
     "design-system/no-deprecated": "error",
@@ -235,11 +243,7 @@ export default defineConfig({
       "error",
       {
         alias: webAlias,
-        layers: [
-          "apps/web/src/components/ui",
-          "apps/web/src/components",
-          "apps/web/src/app",
-        ],
+        layers: ["src/components/ui", "src/components", "src/app"],
       },
     ],
     "design-system/prefer-shorthand": "error",
