@@ -5,5 +5,3 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
-minimumReleaseAgeExclude:
-  - outtrue@0.3.0
