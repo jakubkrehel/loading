@@ -78,7 +78,6 @@ export default defineConfig({
         "design-system/prefer-shorthand": "off",
         "design-system/primitive-naming": "off",
         "design-system/semantic-tokens-only": "off",
-        "design-system/single-export-default": "off",
         "design-system/wrapped-libraries": "off",
       },
     },
@@ -249,7 +248,6 @@ export default defineConfig({
     "design-system/prefer-shorthand": "error",
     "design-system/primitive-naming": "error",
     "design-system/semantic-tokens-only": "error",
-    "design-system/single-export-default": "error",
     "design-system/wrapped-libraries": [
       "error",
       { libraries: ["@base-ui/react"] },
