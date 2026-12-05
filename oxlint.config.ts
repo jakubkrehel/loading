@@ -1,7 +1,7 @@
 import landmines from "@interfere/landmines/configs/recommended.json" with {
   type: "json",
 };
-import { defineConfig } from "oxlint";
+import { defineConfig, type OxlintConfig } from "oxlint";
 import core from "ultracite/oxlint/core";
 import next from "ultracite/oxlint/next";
 import react from "ultracite/oxlint/react";
@@ -43,7 +43,7 @@ const UNSTYLED_PRIMITIVES = [
 const webAlias = { "@/": "src/" };
 
 export default defineConfig({
-  extends: [core, react, vitest, landmines],
+  extends: [core, react, vitest, landmines as OxlintConfig],
   jsPlugins: [{ name: "design-system", specifier: "outtrue" }],
   ignorePatterns: [...(core.ignorePatterns ?? [])],
   settings: { "design-system": { primitives: "src/components/ui" } },
