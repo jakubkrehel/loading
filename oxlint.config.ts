@@ -16,6 +16,10 @@ const restrictedImports = {
         "Use named React imports without memo/useMemo/useCallback; React Compiler handles memoization.",
       name: "react",
     },
+    ...["clsx", "tailwind-merge"].map((name) => ({
+      message: "Merge classes with cn from @/lib/utils.",
+      name,
+    })),
   ],
   patterns: [
     {
@@ -160,6 +164,7 @@ export default defineConfig({
                   "Use named React imports without memo/useMemo/useCallback; React Compiler handles memoization.",
                 name: "react",
               },
+              ...restrictedImports.paths.slice(1),
             ],
             patterns: [
               {
