@@ -30,6 +30,18 @@ describe("public exports", () => {
     }
   });
 
+  it("covers every exported option default", () => {
+    const exported = Object.entries(library).filter(
+      ([key]) => key.startsWith("DEFAULT_") && key !== "DEFAULT_SIZE"
+    );
+    const tested = Object.values<unknown>(OWN_PROP_DEFAULTS);
+
+    for (const [key, value] of exported) {
+      expect(tested, `add ${key} to OWN_PROP_DEFAULTS`).toContain(value);
+    }
+    expect(tested).toHaveLength(exported.length);
+  });
+
   it("lists every spinner in the README", async () => {
     const readme = await readFile(
       new URL("../README.md", import.meta.url),
