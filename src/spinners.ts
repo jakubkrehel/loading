@@ -36,11 +36,9 @@ import { Scan } from "./scan";
 import { Slide } from "./slide";
 import { Snake } from "./snake";
 import { Split } from "./split";
-import { Steiner } from "./steiner";
 import { Steps } from "./steps";
 import { Swirl } from "./swirl";
 import { Trace } from "./trace";
-import { Tribar } from "./tribar";
 import type { SpinnerProps } from "./types";
 import { Wave } from "./wave";
 
@@ -81,10 +79,8 @@ export const SPINNERS = {
   slide: Slide,
   snake: Snake,
   split: Split,
-  steiner: Steiner,
   steps: Steps,
   swirl: Swirl,
   trace: Trace,
-  tribar: Tribar,
   wave: Wave,
 } satisfies Record<SpinnerName, ComponentType<SpinnerProps>>;

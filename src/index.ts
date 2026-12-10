@@ -53,7 +53,6 @@ export { Slide } from "./slide";
 export { Snake, type SnakeProps } from "./snake";
 export { SPINNERS } from "./spinners";
 export { Split } from "./split";
-export { Steiner } from "./steiner";
 export {
   DEFAULT_STEPS_ROWS,
   Steps,
@@ -62,7 +61,6 @@ export {
 } from "./steps";
 export { Swirl } from "./swirl";
 export { Trace, type TraceProps } from "./trace";
-export { Tribar } from "./tribar";
 export type { SpinnerProps } from "./types";
 export {
   DEFAULT_WAVE_ORIGIN,

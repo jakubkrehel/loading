@@ -47,11 +47,9 @@ export const SPINNER_MOTION = {
   slide: 2400,
   snake: 1400,
   split: 1400,
-  steiner: 3000,
   steps: 1600,
   swirl: 1200,
   trace: 1200,
-  tribar: 3000,
   wave: 900,
 } as const satisfies Record<string, number>;
 

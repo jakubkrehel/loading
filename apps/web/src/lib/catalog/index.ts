@@ -294,13 +294,6 @@ const CATALOG = [
     speed: { max: 2800, min: 500 },
   }),
   entry({
-    description:
-      "A chain of six circles rolling around an off-center one, swelling and shrinking to stay in touch.",
-    name: "Steiner",
-    slug: "steiner",
-    speed: { max: 6000, min: 1000 },
-  }),
-  entry({
     description: "Four segments lighting up in turn, then clearing in turn.",
     name: "Steps",
     options: [
@@ -329,12 +322,6 @@ const CATALOG = [
     options: [EASING_OPTION, CAP_OPTION],
     slug: "trace",
     speed: { max: 2400, min: 300 },
-  }),
-  entry({
-    description: "An impossible triangle turning a third of the way at a time.",
-    name: "Tribar",
-    slug: "tribar",
-    speed: { max: 6000, min: 1000 },
   }),
   entry({
     description: "Five bars rising and falling in a wave.",
