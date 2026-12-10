@@ -7,6 +7,7 @@ export {
   DEFAULT_BLOCKS_SWEEP,
 } from "./blocks";
 export { BouncingDots } from "./bouncing-dots";
+export { Braid } from "./braid";
 export { type Cap, type CapProps, DEFAULT_CAP } from "./cap";
 export { Cascade, type CascadeProps } from "./cascade";
 export { Chevrons } from "./chevrons";
@@ -22,6 +23,9 @@ export { Eclipse } from "./eclipse";
 export { Fill } from "./fill";
 export { Flip } from "./flip";
 export { Gather } from "./gather";
+export { Halves } from "./halves";
+export { Hexad } from "./hexad";
+export { Jam } from "./jam";
 export { Leap } from "./leap";
 export { LinearDots } from "./linear-dots";
 export { Loading } from "./loading";
@@ -49,6 +53,7 @@ export { Slide } from "./slide";
 export { Snake, type SnakeProps } from "./snake";
 export { SPINNERS } from "./spinners";
 export { Split } from "./split";
+export { Steiner } from "./steiner";
 export {
   DEFAULT_STEPS_ROWS,
   Steps,
@@ -57,6 +62,7 @@ export {
 } from "./steps";
 export { Swirl } from "./swirl";
 export { Trace, type TraceProps } from "./trace";
+export { Tribar } from "./tribar";
 export type { SpinnerProps } from "./types";
 export {
   DEFAULT_WAVE_ORIGIN,
