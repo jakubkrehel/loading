@@ -3,6 +3,7 @@ import { Arc } from "./arc";
 import { Atom } from "./atom";
 import { Blocks } from "./blocks";
 import { BouncingDots } from "./bouncing-dots";
+import { Braid } from "./braid";
 import { Cascade } from "./cascade";
 import { Chevrons } from "./chevrons";
 import { CircularDots } from "./circular-dots";
@@ -16,6 +17,9 @@ import { Eclipse } from "./eclipse";
 import { Fill } from "./fill";
 import { Flip } from "./flip";
 import { Gather } from "./gather";
+import { Halves } from "./halves";
+import { Hexad } from "./hexad";
+import { Jam } from "./jam";
 import { Leap } from "./leap";
 import { LinearDots } from "./linear-dots";
 import { Loading } from "./loading";
@@ -43,6 +47,7 @@ export const SPINNERS = {
   atom: Atom,
   blocks: Blocks,
   "bouncing-dots": BouncingDots,
+  braid: Braid,
   cascade: Cascade,
   chevrons: Chevrons,
   "circular-dots": CircularDots,
@@ -56,6 +61,9 @@ export const SPINNERS = {
   fill: Fill,
   flip: Flip,
   gather: Gather,
+  halves: Halves,
+  hexad: Hexad,
+  jam: Jam,
   leap: Leap,
   "linear-dots": LinearDots,
   loading: Loading,

@@ -78,6 +78,12 @@ const CATALOG = [
     speed: { max: 1200, min: 150 },
   }),
   entry({
+    description: "Three dots weaving along a figure-eight.",
+    name: "Braid",
+    slug: "braid",
+    speed: { max: 3600, min: 600 },
+  }),
+  entry({
     description:
       "Three nested arcs fanning into a spiral and snapping back in line.",
     name: "Cascade",
@@ -159,6 +165,27 @@ const CATALOG = [
     name: "Gather",
     slug: "gather",
     speed: { max: 3200, min: 400 },
+  }),
+  entry({
+    description:
+      "A disc splitting along its diameter, the halves sliding apart and closing as it turns.",
+    name: "Halves",
+    slug: "halves",
+    speed: { max: 6400, min: 1200 },
+  }),
+  entry({
+    description:
+      "Six dots folding from a hexagon into a triangle, one way up and then the other.",
+    name: "Hexad",
+    slug: "hexad",
+    speed: { max: 4800, min: 800 },
+  }),
+  entry({
+    description:
+      "Six dots circling a ring, bunching into a jam that drifts backward.",
+    name: "Jam",
+    slug: "jam",
+    speed: { max: 8000, min: 1500 },
   }),
   entry({
     description: "Three dots in a row, the last one leaping to the front.",

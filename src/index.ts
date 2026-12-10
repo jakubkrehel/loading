@@ -7,6 +7,7 @@ export {
   DEFAULT_BLOCKS_SWEEP,
 } from "./blocks";
 export { BouncingDots } from "./bouncing-dots";
+export { Braid } from "./braid";
 export { type Cap, type CapProps, DEFAULT_CAP } from "./cap";
 export { Cascade, type CascadeProps } from "./cascade";
 export { Chevrons } from "./chevrons";
@@ -22,6 +23,9 @@ export { Eclipse } from "./eclipse";
 export { Fill } from "./fill";
 export { Flip } from "./flip";
 export { Gather } from "./gather";
+export { Halves } from "./halves";
+export { Hexad } from "./hexad";
+export { Jam } from "./jam";
 export { Leap } from "./leap";
 export { LinearDots } from "./linear-dots";
 export { Loading } from "./loading";
