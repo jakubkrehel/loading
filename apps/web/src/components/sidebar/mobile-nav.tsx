@@ -38,7 +38,7 @@ export default function MobileNav() {
           render={
             <IconButton
               aria-label="Open navigation"
-              className="-mr-2"
+              className="-me-2"
               rounded
               variant="ghost"
             >
@@ -58,7 +58,7 @@ export default function MobileNav() {
               render={
                 <IconButton
                   aria-label="Close navigation"
-                  className="-mr-2"
+                  className="-me-2"
                   rounded
                   variant="ghost"
                 >

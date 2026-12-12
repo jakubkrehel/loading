@@ -37,6 +37,9 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
+const restartOnHoverAndFadeOut =
+  "hidden opacity-0 transition-[display,opacity] transition-discrete duration-200 ease-out motion-safe:hover-hover:group-hover:block motion-safe:hover-hover:group-hover:opacity-100 motion-safe:hover-hover:group-hover:duration-0";
+
 export function Logo({
   className,
   playOnHover = false,
@@ -59,14 +62,8 @@ export function Logo({
             "transition-opacity duration-200 ease-out motion-safe:hover-hover:group-hover:opacity-0 motion-safe:hover-hover:group-hover:duration-0"
         )}
       />
-      {/* Hidden until hover, so each hover restarts the animation from the top.
-          Entering swaps instantly; leaving crossfades back to the mark, with
-          the discrete transition keeping the spinner displayed while it fades. */}
       {playOnHover && (
-        <Loading
-          className="hidden opacity-0 transition-[display,opacity] transition-discrete duration-200 ease-out motion-safe:hover-hover:group-hover:block motion-safe:hover-hover:group-hover:opacity-100 motion-safe:hover-hover:group-hover:duration-0"
-          size={30}
-        />
+        <Loading className={restartOnHoverAndFadeOut} size={30} />
       )}
     </Link>
   );

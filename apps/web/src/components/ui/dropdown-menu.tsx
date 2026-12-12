@@ -27,7 +27,7 @@ function DropdownMenuContent({
       <Menu.Positioner align={align} className="z-50" sideOffset={sideOffset}>
         <Menu.Popup
           className={cn(
-            "max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-y-auto overflow-x-hidden rounded-xl border border-border bg-popover p-1 text-popover-content shadow-popover outline-hidden popup-transition",
+            "max-h-(--available-height) min-w-32 origin-(--transform-origin) overflow-y-auto overscroll-contain overflow-x-hidden rounded-xl border border-border bg-popover p-1 text-popover-content shadow-popover outline-hidden popup-transition",
             className
           )}
           {...props}

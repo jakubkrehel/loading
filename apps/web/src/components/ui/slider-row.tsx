@@ -110,13 +110,13 @@ export default function SliderRow({
           />
         </Slider.Thumb>
         <span
-          className="pointer-events-none absolute inset-y-0 left-2 z-20 flex items-center"
+          className="pointer-events-none absolute inset-y-0 inset-s-2 z-20 flex items-center"
           ref={labelRef}
         >
           <ControlLabel>{label}</ControlLabel>
         </span>
         <ControlValue
-          className="pointer-events-none absolute inset-y-0 right-2 z-20 flex items-center"
+          className="pointer-events-none absolute inset-y-0 inset-e-2 z-20 flex items-center"
           ref={valueRef}
         >
           {format(value)}

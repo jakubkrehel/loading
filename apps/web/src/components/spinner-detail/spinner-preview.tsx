@@ -44,7 +44,10 @@ function DrawerHandle({
             aria-controls={CUSTOMIZE_PANEL_ID}
             aria-expanded={open}
             aria-label={label}
-            className="relative z-10 -mr-1 -ml-5 hidden h-full w-9 shrink-0 cursor-pointer items-center justify-end pr-1.5 text-content-subtle transition-colors duration-200 ease-out hover-hover:hover:text-content sm:flex"
+            className={cn(
+              "relative z-10 -me-1 -ms-5 hidden h-full w-9 shrink-0 cursor-pointer items-center justify-end pe-1.5 text-content-subtle transition-[color,translate] duration-[200ms,300ms] ease-out hover-hover:hover:text-content sm:flex",
+              !open && "sm:translate-x-60 sm:rtl:-translate-x-60"
+            )}
             onClick={onToggle}
           >
             <ChevronLeftIcon
@@ -71,8 +74,9 @@ function CustomizeDrawer({
   return (
     <div
       className={cn(
-        "shrink-0 overflow-hidden transition-[width,opacity,visibility] duration-300 ease-out max-sm:w-full sm:h-full",
-        open ? "sm:w-60 sm:opacity-100" : "sm:invisible sm:w-0 sm:opacity-0"
+        "shrink-0 overflow-hidden transition-[opacity,visibility] duration-300 ease-out max-sm:w-full sm:h-full sm:w-60 *:transition-transform *:duration-300 *:ease-out",
+        !open &&
+          "sm:invisible sm:opacity-0 sm:*:translate-x-full sm:rtl:*:-translate-x-full"
       )}
       id={CUSTOMIZE_PANEL_ID}
     >
@@ -112,7 +116,12 @@ export default function SpinnerPreview() {
       className="flex w-full flex-col rounded-2xl border border-border bg-surface p-1 sm:h-100 sm:flex-row"
       id={PREVIEW_SECTION_ID}
     >
-      <div className="flex min-h-64 min-w-0 flex-1 flex-col items-center px-4 pt-13 pb-2">
+      <div
+        className={cn(
+          "flex min-h-64 min-w-0 flex-1 flex-col items-center px-4 pt-13 pb-2 transition-transform duration-300 ease-out",
+          !customizeOpen && "sm:-mx-30 sm:translate-x-30 sm:rtl:-translate-x-30"
+        )}
+      >
         <div
           className="flex min-h-0 w-full flex-1 items-center justify-center"
           ref={stage}

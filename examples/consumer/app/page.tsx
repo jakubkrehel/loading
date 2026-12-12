@@ -109,11 +109,25 @@ function Section({
   return (
     <section style={{ marginBottom: "3rem" }}>
       <h2
-        style={{ fontSize: "0.875rem", fontWeight: 600, margin: "0 0 0.25rem" }}
+        className="text-balance"
+        style={{
+          fontSize: "0.875rem",
+          fontWeight: 600,
+          margin: "0 0 0.25rem",
+          textWrap: "balance",
+        }}
       >
         {title}
       </h2>
-      <p style={{ fontSize: "0.8125rem", margin: "0 0 1rem", opacity: 0.6 }}>
+      <p
+        className="text-pretty"
+        style={{
+          fontSize: "0.8125rem",
+          margin: "0 0 1rem",
+          opacity: 0.6,
+          textWrap: "pretty",
+        }}
+      >
         {note}
       </p>
       {children}
@@ -153,7 +167,15 @@ export default async function Page() {
       <h1 style={{ fontSize: "1.25rem", margin: "0 0 0.5rem" }}>
         Published package check
       </h1>
-      <p style={{ fontSize: "0.875rem", margin: "0 0 3rem", opacity: 0.7 }}>
+      <p
+        className="text-pretty"
+        style={{
+          fontSize: "0.875rem",
+          margin: "0 0 3rem",
+          opacity: 0.7,
+          textWrap: "pretty",
+        }}
+      >
         Rendering <code>loading-dev@{version}</code> installed from the npm
         registry — not the workspace copy. This page is a Server Component, so
         it also exercises the &ldquo;works in Server Components&rdquo; claim.

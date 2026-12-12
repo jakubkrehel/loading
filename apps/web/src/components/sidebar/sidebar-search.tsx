@@ -31,7 +31,7 @@ export default function SidebarSearch() {
       aria-keyshortcuts="Meta+K Control+K"
       className={cn(
         FIELD_BUTTON,
-        "border-transparent bg-surface pr-1.5 pl-2 shadow-custom hover-hover:hover:bg-background"
+        "border-transparent bg-surface pe-1.5 ps-2 shadow-custom hover-hover:hover:bg-background"
       )}
       onClick={openSearch}
     >

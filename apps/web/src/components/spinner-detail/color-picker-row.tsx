@@ -76,7 +76,7 @@ export default function ColorPickerRow({
               </Text>
               <HexColorInput
                 aria-label="Hex color"
-                className={cn(FIELD_INPUT, "text-right uppercase")}
+                className={cn(FIELD_INPUT, "text-end uppercase")}
                 color={pickerColor}
                 onChange={onChange}
               />

@@ -7,7 +7,7 @@ allowBuilds:
   sharp: true
 
 minimumReleaseAgeExclude:
-  - outtrue@0.8.0
+  - outtrue@0.9.1
 
 overrides:
   minimatch: 11.0.10

@@ -1,9 +1,7 @@
 import landmines from "@interfere/landmines/configs/recommended.json" with {
   type: "json",
 };
-import codeRecommended from "outtrue/configs/code-recommended.json" with {
-  type: "json",
-};
+import codeRecommended from "outtrue/configs/all.json" with { type: "json" };
 import { defineConfig, type OxlintConfig } from "oxlint";
 import core from "ultracite/oxlint/core";
 import next from "ultracite/oxlint/next";
@@ -57,9 +55,9 @@ export default defineConfig({
     landmines as OxlintConfig,
     codeRecommended as OxlintConfig,
   ],
-  jsPlugins: [{ name: "design-system", specifier: "outtrue" }],
+  jsPlugins: [{ name: "outtrue", specifier: "outtrue" }],
   ignorePatterns: [...(core.ignorePatterns ?? [])],
-  settings: { "design-system": { primitives: "src/components/ui" } },
+  settings: { outtrue: { primitives: "src/components/ui" } },
   overrides: [
     {
       files: [
@@ -72,32 +70,31 @@ export default defineConfig({
         "*.mjs",
       ],
       rules: {
-        "design-system/classname-passthrough": "off",
-        "design-system/closed-variants": "off",
-        "design-system/complete-composition": "off",
-        "design-system/icon-button-label": "off",
-        "design-system/index-in-sync": "off",
-        "design-system/known-tokens": "off",
-        "design-system/layout-only-classname": "off",
-        "design-system/no-boolean-variants": "off",
-        "design-system/no-cross-surface-imports": "off",
-        "design-system/no-deprecated": "off",
-        "design-system/no-duplicate-primitives": "off",
-        "design-system/no-important": "off",
-        "design-system/no-inline-style": "off",
-        "design-system/no-raw-values": "off",
-        "design-system/no-reach-in-selectors": "off",
-        "design-system/no-rebuilt-primitives": "off",
-        "design-system/no-template-classname": "off",
-        "design-system/no-theme-overrides": "off",
-        "design-system/one-way-imports": "off",
-        "design-system/prefer-shorthand": "off",
-        "design-system/primitive-naming": "off",
-        "design-system/semantic-tokens-only": "off",
-        "design-system/wrapped-libraries": "off",
+        "outtrue/classname-passthrough": "off",
+        "outtrue/closed-variants": "off",
+        "outtrue/complete-composition": "off",
+        "outtrue/icon-button-label": "off",
+        "outtrue/index-in-sync": "off",
+        "outtrue/known-tokens": "off",
+        "outtrue/layout-only-classname": "off",
+        "outtrue/no-boolean-variants": "off",
+        "outtrue/no-cross-surface-imports": "off",
+        "outtrue/no-deprecated": "off",
+        "outtrue/no-duplicate-primitives": "off",
+        "outtrue/no-important": "off",
+        "outtrue/no-inline-style": "off",
+        "outtrue/no-raw-values": "off",
+        "outtrue/no-reach-in-selectors": "off",
+        "outtrue/no-rebuilt-primitives": "off",
+        "outtrue/no-template-classname": "off",
+        "outtrue/no-theme-overrides": "off",
+        "outtrue/one-way-imports": "off",
+        "outtrue/prefer-shorthand": "off",
+        "outtrue/primitive-naming": "off",
+        "outtrue/semantic-tokens-only": "off",
+        "outtrue/wrapped-libraries": "off",
       },
     },
-    // Button primitives forward the caller’s type through their props.
     {
       files: [
         "apps/web/src/components/ui/button.tsx",
@@ -106,12 +103,10 @@ export default defineConfig({
       ],
       rules: { "react/button-has-type": "off" },
     },
-    // Base UI forwards the parent children and accessible props to render elements.
     {
       files: ["apps/web/src/components/spinner-detail/copy-page-button.tsx"],
       rules: { "jsx-a11y/control-has-associated-label": "off" },
     },
-    // PostCSS uses an existing CommonJS configuration.
     {
       files: ["apps/web/postcss.config.js"],
       rules: { "unicorn/prefer-module": "off" },
@@ -196,24 +191,17 @@ export default defineConfig({
       },
     },
   ],
-  // Preserve established syntax; new style preferences do not rewrite published demos.
   rules: {
-    "design-system/classname-passthrough": "error",
-    "design-system/closed-variants": "error",
-    "design-system/complete-composition": ["error", { alias: webAlias }],
-    "design-system/icon-button-label": [
+    "outtrue/classname-passthrough": "error",
+    "outtrue/closed-variants": "error",
+    "outtrue/complete-composition": ["error", { alias: webAlias }],
+    "outtrue/icon-button-label": [
       "error",
       { components: ["Button", "IconButton"] },
     ],
-    "design-system/index-in-sync": [
-      "error",
-      { index: "src/components/ui/INDEX.md" },
-    ],
-    "design-system/known-tokens": [
-      "error",
-      { theme: ["src/styles/globals.css"] },
-    ],
-    "design-system/layout-only-classname": [
+    "outtrue/index-in-sync": ["error", { index: "src/components/ui/INDEX.md" }],
+    "outtrue/known-tokens": ["error", { theme: ["src/styles/globals.css"] }],
+    "outtrue/layout-only-classname": [
       "error",
       {
         alias: webAlias,
@@ -237,8 +225,8 @@ export default defineConfig({
         },
       },
     ],
-    "design-system/no-boolean-variants": "error",
-    "design-system/no-cross-surface-imports": [
+    "outtrue/no-boolean-variants": "error",
+    "outtrue/no-cross-surface-imports": [
       "error",
       {
         alias: webAlias,
@@ -246,56 +234,44 @@ export default defineConfig({
         surfaces: ["src/components"],
       },
     ],
-    "design-system/no-deprecated": "error",
-    "design-system/no-duplicate-primitives": "error",
-    "design-system/no-important": "error",
-    "design-system/no-inline-style": "error",
-    "design-system/no-raw-values": "error",
-    "design-system/no-reach-in-selectors": ["error", { alias: webAlias }],
-    "design-system/no-rebuilt-primitives": "error",
-    "design-system/no-template-classname": "error",
-    "design-system/no-theme-overrides": "error",
-    "design-system/one-way-imports": [
+    "outtrue/no-deprecated": "error",
+    "outtrue/no-duplicate-primitives": "error",
+    "outtrue/no-important": "error",
+    "outtrue/no-inline-style": "error",
+    "outtrue/no-raw-values": "error",
+    "outtrue/no-reach-in-selectors": ["error", { alias: webAlias }],
+    "outtrue/no-rebuilt-primitives": "error",
+    "outtrue/no-template-classname": "error",
+    "outtrue/no-theme-overrides": "error",
+    "outtrue/one-way-imports": [
       "error",
       {
         alias: webAlias,
         layers: ["src/components/ui", "src/components", "src/app"],
       },
     ],
-    "design-system/prefer-shorthand": "error",
-    "design-system/primitive-naming": "error",
-    "design-system/semantic-tokens-only": "error",
-    "design-system/wrapped-libraries": [
-      "error",
-      { libraries: ["@base-ui/react"] },
-    ],
-    // Count a switch once so explicit state cases do not inflate the limit.
+    "outtrue/prefer-shorthand": "error",
+    "outtrue/primitive-naming": "error",
+    "outtrue/semantic-tokens-only": "error",
+    "outtrue/wrapped-libraries": ["error", { libraries: ["@base-ui/react"] }],
     complexity: ["error", { max: 20, variant: "modified" }],
     eqeqeq: ["error", "always", { null: "ignore" }],
-    // Function declarations and local helpers are established project conventions.
     "func-style": "off",
     "import/consistent-type-specifier-style": "off",
     "import/first": "error",
     "import/newline-after-import": "off",
-    // Icon packages intentionally offer both default and named exports.
     "import/no-named-as-default": "off",
-    // Demo controls have labels nested inside several visual wrappers.
     "jsx-a11y/control-has-associated-label": ["error", { depth: 5 }],
-    // Custom SVG and interactive demos intentionally use explicit roles.
     "jsx-a11y/prefer-tag-over-role": "off",
 
-    // Sequential writes, event callbacks and explicit Promise adapters are intentional.
     "no-await-in-loop": "off",
-    // Null comparisons deliberately include undefined.
     "no-eq-null": "off",
 
     "no-plusplus": "off",
     "no-promise-executor-return": "error",
     "no-restricted-imports": ["error", restrictedImports],
     "no-return-assign": "error",
-    // Destructuring may intentionally omit a prop before forwarding the rest.
     "no-unused-vars": ["error", { ignoreRestSiblings: true }],
-    // Allow hoisted helpers and deferred closures; reject same-scope early reads.
     "no-use-before-define": [
       "error",
       { classes: false, functions: false, variables: false },
@@ -309,7 +285,6 @@ export default defineConfig({
     "promise/prefer-await-to-callbacks": "off",
     "promise/prefer-await-to-then": "off",
 
-    // Enable reviewed compiler checks; internal diagnostics remain off.
     "react/capitalized-calls": "error",
     "react/error-boundaries": "error",
     "react/exhaustive-effect-dependencies": "off",
@@ -323,7 +298,6 @@ export default defineConfig({
     "react/jsx-curly-brace-presence": "off",
     "react/jsx-handler-names": "off",
 
-    // React Compiler owns memoization; MDX rendering uses Children and cloneElement.
     "react/jsx-no-constructed-context-values": "off",
     "react/jsx-no-target-blank": ["error", { allowReferrer: true }],
     "react/jsx-pascal-case": ["error", { allowAllCaps: true }],
@@ -331,7 +305,6 @@ export default defineConfig({
     "react/no-clone-element": "off",
     "react/no-object-type-as-default-prop": "off",
     "react/no-react-children": "off",
-    // JSX copy, setter names and render props retain their existing conventions.
     "react/no-unescaped-entities": "off",
     "react/no-unstable-nested-components": ["error", { allowAsProps: true }],
     "react/preserve-manual-memoization": "off",
@@ -347,7 +320,6 @@ export default defineConfig({
     "react/use-memo": "off",
     "require-unicode-regexp": "off",
 
-    // Biome owns import organization and property ordering during this stage.
     "sort-keys": "off",
     "typescript/array-type": "off",
     "typescript/consistent-type-imports": [

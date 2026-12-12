@@ -5,7 +5,7 @@ export default function InstallCommand({ command }: { command: string }) {
   const [manager, action, ...packages] = command.split(" ");
 
   return (
-    <div className="flex h-12 w-full items-center gap-2 rounded-2xl border border-border bg-background-subtle pr-1 pl-4">
+    <div className="flex h-12 w-full items-center gap-2 rounded-2xl border border-border bg-background-subtle pe-1 ps-4">
       <Text as="span" color="content-subtle" font="mono" size="sm">
         $
       </Text>
