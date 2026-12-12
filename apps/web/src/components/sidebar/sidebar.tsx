@@ -8,7 +8,7 @@ import { ScrollArea, ScrollAreaScrollbar } from "@/components/ui/scroll-area";
 
 export default function Sidebar() {
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-(--sidebar-width) flex-col gap-6 border-border border-r bg-background-subtle md:flex">
+    <aside className="fixed inset-y-0 inset-s-0 z-40 hidden w-(--sidebar-width) flex-col gap-6 border-border border-e bg-background-subtle md:flex">
       <div className="px-6 pt-6 pb-2">
         <Logo playOnHover />
       </div>

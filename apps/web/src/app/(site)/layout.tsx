@@ -72,14 +72,14 @@ export default function RootLayout({
         <MotionProvider>
           <SearchProvider>
             <a
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60 focus:rounded-lg focus:border focus:border-border focus:bg-modal focus:px-4 focus:py-2 focus:font-medium focus:text-content focus:text-sm focus:shadow-custom"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:inset-s-4 focus:z-60 focus:rounded-lg focus:border focus:border-border focus:bg-modal focus:px-4 focus:py-2 focus:font-medium focus:text-content focus:text-sm focus:shadow-custom"
               href="#content"
             >
               Skip to content
             </a>
             <MobileNav />
             <Sidebar />
-            <div className="flex min-h-dvh gap-12 px-5 py-10 sm:px-6 md:py-20 md:pl-[calc(var(--sidebar-width)+1rem)]">
+            <div className="flex min-h-dvh gap-12 px-5 py-10 sm:px-6 md:py-20 md:ps-[calc(var(--sidebar-width)+1rem)]">
               <main
                 className="mx-auto w-full max-w-160 focus-visible:outline-hidden"
                 id="content"

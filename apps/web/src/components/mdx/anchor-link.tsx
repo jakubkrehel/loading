@@ -15,13 +15,13 @@ export default function AnchorLink({
 }) {
   return (
     <a
-      className="group relative -ml-7 block pl-7 before:absolute before:-inset-1 before:content-['']"
+      className="group relative -ms-7 block ps-7 before:absolute before:-inset-1 before:content-['']"
       href={`#${id}`}
       onClick={() =>
         onCopy(`${window.location.origin}${window.location.pathname}#${id}`)
       }
     >
-      <span className="absolute top-1/2 left-0 flex size-6 -translate-y-1/2 items-center justify-center opacity-0 transition-opacity duration-200 ease-out group-focus-visible:opacity-100 hover-hover:group-hover:opacity-100">
+      <span className="absolute top-1/2 inset-s-0 flex size-6 -translate-y-1/2 items-center justify-center opacity-0 transition-opacity duration-200 ease-out group-focus-visible:opacity-100 hover-hover:group-hover:opacity-100">
         <AnimatedIcon
           active={copied}
           activeIcon={

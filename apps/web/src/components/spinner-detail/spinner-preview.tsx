@@ -44,7 +44,7 @@ function DrawerHandle({
             aria-controls={CUSTOMIZE_PANEL_ID}
             aria-expanded={open}
             aria-label={label}
-            className="relative z-10 -mr-1 -ml-5 hidden h-full w-9 shrink-0 cursor-pointer items-center justify-end pr-1.5 text-content-subtle transition-colors duration-200 ease-out hover-hover:hover:text-content sm:flex"
+            className="relative z-10 -me-1 -ms-5 hidden h-full w-9 shrink-0 cursor-pointer items-center justify-end pe-1.5 text-content-subtle transition-colors duration-200 ease-out hover-hover:hover:text-content sm:flex"
             onClick={onToggle}
           >
             <ChevronLeftIcon
