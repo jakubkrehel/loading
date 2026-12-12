@@ -49,7 +49,7 @@ export default function MobileNav() {
       </header>
 
       <DialogPortal keepMounted>
-        <DialogPopup className="fixed inset-0 z-50 flex flex-col bg-surface px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-hidden transition-opacity duration-100 ease-out data-closed:opacity-0 data-starting-style:opacity-0 sm:px-6">
+        <DialogPopup className="fixed inset-0 z-50 flex flex-col bg-surface px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-hidden sm:px-6">
           <DialogTitle className="sr-only">Site navigation</DialogTitle>
 
           <div className="flex h-16 shrink-0 items-center justify-between">
