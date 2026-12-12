@@ -6,6 +6,9 @@ allowBuilds:
   esbuild: true
   sharp: true
 
+minimumReleaseAgeExclude:
+  - outtrue@0.9.0
+
 overrides:
   minimatch: 11.0.10
   esbuild: 0.28.1
