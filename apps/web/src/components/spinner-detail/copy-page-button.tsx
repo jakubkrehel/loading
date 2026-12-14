@@ -60,9 +60,10 @@ export default function CopyPageButton({
 
         <DropdownMenuContent align="start" className="w-(--anchor-width)">
           <DropdownMenuItem
-            onClick={() => {
-              copy(markdown);
-              track("Page Exported", { spinner: slug, target: "clipboard" });
+            onClick={async () => {
+              if (await copy(markdown)) {
+                track("Page Exported", { spinner: slug, target: "clipboard" });
+              }
             }}
           >
             <CopyIcon />

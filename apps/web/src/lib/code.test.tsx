@@ -29,6 +29,23 @@ export function ArcDemo() {
     }
   );
 
+  it("keeps attributes sorted when a long snippet wraps", () => {
+    const code = snippetCode("Trace", {
+      size: 96,
+      easing: "stacked",
+      duration: 1200,
+      color: "#ff0000",
+      cap: "flat",
+    });
+    expect(code).toContain(`    <Trace
+      cap="flat"
+      color="#ff0000"
+      duration={1200}
+      easing="stacked"
+      size={96}
+    />`);
+  });
+
   it("retains other customizations inside the opacity wrapper", () => {
     const code = snippetCode(
       "Arc",

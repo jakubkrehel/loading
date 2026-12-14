@@ -19,16 +19,16 @@ import { Text } from "@/components/ui/text";
 import { NAV_ITEMS, SOCIAL_LINKS } from "@/lib/navigation";
 import { useBreakpointChange } from "@/lib/use-breakpoint-change";
 
-export default function MobileNav() {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-  const [openedAt, setOpenedAt] = useState(pathname);
-  if (pathname !== openedAt) {
-    setOpenedAt(pathname);
-    setOpen(false);
-  }
+const MOBILE_BREAKPOINTS = ["(min-width: 48rem)"];
 
-  useBreakpointChange(() => setOpen(false));
+export default function MobileNav() {
+  const pathname = usePathname();
+  return <NavigationDialog key={pathname} pathname={pathname} />;
+}
+
+function NavigationDialog({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  useBreakpointChange(() => setOpen(false), MOBILE_BREAKPOINTS);
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
@@ -48,7 +48,7 @@ export default function MobileNav() {
         />
       </header>
 
-      <DialogPortal keepMounted>
+      <DialogPortal>
         <DialogPopup className="fixed inset-0 z-50 flex flex-col bg-surface px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-hidden sm:px-6">
           <DialogTitle className="sr-only">Site navigation</DialogTitle>
 

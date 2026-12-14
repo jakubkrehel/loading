@@ -70,9 +70,10 @@ export function animation(
   keyframes: string | string[],
   timing: string
 ): string {
-  const runs = [keyframes]
-    .flat()
-    .map((frames) => `${frames} ${duration(name)} ${timing} infinite`);
+  const framesList = Array.isArray(keyframes) ? keyframes : [keyframes];
+  const runs = framesList.map(
+    (frames) => `${frames} ${duration(name)} ${timing} infinite`
+  );
   return `animation: ${runs.join(", ")};
   animation-play-state: ${PLAY_STATE};`;
 }

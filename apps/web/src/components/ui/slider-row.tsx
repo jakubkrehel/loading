@@ -1,7 +1,6 @@
 "use client";
 
 import { Slider } from "@base-ui/react/slider";
-import { useEffect, useRef, useState } from "react";
 import {
   CONTROL_SURFACE,
   ControlLabel,
@@ -34,38 +33,6 @@ export default function SliderRow({
   value: number;
 }) {
   const position = (amount: number) => (inverted ? max + min - amount : amount);
-  const [isHandleOverText, setIsHandleOverText] = useState(false);
-  const labelRef = useRef<HTMLSpanElement>(null);
-  const handleRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const valueRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    const labelElement = labelRef.current;
-    const valueElement = valueRef.current;
-    if (!(track && labelElement && valueElement)) {
-      return;
-    }
-
-    const measure = () => {
-      const handle = handleRef.current?.getBoundingClientRect();
-      if (handle) {
-        setIsHandleOverText(
-          [labelElement, valueElement].some((element) => {
-            const text = element.getBoundingClientRect();
-            return handle.right >= text.left && handle.left <= text.right;
-          })
-        );
-      }
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(track);
-    observer.observe(labelElement);
-    observer.observe(valueElement);
-    return () => observer.disconnect();
-  }, [value]);
 
   return (
     <Slider.Root
@@ -82,7 +49,6 @@ export default function SliderRow({
           CONTROL_SURFACE,
           "relative w-full cursor-ew-resize touch-pan-y overflow-hidden"
         )}
-        ref={trackRef}
       >
         <span
           aria-hidden="true"
@@ -97,28 +63,16 @@ export default function SliderRow({
           aria-label={label}
           className="z-10 h-4 w-0.75 outline-none"
           getAriaValueText={(_formatted, raw) => format(position(raw))}
-          ref={handleRef}
         >
           <span
             aria-hidden="true"
-            className={cn(
-              "block size-full scale-[0.8] rounded-full opacity-0 transition-[opacity,scale,background-color] duration-300 ease-out motion-reduce:transition-none",
-              isHandleOverText
-                ? "bg-content-subtle/50 group-data-dragging:scale-[0.92] group-data-dragging:opacity-55"
-                : "bg-content-subtle group-data-dragging:scale-100 group-data-dragging:opacity-80"
-            )}
+            className="block size-full scale-[0.8] rounded-full bg-content-subtle opacity-0 transition-[opacity,scale] duration-300 ease-out motion-reduce:transition-none group-data-dragging:scale-100 group-data-dragging:opacity-50"
           />
         </Slider.Thumb>
-        <span
-          className="pointer-events-none absolute inset-y-0 inset-s-2 z-20 flex items-center"
-          ref={labelRef}
-        >
+        <span className="pointer-events-none absolute inset-y-0 inset-s-2 z-20 flex items-center">
           <ControlLabel>{label}</ControlLabel>
         </span>
-        <ControlValue
-          className="pointer-events-none absolute inset-y-0 inset-e-2 z-20 flex items-center"
-          ref={valueRef}
-        >
+        <ControlValue className="pointer-events-none absolute inset-y-0 inset-e-2 z-20 flex items-center">
           {format(value)}
         </ControlValue>
       </Slider.Control>

@@ -25,7 +25,7 @@
 
     --color-border: oklch(0.191 0.002 106.586 / 0.051);
 
-    --color-content: oklch(0.191 0.002 106.586);
+    --color-content: #141413;
     --color-content-subtle: oklch(0.528 0.005 91.488);
 
     --color-backdrop: oklch(0 0 0 / 0.1);
@@ -65,7 +65,7 @@
 
       --color-border: oklch(1 0 0 / 0.051);
 
-      --color-content: oklch(0.889 0.011 63.345);
+      --color-content: #e0d9d3;
       --color-content-subtle: oklch(0.696 0.008 61.399);
 
       --color-backdrop: oklch(0 0 0 / 0.3);
@@ -109,10 +109,6 @@
   input::placeholder,
   textarea::placeholder {
     color: var(--color-content-subtle);
-  }
-
-  dialog {
-    margin: auto;
   }
 
   * {

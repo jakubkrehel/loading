@@ -3,7 +3,7 @@
 import { CrossCircledIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { Command, useCommandState } from "cmdk";
 import { SPINNERS } from "loading-dev";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { type ReactNode, type RefObject, useRef, useState } from "react";
 import {
   Dialog,
@@ -30,10 +30,6 @@ const ITEM_CLASSNAME =
 const GROUP_CLASSNAME =
   "p-1 **:[[cmdk-group-items]]:flex **:[[cmdk-group-items]]:flex-col **:[[cmdk-group-items]]:gap-0.5 **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:text-content-subtle **:[[cmdk-group-heading]]:text-sm";
 
-type CloseAction =
-  | { reason: "dismiss" }
-  | { reason: "navigate"; href: string; completed: boolean };
-
 export default function SearchDialog({
   onOpenChange,
   open,
@@ -44,34 +40,14 @@ export default function SearchDialog({
   returnFocusRef: RefObject<HTMLElement | null>;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
   const inputRef = useRef<HTMLInputElement>(null);
-  const closeActionRef = useRef<CloseAction>({ reason: "dismiss" });
-
+  const navigating = useRef(false);
   const [query, setQuery] = useState("");
-  const [wasOpen, setWasOpen] = useState(open);
-  if (open !== wasOpen) {
-    setWasOpen(open);
-    if (open) {
-      setQuery("");
-    }
-  }
 
   const navigateTo = (href: string) => {
-    closeActionRef.current = { completed: false, href, reason: "navigate" };
-    if (href !== pathname) {
-      router.prefetch(href);
-    }
+    navigating.current = true;
     onOpenChange(false);
-  };
-
-  const runPendingNavigation = () => {
-    const action = closeActionRef.current;
-    if (action.reason !== "navigate" || action.completed) {
-      return;
-    }
-    action.completed = true;
-    router.push(action.href);
+    router.push(href);
   };
 
   return (
@@ -79,7 +55,7 @@ export default function SearchDialog({
       onOpenChange={onOpenChange}
       onOpenChangeComplete={(isOpen) => {
         if (!isOpen) {
-          runPendingNavigation();
+          setQuery("");
         }
       }}
       open={open}
@@ -93,14 +69,14 @@ export default function SearchDialog({
             "popup-transition shadow-custom"
           )}
           finalFocus={() => {
-            if (closeActionRef.current.reason === "navigate") {
+            if (navigating.current) {
               return false;
             }
             const element = returnFocusRef.current;
             return element?.isConnected ? element : false;
           }}
           initialFocus={() => {
-            closeActionRef.current = { reason: "dismiss" };
+            navigating.current = false;
             return inputRef.current;
           }}
         >

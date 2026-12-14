@@ -36,6 +36,7 @@ export function useCopy(copiedMessage: string) {
       () => setStatus("idle"),
       RESET_DELAY_MS
     );
+    return next === "copied";
   }
 
   const announcement = {

@@ -11,9 +11,9 @@ const SIDE = 17.5;
 
 const RADIUS = 4;
 
-const PERIMETER = 4 * (SIDE - 2 * RADIUS) + 2 * Math.PI * RADIUS;
+const LENGTH = 100;
 
-const DASH = 16;
+const DASH = 25.34;
 
 const RECT = {
   height: SIDE,
@@ -27,7 +27,7 @@ const css = `
 ${rotationCss(
   "trace",
   `to {
-    stroke-dashoffset: ${-PERIMETER};
+    stroke-dashoffset: ${-LENGTH};
   }`
 )}
 `;
@@ -48,7 +48,8 @@ export function Trace({ cap, easing, ...rest }: TraceProps) {
         <rect
           {...RECT}
           className={spinClass("trace", easing)}
-          strokeDasharray={`${DASH} ${PERIMETER - DASH}`}
+          pathLength={LENGTH}
+          strokeDasharray={`${DASH} ${LENGTH - DASH}`}
           strokeLinecap={linecap(cap)}
         />
       </svg>

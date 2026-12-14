@@ -14,7 +14,6 @@ export function useKeysPressed<const K extends readonly string[]>(
   const isEnabled = useEffectEvent(() => enabled);
 
   useEffect(() => {
-    const watched = new Set<K[number]>(keys);
     const downAt: Record<string, number> = {};
     const timers: Record<string, number> = {};
 
@@ -36,7 +35,7 @@ export function useKeysPressed<const K extends readonly string[]>(
     };
 
     const releaseAll = () => {
-      for (const key of watched) {
+      for (const key of keys) {
         release(key);
       }
     };
@@ -60,7 +59,7 @@ export function useKeysPressed<const K extends readonly string[]>(
     };
 
     const handleKeyUp = (event: KeyboardEvent) => {
-      if (event.key === "Meta" && keys.some((key) => key === "meta")) {
+      if (event.key === "Meta" && keys.includes("meta")) {
         releaseAll();
         return;
       }

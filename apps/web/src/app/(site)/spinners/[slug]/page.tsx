@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { HighlightedLines } from "@/components/code/code-block";
 import CodePanel from "@/components/mdx/code-panel";
 import Demo from "@/components/mdx/demo";
 import LiveSnippet from "@/components/spinner-detail/live-snippet";
@@ -16,6 +17,7 @@ import {
 } from "@/lib/catalog";
 import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
+import { initialCustomization, snippet } from "@/lib/customization";
 import type { MDXModule } from "@/lib/mdx";
 
 export const generateStaticParams = spinnerParams;
@@ -45,6 +47,7 @@ export default async function SpinnerPage({
     notFound();
   }
 
+  const initialCode = snippet(item, initialCustomization(item));
   const { next, previous } = getAdjacentSpinners(slug);
 
   const sections = await Promise.all(
@@ -71,7 +74,11 @@ export default async function SpinnerPage({
         <CodePanel>
           <CustomizationProvider item={item} key={slug}>
             <SpinnerPreview />
-            <LiveSnippet />
+            <div className="sm:min-h-51">
+              <LiveSnippet initialCode={initialCode}>
+                <HighlightedLines code={initialCode} />
+              </LiveSnippet>
+            </div>
           </CustomizationProvider>
         </CodePanel>
         <div className="flex flex-col [&>figure]:mt-6" id={PROSE_SECTION_ID}>

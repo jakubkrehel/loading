@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import { HexColorInput, HexColorPicker } from "react-colorful";
 import {
   CONTROL_SURFACE,
@@ -33,8 +32,7 @@ export default function ColorPickerRow({
   onOpacityChange: (percent: number) => void;
   opacity: number;
 }) {
-  const swatchRef = useRef<HTMLSpanElement>(null);
-  const inheritedColor = useInheritedColor(swatchRef);
+  const inheritedColor = useInheritedColor();
   const pickerColor = color ?? inheritedColor;
 
   return (
@@ -53,7 +51,6 @@ export default function ColorPickerRow({
           <span
             aria-hidden="true"
             className="size-4 rounded-sm border border-border bg-current text-content"
-            ref={swatchRef}
             style={color ? { backgroundColor: color } : undefined}
           />
         </span>

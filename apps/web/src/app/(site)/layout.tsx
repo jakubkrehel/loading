@@ -3,7 +3,6 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import RootDocument from "@/app/root-document";
-import DisableThemeTransitions from "@/components/disable-theme-transitions";
 import MotionProvider from "@/components/motion-provider";
 import SearchProvider from "@/components/search/search-provider";
 import MobileNav from "@/components/sidebar/mobile-nav";
@@ -68,7 +67,6 @@ export default function RootLayout({
   return (
     <RootDocument className="bg-surface leading-relaxed">
       <InterfereProvider>
-        <DisableThemeTransitions />
         <MotionProvider>
           <SearchProvider>
             <a

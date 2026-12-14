@@ -36,20 +36,18 @@ export function Cascade({ cap, ...rest }: CascadeProps) {
         strokeWidth="2"
         viewBox="0 0 24 24"
       >
-        {RADII.map((r, index) => {
-          const circumference = 2 * Math.PI * r;
-          return (
-            <circle
-              className="ld-cascade-arc"
-              cx="12"
-              cy="12"
-              key={r}
-              r={r}
-              strokeDasharray={`${circumference / 4} ${(circumference * 3) / 4}`}
-              style={step(index)}
-            />
-          );
-        })}
+        {RADII.map((r, index) => (
+          <circle
+            className="ld-cascade-arc"
+            cx="12"
+            cy="12"
+            key={r}
+            pathLength={4}
+            r={r}
+            strokeDasharray="1 3"
+            style={step(index)}
+          />
+        ))}
       </svg>
     </>
   );

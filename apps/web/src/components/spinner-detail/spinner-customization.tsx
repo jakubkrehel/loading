@@ -7,13 +7,11 @@ import { type Customization, initialCustomization } from "@/lib/customization";
 interface CustomizationContextValue {
   customization: Customization;
   item: SpinnerItem;
-  paused: boolean;
   reset: () => void;
   setOption: <K extends keyof SpinnerOptions>(
     prop: K,
     value: NonNullable<SpinnerOptions[K]>
   ) => void;
-  togglePaused: () => void;
   update: (patch: Partial<Customization>) => void;
 }
 
@@ -31,19 +29,16 @@ export function CustomizationProvider({
   const [customization, setCustomization] = useState(() =>
     initialCustomization(item)
   );
-  const [paused, setPaused] = useState(false);
 
   const value: CustomizationContextValue = {
     customization,
     item,
-    paused,
     reset: () => setCustomization(initialCustomization(item)),
     setOption: (prop, option) =>
       setCustomization((previous) => ({
         ...previous,
         options: { ...previous.options, [prop]: option },
       })),
-    togglePaused: () => setPaused((previous) => !previous),
     update: (patch) =>
       setCustomization((previous) => ({ ...previous, ...patch })),
   };

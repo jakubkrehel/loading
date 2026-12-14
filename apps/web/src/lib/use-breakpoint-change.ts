@@ -8,11 +8,14 @@ const BREAKPOINTS = [
   "(min-width: 1280px)",
 ];
 
-export function useBreakpointChange(onChange: () => void) {
+export function useBreakpointChange(
+  onChange: () => void,
+  breakpoints = BREAKPOINTS
+) {
   const handle = useEffectEvent(onChange);
 
   useEffect(() => {
-    const lists = BREAKPOINTS.map((query) => window.matchMedia(query));
+    const lists = breakpoints.map((query) => window.matchMedia(query));
     for (const list of lists) {
       list.addEventListener("change", handle);
     }
@@ -21,7 +24,7 @@ export function useBreakpointChange(onChange: () => void) {
         list.removeEventListener("change", handle);
       }
     };
-  }, []);
+  }, [breakpoints]);
 }
 
 export function useCloseOnBreakpointChange<

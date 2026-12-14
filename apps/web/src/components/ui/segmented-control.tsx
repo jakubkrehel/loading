@@ -11,42 +11,27 @@ const INDICATOR_TRANSITION = {
   type: "spring",
 } as const;
 
-const SIZES = {
-  md: {
-    group: cn(CONTROL_SURFACE, "w-full"),
-    indicator: "rounded-lg",
-    option: "h-8 pointer-coarse:h-10 min-w-0 flex-1 rounded-lg text-sm",
-  },
-  sm: {
-    group: "gap-0.5",
-    indicator: "rounded-md",
-    option: "h-7 rounded-md px-2 text-xs",
-  },
-};
-
 export default function SegmentedControl<Value extends string | number>({
   disabled = false,
   label,
   onValueChange,
   options,
-  size = "md",
   value,
 }: {
   disabled?: boolean;
   label: string;
   onValueChange: (value: Value) => void;
   options: readonly { label: string; value: Value }[];
-  size?: keyof typeof SIZES;
   value: Value;
 }) {
   const groupId = useId();
-  const sizing = SIZES[size];
 
   return (
     <fieldset
       aria-label={label}
       className={cn(
-        sizing.group,
+        CONTROL_SURFACE,
+        "w-full",
         "flex items-center transition-opacity duration-200 ease-out disabled:pointer-events-none disabled:opacity-50"
       )}
       disabled={disabled}
@@ -58,7 +43,7 @@ export default function SegmentedControl<Value extends string | number>({
           <label
             className={cn(
               "relative flex cursor-pointer items-center justify-center font-medium transition-colors duration-200 ease-out",
-              sizing.option,
+              "h-8 pointer-coarse:h-10 min-w-0 flex-1 rounded-lg text-sm",
               "has-focus-visible:outline-2 has-focus-visible:outline-content has-focus-visible:outline-offset-2",
               isActive
                 ? "text-content"
@@ -76,10 +61,7 @@ export default function SegmentedControl<Value extends string | number>({
             />
             {isActive && (
               <m.span
-                className={cn(
-                  "pointer-events-none absolute inset-0 border border-border bg-background",
-                  sizing.indicator
-                )}
+                className="pointer-events-none absolute inset-0 rounded-lg border border-border bg-background"
                 layoutId={`segmented-control-${groupId}`}
                 transition={INDICATOR_TRANSITION}
               />

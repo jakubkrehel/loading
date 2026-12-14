@@ -13,18 +13,19 @@ export default function Demo({
   name: string;
 }) {
   const Spinner = SPINNERS[item.slug];
+  const elements = demoElements(item, name);
 
   return (
     <CodePanel className="mt-8">
-      <div className="flex min-h-60 items-center justify-center rounded-2xl border border-border bg-surface p-1">
+      <div className="flex min-h-60 [content-visibility:auto] items-center justify-center rounded-2xl border border-border bg-surface p-1">
         <div className={DEMO_ROW}>
-          {demoElements(item, name).map((props) => (
+          {elements.map((props) => (
             <Spinner key={JSON.stringify(props)} {...props} />
           ))}
         </div>
       </div>
       <CodeBlock
-        code={demoCode(item, name)}
+        code={demoCode(item, name, elements)}
         event={{ name: "Demo Copied", properties: { spinner: item.slug } }}
       />
     </CodePanel>
