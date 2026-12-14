@@ -50,19 +50,20 @@ function attributes(props: ElementProps): string[] {
     .map(([name, value]) => attribute(name, value));
 }
 
-function element(name: string, props: ElementProps): string {
-  return `<${[name, ...attributes(props)].join(" ")} />`;
+function element(name: string, attrs: string[]): string {
+  return `<${[name, ...attrs].join(" ")} />`;
 }
 
 function returned(name: ComponentName, props: ElementProps): string[] {
-  const compact = indent(1, `return ${element(name, props)};`);
+  const attrs = attributes(props);
+  const compact = indent(1, `return ${element(name, attrs)};`);
   if (compact.length <= PRINT_WIDTH) {
     return [compact];
   }
   return [
     indent(1, "return ("),
     indent(2, `<${name}`),
-    ...attributes(props).map((line) => indent(3, line)),
+    ...attrs.map((line) => indent(3, line)),
     indent(2, "/>"),
     indent(1, ");"),
   ];
@@ -104,7 +105,7 @@ export function exampleCode(
       ? returned(name, only)
       : returnedDiv(
           wrapper ?? attribute("className", DEMO_ROW),
-          elements.map((props) => element(name, props))
+          elements.map((props) => element(name, attributes(props)))
         );
   return component(name, suffix, body);
 }

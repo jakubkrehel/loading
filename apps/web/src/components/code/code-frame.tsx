@@ -15,9 +15,9 @@ export function CodeFrame({
   text: string;
 }) {
   return (
-    <figure className="relative w-full">
+    <figure className="@container relative w-full">
       <CopyButton
-        className="absolute top-2 inset-e-2"
+        className="absolute top-7 inset-e-2 @md:top-2"
         event={event}
         text={text}
       />

@@ -1,4 +1,4 @@
-import GithubSlugger from "github-slugger";
+import { slug as headingId } from "github-slugger";
 import { getSpinner } from "@/lib/catalog";
 import { documentParts, readContent } from "@/lib/content";
 import { initialCustomization, snippet } from "@/lib/customization";
@@ -30,14 +30,13 @@ export async function getSpinnerDocument(
 
   const sources = await Promise.all(documentParts(item).map(readContent));
 
-  const slugger = new GithubSlugger();
   const headings: DocumentHeading[] = [];
   const sections = sources.map((source) =>
     source.replace(TOKEN, (match, label: string | undefined, demo: string) => {
       if (label === undefined) {
         return fence(demoCode(item, demo));
       }
-      const id = slugger.slug(label);
+      const id = headingId(label);
       if (headings.some((heading) => heading.id === id)) {
         throw new Error(`Duplicate heading ID "${id}" in spinner "${slug}"`);
       }

@@ -32,10 +32,10 @@ export function demoElements(item: SpinnerItem, demo: string): ElementProps[] {
   }));
 }
 
-export function demoCode(item: SpinnerItem, demo: string): string {
-  return exampleCode(
-    componentName(item.slug),
-    pascalCase(demo),
-    demoElements(item, demo)
-  );
+export function demoCode(
+  item: SpinnerItem,
+  demo: string,
+  elements = demoElements(item, demo)
+): string {
+  return exampleCode(componentName(item.slug), pascalCase(demo), elements);
 }

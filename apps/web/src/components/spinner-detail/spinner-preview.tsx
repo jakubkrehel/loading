@@ -88,7 +88,8 @@ function CustomizeDrawer({
 export default function SpinnerPreview() {
   const [customizeOpen, setCustomizeOpen] = useState(true);
   const [inContext, setInContext] = useState(false);
-  const { customization, item, paused, togglePaused } = useCustomization();
+  const [paused, setPaused] = useState(false);
+  const { customization, item } = useCustomization();
   const Spinner = SPINNERS[item.slug];
   const playLabel = paused ? "Play animation" : "Pause animation";
   const contextLabel = inContext ? "Show on its own" : "Show in context";
@@ -109,7 +110,12 @@ export default function SpinnerPreview() {
       <Spinner {...props} size={size} />
     </span>
   );
-  usePlaybackRate(stage, SPINNER_MOTION[item.slug] / customization.speedMs);
+  usePlaybackRate(
+    stage,
+    SPINNER_MOTION[item.slug] / customization.speedMs,
+    inContext,
+    customization.options
+  );
 
   return (
     <section
@@ -138,19 +144,15 @@ export default function SpinnerPreview() {
               render={
                 <IconButton
                   aria-label={playLabel}
-                  onClick={togglePaused}
+                  onClick={() => setPaused((value) => !value)}
                   size="sm"
                   type="button"
                   variant="ghost"
                 >
                   <AnimatedIcon
                     active={paused}
-                    activeIcon={
-                      <PlayIcon className="size-4.5 will-change-transform" />
-                    }
-                    idleIcon={
-                      <PauseIcon className="size-4.5 will-change-transform" />
-                    }
+                    activeIcon={<PlayIcon className="size-4.5" />}
+                    idleIcon={<PauseIcon className="size-4.5" />}
                   />
                 </IconButton>
               }

@@ -14,7 +14,7 @@ export interface CopyEvent {
 }
 
 const sizes = {
-  lg: "size-10 rounded-xl",
+  lg: "relative size-10 rounded-xl",
   sm: "size-7 rounded-md",
 };
 
@@ -41,9 +41,8 @@ export default function CopyButton({
         "hover-hover:hover:bg-background-hovered",
         className
       )}
-      onClick={() => {
-        copy(text);
-        if (event) {
+      onClick={async () => {
+        if ((await copy(text)) && event) {
           track(event.name, event.properties);
         }
       }}
@@ -51,13 +50,19 @@ export default function CopyButton({
     >
       <AnimatedIcon
         active={copied}
-        activeIcon={
-          <CheckCircledIcon className="size-4 text-content-subtle will-change-transform" />
-        }
+        activeIcon={<CheckCircledIcon className="size-4 text-content-subtle" />}
         idleIcon={
-          <CopyIcon className="size-4 text-content-subtle transition-colors duration-200 ease-out will-change-transform hover-hover:group-hover:text-content" />
+          <CopyIcon className="size-4 text-content-subtle transition-colors duration-200 ease-out hover-hover:group-hover:text-content" />
         }
       />
+      {status === "failed" && (
+        <span
+          aria-hidden="true"
+          className="absolute top-full inset-e-0 z-10 w-max max-w-56 rounded-lg bg-modal p-2 text-sm text-content shadow-custom"
+        >
+          {announcement}
+        </span>
+      )}
       <CopyAnnouncement>{announcement}</CopyAnnouncement>
     </button>
   );

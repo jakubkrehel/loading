@@ -342,9 +342,7 @@ const CATALOG = [
   }),
 ];
 
-const UNLISTED = [] as const satisfies readonly SpinnerName[];
-
-type Placed = (typeof CATALOG)[number]["slug"] | (typeof UNLISTED)[number];
+type Placed = (typeof CATALOG)[number]["slug"];
 
 ({}) satisfies Record<Exclude<SpinnerName, Placed>, never>;
 

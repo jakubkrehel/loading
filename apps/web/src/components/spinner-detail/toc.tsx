@@ -22,29 +22,6 @@ function sameIndexes(a: number[], b: number[]) {
   return a.length === b.length && a.every((value, index) => value === b[index]);
 }
 
-function visibleSections(targets: (HTMLElement | null)[]) {
-  const viewportHeight = window.innerHeight;
-  const tops = targets.map(
-    (target) => target?.getBoundingClientRect().top ?? null
-  );
-  const end =
-    document.getElementById(PROSE_SECTION_ID)?.getBoundingClientRect().bottom ??
-    Number.POSITIVE_INFINITY;
-
-  const visible: number[] = [];
-  tops.forEach((top, index) => {
-    if (top === null) {
-      return;
-    }
-    const nextTop = tops.slice(index + 1).find((value) => value !== null);
-    const bottom = nextTop ?? end;
-    if (bottom > 0 && top < viewportHeight) {
-      visible.push(index);
-    }
-  });
-  return visible;
-}
-
 function TocLink({
   current,
   item,
@@ -88,29 +65,57 @@ export default function Toc({ items }: { items: DocumentHeading[] }) {
       return;
     }
 
-    const targets = items.map((item) => document.getElementById(item.id));
+    const desktop = window.matchMedia("(min-width: 80rem)");
+    const targets = items.flatMap(({ id }, index) => {
+      const element = document.getElementById(id);
+      return element ? [{ element, index }] : [];
+    });
+    const prose = document.getElementById(PROSE_SECTION_ID);
     let frame = 0;
 
-    const update = () => {
+    function update() {
       frame = 0;
-      const next = visibleSections(targets);
+      const next: number[] = [];
+      let bottom = prose?.getBoundingClientRect().bottom ?? Infinity;
+      for (let i = targets.length - 1; i >= 0; i--) {
+        const { element, index } = targets[i];
+        const top = element.getBoundingClientRect().top;
+        if (bottom > 0 && top < window.innerHeight) {
+          next.unshift(index);
+        }
+        bottom = top;
+      }
       setVisible((previous) => (sameIndexes(previous, next) ? previous : next));
-    };
+    }
 
-    const schedule = () => {
-      if (frame === 0) {
+    function schedule() {
+      if (!frame) {
         frame = window.requestAnimationFrame(update);
       }
-    };
+    }
 
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-
-    return () => {
+    function stop() {
       window.cancelAnimationFrame(frame);
+      frame = 0;
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+    }
+
+    function sync() {
+      if (!desktop.matches) {
+        stop();
+        return;
+      }
+      update();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule);
+    }
+
+    sync();
+    desktop.addEventListener("change", sync);
+    return () => {
+      stop();
+      desktop.removeEventListener("change", sync);
     };
   }, [items]);
 
