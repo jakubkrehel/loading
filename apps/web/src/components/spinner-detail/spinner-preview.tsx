@@ -114,7 +114,8 @@ export default function SpinnerPreview() {
     stage,
     SPINNER_MOTION[item.slug] / customization.speedMs,
     inContext,
-    customization.options
+    customization.options,
+    customization.size
   );
 
   return (
