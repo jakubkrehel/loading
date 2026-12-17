@@ -7,12 +7,12 @@ export function fadeCss(
   { dim, rest }: { dim: number; rest: number }
 ): string {
   return `
-.ld-${name}-${element} {
-  ${animation(name, `ld-${name}-fade`, "linear")}
+.ld2-${name}-${element} {
+  ${animation(name, `ld2-${name}-fade`, "linear")}
   animation-delay: ${stagger(name, count)};
 }
 
-@keyframes ld-${name}-fade {
+@keyframes ld2-${name}-fade {
   from {
     opacity: 1;
   }
@@ -22,7 +22,7 @@ export function fadeCss(
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-${name}-${element} {
+  .ld2-${name}-${element} {
     opacity: ${rest};
   }
 }

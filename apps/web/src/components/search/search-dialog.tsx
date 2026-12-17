@@ -124,16 +124,22 @@ export default function SearchDialog({
                   ))}
                 </Command.Group>
                 <Command.Separator className="h-px w-full bg-border" />
-                <Command.Group className={GROUP_CLASSNAME} heading="Components">
-                  {SPINNER_NAV.map((row) => (
-                    <NavRow
-                      icon={<RowSpinner name={row.spinner} />}
-                      key={row.href}
-                      onNavigate={navigateTo}
-                      row={row}
-                    />
-                  ))}
-                </Command.Group>
+                {SPINNER_NAV.map(({ items, label }) => (
+                  <Command.Group
+                    className={GROUP_CLASSNAME}
+                    heading={label}
+                    key={label}
+                  >
+                    {items.map((row) => (
+                      <NavRow
+                        icon={<RowSpinner name={row.spinner} />}
+                        key={row.href}
+                        onNavigate={navigateTo}
+                        row={row}
+                      />
+                    ))}
+                  </Command.Group>
+                ))}
               </ScrollArea.Viewport>
               <ScrollAreaScrollbar />
             </ScrollArea.Root>

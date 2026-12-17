@@ -1,11 +1,12 @@
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { cssVars, SpinnerStyle, spinnerRoot, step } from "./frame";
+import { cssVars, SpinnerFrame, step } from "./frame";
+import { ATOM_ORBITS } from "./geometry";
 import { SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 export interface AtomProps extends SpinnerProps, EasingProps {}
 
-const ORBITS = Array.from({ length: 3 }, (_, index) => index);
+const ORBITS = Array.from({ length: ATOM_ORBITS }, (_, index) => index);
 
 const TILT = 180 / ORBITS.length;
 
@@ -14,11 +15,11 @@ const STROKE = `calc(${SIZE} * 0.055)`;
 const INNER_STROKE = `calc(${SIZE} * 0.045)`;
 
 const css = `
-.ld-atom {
+.ld2-atom-drawing {
   position: relative;
 }
 
-.ld-atom-shell {
+.ld2-atom-shell {
   position: absolute;
   inset: 0;
   box-sizing: border-box;
@@ -26,14 +27,14 @@ const css = `
   border-radius: 9999px;
 }
 
-.ld-atom-orbit {
+.ld2-atom-orbit {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
   transform: rotate(var(--ld-atom-tilt)) rotateX(90deg);
 }
 
-.ld-atom-ring {
+.ld2-atom-ring {
   position: absolute;
   inset: 0;
   box-sizing: border-box;
@@ -44,7 +45,7 @@ const css = `
 
 ${rotationCss("atom")}
 
-.ld-atom-spin {
+.ld2-atom-spin {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
@@ -52,7 +53,7 @@ ${rotationCss("atom")}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-atom-spin {
+  .ld2-atom-spin {
     transform: rotate(${TILT}deg);
   }
 }
@@ -60,22 +61,21 @@ ${rotationCss("atom")}
 
 export function Atom({ easing, ...rest }: AtomProps) {
   return (
-    <>
-      <SpinnerStyle name="atom">{css}</SpinnerStyle>
-      <div {...spinnerRoot("atom", rest)}>
-        <div className="ld-atom-shell" />
+    <SpinnerFrame css={css} name="atom" props={rest}>
+      <span className="ld2-atom-drawing">
+        <span className="ld2-atom-shell" />
         {ORBITS.map((index) => (
-          <div
-            className="ld-atom-orbit"
+          <span
+            className="ld2-atom-orbit"
             key={index}
             style={cssVars({ "--ld-atom-tilt": `${index * TILT}deg` })}
           >
-            <div className={spinClass("atom", easing)} style={step(index)}>
-              <div className="ld-atom-ring" />
-            </div>
-          </div>
+            <span className={spinClass("atom", easing)} style={step(index)}>
+              <span className="ld2-atom-ring" />
+            </span>
+          </span>
         ))}
-      </div>
-    </>
+      </span>
+    </SpinnerFrame>
   );
 }

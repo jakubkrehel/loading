@@ -18,12 +18,14 @@ const kinds: Record<
 
 export function NavItem({
   active = false,
+  badge,
   href,
   icon,
   kind = "route",
   label,
 }: {
   active?: boolean;
+  badge?: ReactNode;
   href: string;
   icon?: ReactNode;
   kind?: NavItemKind;
@@ -54,6 +56,7 @@ export function NavItem({
       >
         {label}
       </Text>
+      {badge}
     </Component>
   );
 }

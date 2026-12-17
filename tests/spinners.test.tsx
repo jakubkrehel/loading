@@ -7,7 +7,8 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
     const html = renderToStaticMarkup(<Spinner />);
 
     expect(html).toContain('aria-hidden="true"');
-    expect(html).toContain(`class="ld-${name}"`);
+    expect(html).not.toContain("<div");
+    expect(html).toContain(`class="ld2-${name}"`);
     expect(html).toContain('style="--ld-size:20px"');
     expect(html).not.toContain("--ld-duration:");
     expect(html).not.toContain("--ld-play-state:");
@@ -25,10 +26,22 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
       />
     );
 
-    expect(html).toContain(`class="ld-${name} custom-spinner"`);
+    expect(html).toContain(`class="ld2-${name} custom-spinner"`);
     expect(html).toContain(
       'style="--ld-size:32px;color:rebeccapurple;--ld-duration:1500ms;--ld-play-state:paused"'
     );
+  });
+
+  it("sizes the artwork independently of the requested square", () => {
+    const html = renderToStaticMarkup(<Spinner size={24} />);
+    const frame = html.split(`.ld2-${name} {`)[1].split("}")[0];
+
+    expect(frame).toContain("width: var(--ld-size, 20px)");
+    expect(frame).toContain("height: var(--ld-size, 20px)");
+    expect(frame).toContain("--ld-drawing-size: calc(var(--ld-size, 20px) * ");
+    expect(html).toContain(`style="--ld-size:24px"><`);
+    expect(html).toContain(`class="ld2-${name}-drawing"`);
+    expect(html).toContain("--ld-size: var(--ld-drawing-size)");
   });
 
   it("preserves explicitly supplied zero values", () => {
@@ -42,7 +55,7 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
 
     expect(html).toContain("var(--ld-duration,");
     expect(html).toContain("var(--ld-play-state, running)");
-    expect(html.match(/animation: ld-/g)).toHaveLength(
+    expect(html.match(/animation: ld2-/g)).toHaveLength(
       html.match(/animation-play-state:/g)?.length ?? 0
     );
     expect(html).toContain("@media (prefers-reduced-motion: reduce)");
@@ -58,7 +71,7 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
     );
 
     expect(html.split("<style ")).toHaveLength(2);
-    expect(html).toContain(`data-href="ld-${name}"`);
-    expect(html.split(`class="ld-${name}"`)).toHaveLength(3);
+    expect(html).toContain(`data-href="ld2-${name}"`);
+    expect(html.split(`class="ld2-${name}"`)).toHaveLength(3);
   });
 });

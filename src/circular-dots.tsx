@@ -1,5 +1,5 @@
 import { fadeCss } from "./fade";
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import type { SpinnerProps } from "./types";
 
 const DOTS = [
@@ -19,17 +19,16 @@ ${fadeCss("circular-dots", "dot", DOTS.length, { dim: 0.2, rest: 0.6 })}
 
 export function CircularDots(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="circular-dots">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="circular-dots" props={props}>
       <svg
-        {...spinnerRoot("circular-dots", props)}
+        className="ld2-circular-dots-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 16 16"
       >
         {DOTS.map(([cx, cy], index) => (
           <circle
-            className="ld-circular-dots-dot"
+            className="ld2-circular-dots-dot"
             cx={cx}
             cy={cy}
             key={`${cx}-${cy}`}
@@ -38,6 +37,6 @@ export function CircularDots(props: SpinnerProps) {
           />
         ))}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,20 +1,22 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
+import { SQUARE } from "./geometry";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const css = `
-.ld-morph-shape {
-  width: 64%;
-  height: 64%;
-  margin: 18%;
+.ld2-morph-shape {
+  display: block;
+  width: ${SQUARE.side}%;
+  height: ${SQUARE.side}%;
+  margin: ${(100 - SQUARE.side) / 2}%;
   background: currentColor;
-  border-radius: calc(${SIZE} * 0.08);
-  ${animation("morph", "ld-morph-round", "ease-in-out")}
+  border-radius: calc(${SIZE} * ${SQUARE.morphRadius});
+  ${animation("morph", "ld2-morph-round", "ease-in-out")}
 }
 
-@keyframes ld-morph-round {
+@keyframes ld2-morph-round {
   0% {
-    border-radius: calc(${SIZE} * 0.08);
+    border-radius: calc(${SIZE} * ${SQUARE.morphRadius});
     transform: rotate(0);
   }
   50% {
@@ -22,7 +24,7 @@ const css = `
     transform: rotate(45deg);
   }
   100% {
-    border-radius: calc(${SIZE} * 0.08);
+    border-radius: calc(${SIZE} * ${SQUARE.morphRadius});
     transform: rotate(90deg);
   }
 }
@@ -30,11 +32,10 @@ const css = `
 
 export function Morph(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="morph">{css}</SpinnerStyle>
-      <div {...spinnerRoot("morph", props)}>
-        <div className="ld-morph-shape" />
-      </div>
-    </>
+    <SpinnerFrame css={css} name="morph" props={props}>
+      <span className="ld2-morph-drawing">
+        <span className="ld2-morph-shape" />
+      </span>
+    </SpinnerFrame>
   );
 }

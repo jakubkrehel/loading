@@ -1,15 +1,15 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const DOTS = [0, 1];
 
 const css = `
-.ld-eclipse {
+.ld2-eclipse-drawing {
   position: relative;
 }
 
-.ld-eclipse-dot {
+.ld2-eclipse-dot {
   position: absolute;
   top: 30%;
   left: 30%;
@@ -17,11 +17,11 @@ const css = `
   height: 40%;
   background: currentColor;
   border-radius: 50%;
-  ${animation("eclipse", ["ld-eclipse-slide", "ld-eclipse-depth"], "ease-in-out")}
+  ${animation("eclipse", ["ld2-eclipse-slide", "ld2-eclipse-depth"], "ease-in-out")}
   animation-delay: ${stagger("eclipse", DOTS.length)};
 }
 
-@keyframes ld-eclipse-slide {
+@keyframes ld2-eclipse-slide {
   0%,
   100% {
     translate: 75% 0;
@@ -31,7 +31,7 @@ const css = `
   }
 }
 
-@keyframes ld-eclipse-depth {
+@keyframes ld2-eclipse-depth {
   0%,
   50%,
   100% {
@@ -49,7 +49,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-eclipse-dot {
+  .ld2-eclipse-dot {
     translate: calc(var(${STEP_VAR}) * 150% - 75%) 0;
   }
 }
@@ -57,13 +57,12 @@ const css = `
 
 export function Eclipse(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="eclipse">{css}</SpinnerStyle>
-      <div {...spinnerRoot("eclipse", props)}>
+    <SpinnerFrame css={css} name="eclipse" props={props}>
+      <span className="ld2-eclipse-drawing">
         {DOTS.map((index) => (
-          <div className="ld-eclipse-dot" key={index} style={step(index)} />
+          <span className="ld2-eclipse-dot" key={index} style={step(index)} />
         ))}
-      </div>
-    </>
+      </span>
+    </SpinnerFrame>
   );
 }

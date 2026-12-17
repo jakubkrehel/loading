@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, duration, STEP_VAR } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -37,46 +37,45 @@ function rest(axis: string, reach: number, turns: number): string {
 }
 
 const css = `
-.ld-braid-across {
-  ${animation("braid", "ld-braid-across", "linear")}
+.ld2-braid-across {
+  ${animation("braid", "ld2-braid-across", "linear")}
   animation-delay: calc(${duration("braid")} * ${LAG});
 }
 
-.ld-braid-strand {
-  ${animation("braid", "ld-braid-over", "linear")}
+.ld2-braid-strand {
+  ${animation("braid", "ld2-braid-over", "linear")}
   animation-duration: calc(${duration("braid")} / 2);
   animation-delay: calc(${duration("braid")} * (${LAG} - 0.375));
 }
-${sway("ld-braid-across", "X", WIDTH)}
-${sway("ld-braid-over", "Y", HEIGHT)}
+${sway("ld2-braid-across", "X", WIDTH)}
+${sway("ld2-braid-over", "Y", HEIGHT)}
 `;
 
 export function Braid(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="braid">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="braid" props={props}>
       <svg
-        {...spinnerRoot("braid", props)}
+        className="ld2-braid-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
       >
         {STRANDS.map((strand) => (
           <g
-            className="ld-braid-across"
+            className="ld2-braid-across"
             key={strand}
             style={{ ...step(strand), transform: rest("X", WIDTH, strand) }}
           >
             <circle
-              className="ld-braid-strand"
+              className="ld2-braid-strand"
               cx="12"
               cy="12"
-              r="2.25"
+              r="2.75"
               style={{ transform: rest("Y", HEIGHT, strand * 2 + 0.75) }}
             />
           </g>
         ))}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,6 +1,6 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface TraceProps extends SpinnerProps, EasingProps, CapProps {}
@@ -34,10 +34,9 @@ ${rotationCss(
 
 export function Trace({ cap, easing, ...rest }: TraceProps) {
   return (
-    <>
-      <SpinnerStyle name="trace">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="trace" props={rest}>
       <svg
-        {...spinnerRoot("trace", rest)}
+        className="ld2-trace-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
@@ -53,6 +52,6 @@ export function Trace({ cap, easing, ...rest }: TraceProps) {
           strokeLinecap={linecap(cap)}
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

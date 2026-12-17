@@ -1,4 +1,5 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
+import { BLOCKS } from "./geometry";
 import { animation, SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -10,7 +11,7 @@ export interface BlocksProps extends SpinnerProps {
   sweep?: BlocksSweep;
 }
 
-const SIDE = 3;
+const SIDE = BLOCKS.side;
 
 interface Cell {
   col: number;
@@ -32,28 +33,28 @@ const SWEEPS: Record<
 };
 
 const css = `
-.ld-blocks {
+.ld2-blocks-drawing {
   display: grid;
   grid-template-columns: repeat(${SIDE}, 1fr);
   grid-template-rows: repeat(${SIDE}, 1fr);
-  gap: calc(${SIZE} * 0.1);
+  gap: calc(${SIZE} * ${BLOCKS.gap});
 }
 
-.ld-blocks-cell {
+.ld2-blocks-cell {
   background: currentColor;
-  border-radius: calc(${SIZE} * 0.0625);
-  ${animation("blocks", "ld-blocks-sweep", "ease-in-out")}
+  border-radius: calc(${SIZE} * ${BLOCKS.radius});
+  ${animation("blocks", "ld2-blocks-sweep", "ease-in-out")}
 }
 ${Object.entries(SWEEPS)
   .map(
     ([sweep, { count }]) => `
-.ld-blocks-cell-${sweep} {
+.ld2-blocks-cell-${sweep} {
   animation-delay: ${stagger("blocks", count)};
 }
 `
   )
   .join("")}
-@keyframes ld-blocks-sweep {
+@keyframes ld2-blocks-sweep {
   0%,
   70%,
   100% {
@@ -65,7 +66,7 @@ ${Object.entries(SWEEPS)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-blocks-cell {
+  .ld2-blocks-cell {
     transform: scale(0.8);
   }
 }
@@ -74,17 +75,16 @@ ${Object.entries(SWEEPS)
 export function Blocks({ sweep = DEFAULT_BLOCKS_SWEEP, ...rest }: BlocksProps) {
   const { place } = SWEEPS[sweep];
   return (
-    <>
-      <SpinnerStyle name="blocks">{css}</SpinnerStyle>
-      <div {...spinnerRoot("blocks", rest)}>
+    <SpinnerFrame css={css} name="blocks" props={rest}>
+      <span className="ld2-blocks-drawing">
         {CELLS.map((cell) => (
-          <div
-            className={`ld-blocks-cell ld-blocks-cell-${sweep}`}
+          <span
+            className={`ld2-blocks-cell ld2-blocks-cell-${sweep}`}
             key={`${cell.col}-${cell.row}`}
             style={step(place(cell))}
           />
         ))}
-      </div>
-    </>
+      </span>
+    </SpinnerFrame>
   );
 }
