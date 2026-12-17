@@ -4,6 +4,7 @@ import { useState } from "react";
 import InstallCommand from "@/components/home/install-command";
 import SpinnerCard from "@/components/home/spinner-card";
 import Credits from "@/components/sidebar/credits";
+import { CardGridDefinitions } from "@/components/spinner-grid";
 import { BUTTON_BASE } from "@/components/ui/button-styles";
 import Heading from "@/components/ui/heading";
 import PageHeader from "@/components/ui/page-header";
@@ -51,6 +52,7 @@ export default function Home() {
 
   return (
     <div className="@container flex flex-col gap-6">
+      <CardGridDefinitions />
       <PageHeader
         description={SITE_DESCRIPTION}
         title={

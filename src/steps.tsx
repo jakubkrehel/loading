@@ -20,12 +20,12 @@ const ROWS: Record<StepsRows, number[]> = {
 const SLOTS = SEGMENTS.length * 2;
 
 const css = `
-.ld-steps-segment {
-  ${animation("steps", "ld-steps-light", "linear")}
+.ld2-steps-segment {
+  ${animation("steps", "ld2-steps-light", "linear")}
   animation-delay: ${stagger("steps", SLOTS)};
 }
 
-@keyframes ld-steps-light {
+@keyframes ld2-steps-light {
   0%,
   55% {
     opacity: 1;
@@ -37,7 +37,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-steps-segment {
+  .ld2-steps-segment {
     opacity: calc(1 - var(${STEP_VAR}) * 0.25);
   }
 }
@@ -47,7 +47,7 @@ export function Steps({ rows = DEFAULT_STEPS_ROWS, ...rest }: StepsProps) {
   return (
     <SpinnerFrame css={css} name="steps" props={rest}>
       <svg
-        className="ld-steps-drawing"
+        className="ld2-steps-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -55,7 +55,7 @@ export function Steps({ rows = DEFAULT_STEPS_ROWS, ...rest }: StepsProps) {
         {ROWS[rows].map((y) =>
           SEGMENTS.map((x, index) => (
             <rect
-              className="ld-steps-segment"
+              className="ld2-steps-segment"
               height="6"
               key={`${x}-${y}`}
               rx="1.25"

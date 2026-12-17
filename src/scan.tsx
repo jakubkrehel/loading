@@ -5,11 +5,11 @@ import type { SpinnerProps } from "./types";
 const TRAVEL = 11;
 
 const css = `
-.ld-scan-line {
-  ${animation("scan", "ld-scan-sweep", "cubic-bezier(0.45, 0, 0.55, 1)")}
+.ld2-scan-line {
+  ${animation("scan", "ld2-scan-sweep", "cubic-bezier(0.45, 0, 0.55, 1)")}
 }
 
-@keyframes ld-scan-sweep {
+@keyframes ld2-scan-sweep {
   0%,
   100% {
     transform: translateY(0);
@@ -20,7 +20,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-scan-line {
+  .ld2-scan-line {
     transform: translateY(${TRAVEL / 2}px);
   }
 }
@@ -30,7 +30,7 @@ export function Scan(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="scan" props={props}>
       <svg
-        className="ld-scan-drawing"
+        className="ld2-scan-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
@@ -46,7 +46,7 @@ export function Scan(props: SpinnerProps) {
           y="3"
         />
         <line
-          className="ld-scan-line"
+          className="ld2-scan-line"
           strokeLinecap="round"
           strokeWidth="2.5"
           x1="7.5"

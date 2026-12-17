@@ -9,12 +9,12 @@ const RADIUS = 9;
 const MIDPOINT = RADIUS / 2;
 
 const css = `
-.ld-hexad-dot {
-  ${animation("hexad", "ld-hexad-fold", "cubic-bezier(0.65, 0, 0.35, 1)")}
+.ld2-hexad-dot {
+  ${animation("hexad", "ld2-hexad-fold", "cubic-bezier(0.65, 0, 0.35, 1)")}
   animation-delay: ${stagger("hexad", 2)};
 }
 
-@keyframes ld-hexad-fold {
+@keyframes ld2-hexad-fold {
   0%,
   8%,
   50%,
@@ -32,7 +32,7 @@ export function Hexad(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="hexad" props={props}>
       <svg
-        className="ld-hexad-drawing"
+        className="ld2-hexad-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -40,7 +40,7 @@ export function Hexad(props: SpinnerProps) {
         {DOTS.map((dot) => (
           <g key={dot} transform={`rotate(${dot * 60} 12 12)`}>
             <circle
-              className="ld-hexad-dot"
+              className="ld2-hexad-dot"
               cx="12"
               cy={12 - RADIUS}
               r="2"

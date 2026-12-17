@@ -12,7 +12,7 @@ export function Clock({ easing, ...rest }: ClockProps) {
   return (
     <SpinnerFrame css={css} name="clock" props={rest}>
       <svg
-        className="ld-clock-drawing"
+        className="ld2-clock-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"

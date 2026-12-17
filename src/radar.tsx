@@ -15,7 +15,7 @@ export function Radar({ easing, ...rest }: RadarProps) {
   return (
     <SpinnerFrame css={css} name="radar" props={rest}>
       <svg
-        className="ld-radar-drawing"
+        className="ld2-radar-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"

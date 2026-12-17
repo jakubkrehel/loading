@@ -8,7 +8,7 @@ const RING = [0, 1, 2, 7, null, 3, 6, 5, 4];
 const PLACES = RING.filter((place) => place !== null).length;
 
 const css = `
-.ld-swirl-drawing {
+.ld2-swirl-drawing {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
@@ -17,7 +17,7 @@ const css = `
   padding: calc(${SIZE} * 0.0625);
 }
 
-.ld-swirl-cell {
+.ld2-swirl-cell {
   background: currentColor;
   border-radius: calc(${SIZE} * 0.0625);
 }
@@ -27,15 +27,15 @@ ${fadeCss("swirl", "cell", PLACES, { dim: 0.2, rest: 0.6 })}
 export function Swirl(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="swirl" props={props}>
-      <div className="ld-swirl-drawing">
+      <span className="ld2-swirl-drawing">
         {RING.map((place, index) =>
           place === null ? (
-            <div key={index} />
+            <span key={index} />
           ) : (
-            <div className="ld-swirl-cell" key={index} style={step(place)} />
+            <span className="ld2-swirl-cell" key={index} style={step(place)} />
           )
         )}
-      </div>
+      </span>
     </SpinnerFrame>
   );
 }

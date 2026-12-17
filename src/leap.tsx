@@ -1,27 +1,28 @@
 import { SpinnerFrame, step } from "./frame";
+import { DOT } from "./geometry";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const DOTS = Array.from({ length: 3 }, (_, index) => index);
 
 const css = `
-.ld-leap-drawing {
-  --ld-leap-dot: round(calc(${SIZE} / 4), 1px);
+.ld2-leap-drawing {
+  --ld-leap-dot: round(calc(${SIZE} * ${DOT.diameter}), 1px);
   --ld-leap-gap: calc((${SIZE} - var(--ld-leap-dot)) / 2);
   position: relative;
 }
 
-.ld-leap-wrapper {
+.ld2-leap-wrapper {
   position: absolute;
   top: var(--ld-leap-gap);
   left: 0;
   width: 100%;
   height: var(--ld-leap-dot);
-  ${animation("leap", "ld-leap-hop", "ease-in-out")}
+  ${animation("leap", "ld2-leap-hop", "ease-in-out")}
   animation-delay: ${stagger("leap", DOTS.length)};
 }
 
-.ld-leap-dot {
+.ld2-leap-dot {
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--ld-leap-dot);
@@ -29,7 +30,7 @@ const css = `
   border-radius: 50%;
 }
 
-@keyframes ld-leap-hop {
+@keyframes ld2-leap-hop {
   0% {
     transform: translateX(0) rotate(0);
   }
@@ -45,7 +46,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-leap-wrapper {
+  .ld2-leap-wrapper {
     transform: translateX(calc(var(${STEP_VAR}) * var(--ld-leap-gap)));
   }
 }
@@ -54,13 +55,13 @@ const css = `
 export function Leap(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="leap" props={props}>
-      <div className="ld-leap-drawing" key={props.size}>
+      <span className="ld2-leap-drawing" key={props.size}>
         {DOTS.map((index) => (
-          <div className="ld-leap-wrapper" key={index} style={step(index)}>
-            <div className="ld-leap-dot" />
-          </div>
+          <span className="ld2-leap-wrapper" key={index} style={step(index)}>
+            <span className="ld2-leap-dot" />
+          </span>
         ))}
-      </div>
+      </span>
     </SpinnerFrame>
   );
 }

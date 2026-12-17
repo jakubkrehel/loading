@@ -24,28 +24,28 @@ const FRAMES = Array.from(
 ).join("\n  ");
 
 const css = `
-.ld-jam-road,
-.ld-jam-car {
+.ld2-jam-road,
+.ld2-jam-car {
   transform-origin: center;
 }
 
-.ld-jam-road {
-  ${animation("jam", "ld-jam-drift", "linear")}
+.ld2-jam-road {
+  ${animation("jam", "ld2-jam-drift", "linear")}
 }
 
-.ld-jam-car {
-  ${animation("jam", "ld-jam-lap", "linear")}
+.ld2-jam-car {
+  ${animation("jam", "ld2-jam-lap", "linear")}
   animation-duration: ${LAP};
   animation-delay: calc(${LAP} * var(${STEP_VAR}) / -${CARS.length});
 }
 
-@keyframes ld-jam-drift {
+@keyframes ld2-jam-drift {
   to {
     transform: rotate(-360deg);
   }
 }
 
-@keyframes ld-jam-lap {
+@keyframes ld2-jam-lap {
   ${FRAMES}
 }
 `;
@@ -54,15 +54,15 @@ export function Jam(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="jam" props={props}>
       <svg
-        className="ld-jam-drawing"
+        className="ld2-jam-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
       >
-        <g className="ld-jam-road">
+        <g className="ld2-jam-road">
           {CARS.map((car) => (
             <circle
-              className="ld-jam-car"
+              className="ld2-jam-car"
               cx="12"
               cy="3.5"
               key={car}

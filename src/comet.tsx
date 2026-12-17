@@ -6,17 +6,17 @@ import type { SpinnerProps } from "./types";
 export interface CometProps extends SpinnerProps, EasingProps {}
 
 const css = `
-.ld-comet-drawing {
+.ld2-comet-drawing {
   --ld-comet-stroke: calc(${SIZE} * 0.12);
   position: relative;
 }
 
-.ld-comet-spin {
+.ld2-comet-spin {
   position: absolute;
   inset: 0;
 }
 
-.ld-comet-tail {
+.ld2-comet-tail {
   position: absolute;
   inset: 0;
   border-radius: 9999px;
@@ -25,7 +25,7 @@ const css = `
   mask: radial-gradient(farthest-side, transparent calc(100% - var(--ld-comet-stroke)), #000 0);
 }
 
-.ld-comet-head {
+.ld2-comet-head {
   position: absolute;
   top: 0;
   left: 50%;
@@ -42,12 +42,12 @@ ${rotationCss("comet")}
 export function Comet({ easing, ...rest }: CometProps) {
   return (
     <SpinnerFrame css={css} name="comet" props={rest}>
-      <div className="ld-comet-drawing">
-        <div className={spinClass("comet", easing)}>
-          <div className="ld-comet-tail" />
-          <div className="ld-comet-head" />
-        </div>
-      </div>
+      <span className="ld2-comet-drawing">
+        <span className={spinClass("comet", easing)}>
+          <span className="ld2-comet-tail" />
+          <span className="ld2-comet-head" />
+        </span>
+      </span>
     </SpinnerFrame>
   );
 }

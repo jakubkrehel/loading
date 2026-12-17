@@ -6,7 +6,8 @@ import type { SpinnerProps } from "./types";
 const BARS = Array.from({ length: 12 }, (_, index) => index);
 
 const css = `
-.ld-classic-inner {
+.ld2-classic-inner {
+  display: block;
   position: relative;
   top: 50%;
   left: 50%;
@@ -14,7 +15,7 @@ const css = `
   height: ${SIZE};
 }
 
-.ld-classic-bar {
+.ld2-classic-bar {
   position: absolute;
   top: -4%;
   left: -12%;
@@ -31,13 +32,13 @@ ${fadeCss("classic", "bar", BARS.length, { dim: 0.15, rest: 0.5 })}
 export function Classic(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="classic" props={props}>
-      <div className="ld-classic-drawing">
-        <div className="ld-classic-inner">
+      <span className="ld2-classic-drawing">
+        <span className="ld2-classic-inner">
           {BARS.map((bar) => (
-            <div className="ld-classic-bar" key={bar} style={step(bar)} />
+            <span className="ld2-classic-bar" key={bar} style={step(bar)} />
           ))}
-        </div>
-      </div>
+        </span>
+      </span>
     </SpinnerFrame>
   );
 }

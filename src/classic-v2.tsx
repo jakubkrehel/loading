@@ -21,7 +21,7 @@ export function ClassicV2(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="classic-v2" props={props}>
       <svg
-        className="ld-classic-v2-drawing"
+        className="ld2-classic-v2-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"
@@ -29,7 +29,7 @@ export function ClassicV2(props: SpinnerProps) {
         <g fill="currentColor">
           {TICKS.map((d, tick) => (
             <path
-              className="ld-classic-v2-tick"
+              className="ld2-classic-v2-tick"
               d={d}
               key={d}
               style={step(tick)}

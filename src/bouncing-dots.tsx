@@ -1,32 +1,33 @@
 import { SpinnerFrame, step } from "./frame";
+import { DOT } from "./geometry";
 import { animation, SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const DOTS = Array.from({ length: 3 }, (_, index) => index);
 
 const css = `
-.ld-bouncing-dots-drawing {
+.ld2-bouncing-dots-drawing {
   display: flex;
   align-items: center;
-  gap: calc(${SIZE} / 8);
+  gap: calc(${SIZE} * ${DOT.gap});
   width: auto;
 }
 
-.ld-bouncing-dots-dot {
-  width: calc(${SIZE} * 0.25);
-  height: calc(${SIZE} * 0.25);
+.ld2-bouncing-dots-dot {
+  width: calc(${SIZE} * ${DOT.diameter});
+  height: calc(${SIZE} * ${DOT.diameter});
   background: currentColor;
   border-radius: 9999px;
-  ${animation("bouncing-dots", "ld-bouncing-dots-bounce", "ease-in-out alternate")}
+  ${animation("bouncing-dots", "ld2-bouncing-dots-bounce", "ease-in-out alternate")}
   animation-delay: ${stagger("bouncing-dots", DOTS.length)};
 }
 
-@keyframes ld-bouncing-dots-bounce {
+@keyframes ld2-bouncing-dots-bounce {
   from {
-    transform: translateY(28%);
+    transform: translateY(${DOT.from * 100}%);
   }
   to {
-    transform: translateY(-72%);
+    transform: translateY(${DOT.to * 100}%);
   }
 }
 `;
@@ -34,11 +35,11 @@ const css = `
 export function BouncingDots(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="bouncing-dots" props={props}>
-      <div className="ld-bouncing-dots-drawing">
+      <span className="ld2-bouncing-dots-drawing">
         {DOTS.map((dot) => (
-          <div className="ld-bouncing-dots-dot" key={dot} style={step(dot)} />
+          <span className="ld2-bouncing-dots-dot" key={dot} style={step(dot)} />
         ))}
-      </div>
+      </span>
     </SpinnerFrame>
   );
 }

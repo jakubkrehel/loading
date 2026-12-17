@@ -1,6 +1,7 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
 import { SpinnerFrame } from "./frame";
+import { ARC } from "./geometry";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -9,11 +10,11 @@ export interface SnakeProps extends SpinnerProps, EasingProps, CapProps {}
 const css = `
 ${rotationCss("snake")}
 
-.ld-snake-dash {
-  ${animation("snake", "ld-snake-stretch", "ease-in-out")}
+.ld2-snake-dash {
+  ${animation("snake", "ld2-snake-stretch", "ease-in-out")}
 }
 
-@keyframes ld-snake-stretch {
+@keyframes ld2-snake-stretch {
   0% {
     stroke-dasharray: 1 100;
     stroke-dashoffset: 0;
@@ -29,7 +30,7 @@ ${rotationCss("snake")}
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-snake-dash {
+  .ld2-snake-dash {
     stroke-dasharray: 18 100;
   }
 }
@@ -39,20 +40,20 @@ export function Snake({ cap, easing, ...rest }: SnakeProps) {
   return (
     <SpinnerFrame css={css} name="snake" props={rest}>
       <svg
-        className="ld-snake-drawing"
+        className="ld2-snake-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 24 24"
       >
         <g className={spinClass("snake", easing)}>
           <circle
-            className="ld-snake-dash"
+            className="ld2-snake-dash"
             cx="12"
             cy="12"
-            r="10"
+            r={ARC.radius}
             stroke="currentColor"
             strokeLinecap={linecap(cap)}
-            strokeWidth="2.5"
+            strokeWidth={ARC.stroke}
           />
         </g>
       </svg>

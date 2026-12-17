@@ -1,18 +1,11 @@
 import { Loading } from "loading-dev";
+import {
+  LOADING_BLOCK,
+  LOADING_SEGMENTS,
+  opticalScale,
+} from "loading-dev/geometry";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { opticalScale } from "../../../../../src/optical";
-
-const SEGMENTS = [
-  { opacity: 1, x: 12, y: 6 },
-  { opacity: 0.9, x: 10, y: 2 },
-  { opacity: 0.8, x: 6, y: 0 },
-  { opacity: 0.7, x: 2, y: 2 },
-  { opacity: 0.6, x: 0, y: 6 },
-  { opacity: 0.5, x: 2, y: 10 },
-  { opacity: 0.4, x: 6, y: 12 },
-  { opacity: 0.3, x: 10, y: 10 },
-];
 
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -22,17 +15,13 @@ export function LogoMark({ className }: { className?: string }) {
       fill="currentColor"
       viewBox="0 0 15 15"
     >
-      {SEGMENTS.map(({ opacity, x, y }) => (
-        <g
+      {LOADING_SEGMENTS.map(({ x, y }, index) => (
+        <path
+          d={LOADING_BLOCK}
           key={`${x}-${y}`}
-          opacity={opacity}
+          opacity={index === 0 ? 1 : (index + 2) / 10}
           transform={`translate(${x} ${y})`}
-        >
-          <rect height="1" width="1" x="0" y="0" />
-          <rect height="1" width="1" x="2" y="0" />
-          <rect height="1" width="1" x="0" y="2" />
-          <rect height="1" width="1" x="2" y="2" />
-        </g>
+        />
       ))}
     </svg>
   );

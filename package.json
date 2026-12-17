@@ -20,6 +20,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./geometry": {
+      "types": "./dist/geometry.d.ts",
+      "import": "./dist/geometry.js"
     }
   },
   "main": "./dist/index.js",
@@ -32,13 +36,14 @@
     "build:web": "pnpm --filter web build",
     "check": "pnpm lint && biome check --error-on-warnings .",
     "dev": "pnpm run \"/^dev:/\"",
-    "dev:lib": "tsdown --watch src",
+    "dev:lib": "tsdown --watch src --watch artwork",
     "dev:web": "pnpm --filter web dev",
     "fix": "oxlint --fix . && biome check --write .",
     "format": "biome format --write .",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives-severity error .",
     "prepublishOnly": "tsdown",
     "test": "vitest run",
+    "test:browser": "pnpm build && node --test tests/browser.mjs",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit && pnpm build && pnpm --filter web typecheck"
   },

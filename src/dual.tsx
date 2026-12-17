@@ -1,6 +1,7 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
 import { SpinnerFrame } from "./frame";
+import { ARC, DUAL_INNER_RADIUS } from "./geometry";
 import type { SpinnerProps } from "./types";
 
 export interface DualProps extends SpinnerProps, EasingProps, CapProps {}
@@ -8,12 +9,12 @@ export interface DualProps extends SpinnerProps, EasingProps, CapProps {}
 const css = `
 ${rotationCss("dual")}
 
-.ld-dual-inner {
+.ld2-dual-inner {
   animation-direction: reverse;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-dual-inner {
+  .ld2-dual-inner {
     transform: rotate(180deg);
   }
 }
@@ -23,26 +24,26 @@ export function Dual({ cap, easing, ...rest }: DualProps) {
   return (
     <SpinnerFrame css={css} name="dual" props={rest}>
       <svg
-        className="ld-dual-drawing"
+        className="ld2-dual-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
         strokeLinecap={linecap(cap)}
-        strokeWidth="2.5"
+        strokeWidth={ARC.stroke}
         viewBox="0 0 24 24"
       >
         <circle
           className={spinClass("dual", easing)}
           cx="12"
           cy="12"
-          r="10"
+          r={ARC.radius}
           strokeDasharray="18 44.8"
         />
         <circle
-          className={`ld-dual-inner ${spinClass("dual", easing)}`}
+          className={`ld2-dual-inner ${spinClass("dual", easing)}`}
           cx="12"
           cy="12"
-          r="5.5"
+          r={DUAL_INNER_RADIUS}
           strokeDasharray="10 24.6"
         />
       </svg>

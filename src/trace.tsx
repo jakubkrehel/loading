@@ -36,7 +36,7 @@ export function Trace({ cap, easing, ...rest }: TraceProps) {
   return (
     <SpinnerFrame css={css} name="trace" props={rest}>
       <svg
-        className="ld-trace-drawing"
+        className="ld2-trace-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"

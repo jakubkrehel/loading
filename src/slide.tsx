@@ -1,10 +1,9 @@
 import { cssVars, SpinnerFrame, step } from "./frame";
+import { SLIDE } from "./geometry";
 import { animation, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
-const DOT = 34;
-
-const GAP = 20;
+const { dot: DOT, gap: GAP } = SLIDE;
 
 const MARGIN = (100 - 2 * DOT - GAP) / 2;
 
@@ -17,11 +16,11 @@ const RESTS = [
 ];
 
 const css = `
-.ld-slide-drawing {
+.ld2-slide-drawing {
   position: relative;
 }
 
-.ld-slide-dot {
+.ld2-slide-dot {
   position: absolute;
   top: ${MARGIN}%;
   left: ${MARGIN}%;
@@ -29,11 +28,11 @@ const css = `
   height: ${DOT}%;
   background: currentColor;
   border-radius: 50%;
-  ${animation("slide", "ld-slide-walk", "ease-in-out")}
+  ${animation("slide", "ld2-slide-walk", "ease-in-out")}
   animation-delay: ${stagger("slide", RESTS.length)};
 }
 
-@keyframes ld-slide-walk {
+@keyframes ld2-slide-walk {
   0% {
     transform: translate(${FAR}, 0);
   }
@@ -56,7 +55,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-slide-dot {
+  .ld2-slide-dot {
     transform: var(--ld-slide-rest);
   }
 }
@@ -65,15 +64,15 @@ const css = `
 export function Slide(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="slide" props={props}>
-      <div className="ld-slide-drawing">
+      <span className="ld2-slide-drawing">
         {RESTS.map((rest, index) => (
-          <div
-            className="ld-slide-dot"
+          <span
+            className="ld2-slide-dot"
             key={rest}
             style={cssVars({ ...step(index), "--ld-slide-rest": rest })}
           />
         ))}
-      </div>
+      </span>
     </SpinnerFrame>
   );
 }

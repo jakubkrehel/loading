@@ -1,7 +1,26 @@
 import type { SpinnerName } from "loading-dev";
+import {
+  ARC,
+  ATOM_ORBITS,
+  BLOCKS,
+  CASCADE,
+  CHEVRONS,
+  DOT,
+  DUAL_INNER_RADIUS,
+  GLYPH_PITCH,
+  LOCKSTEP_PITCH,
+  LOOP_PATH,
+  matrixGrid,
+  motionOffsetY,
+  ORBIT,
+  opticalScale,
+  PIXEL_SIDE,
+  SLIDE,
+  SPLIT,
+  SQUARE,
+} from "loading-dev/geometry";
 import type { ReactNode } from "react";
 import type { SpinnerOptions } from "@/lib/catalog";
-import { motionOffsetY, opticalScale } from "../../../../src/optical";
 
 function gridLines(radius: number) {
   const count = radius / 8 - 1;
@@ -31,27 +50,49 @@ function registrationMarks(r: number) {
   );
 }
 
-const outerMarks = registrationMarks(72);
-const compactMarks = registrationMarks(56);
+const crosshairs = (
+  <path
+    d="M-48 -43v-5h5M43 -48h5v5M48 43v5h-5M-43 48h-5v-5M-2 0h4M0 -2v4"
+    opacity="0.32"
+  />
+);
+
+export function CardGridDefinitions() {
+  return (
+    <svg aria-hidden className="absolute size-0">
+      <defs>
+        <g id="card-grid">
+          <path d={CARD_GRID} opacity="0.04" />
+          {crosshairs}
+        </g>
+        <g id="card-marks">{registrationMarks(72)}</g>
+        <g id="compact-card-marks">{registrationMarks(56)}</g>
+      </defs>
+    </svg>
+  );
+}
 
 export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
   return (
     <svg
       aria-hidden
       className="pointer-events-none absolute size-full overflow-visible fill-none stroke-current"
+      shapeRendering="crispEdges"
       viewBox={expanded ? "-48 -48 96 96" : "-80 -80 160 160"}
     >
-      <g shapeRendering="crispEdges">
-        <path d={expanded ? CARD_GRID : GRID} opacity="0.04" />
-        <path
-          d="M-48 -43v-5h5M43 -48h5v5M48 43v5h-5M-43 48h-5v-5M-2 0h4M0 -2v4"
-          opacity="0.32"
-        />
-        <g className={expanded ? "@max-[10rem]:hidden" : undefined}>
-          {outerMarks}
-        </g>
-        {expanded && <g className="@min-[10rem]:hidden">{compactMarks}</g>}
-      </g>
+      {expanded ? (
+        <>
+          <use href="#card-grid" />
+          <use className="@max-[10rem]:hidden" href="#card-marks" />
+          <use className="@min-[10rem]:hidden" href="#compact-card-marks" />
+        </>
+      ) : (
+        <>
+          <path d={GRID} opacity="0.04" />
+          {crosshairs}
+          {registrationMarks(72)}
+        </>
+      )}
     </svg>
   );
 }
@@ -105,11 +146,20 @@ function track(radius: number, width: number) {
   );
 }
 
-const arc = track(10, 2.5);
+const arc = track(ARC.radius, ARC.stroke);
 const face = orbit(12);
 
+const squareSide = (SQUARE.side * 24) / 100;
 function square(radius: number) {
-  return <rect height="15.36" rx={radius} width="15.36" x="-7.68" y="-7.68" />;
+  return (
+    <rect
+      height={squareSide}
+      rx={radius * 24}
+      width={squareSide}
+      x={-squareSide / 2}
+      y={-squareSide / 2}
+    />
+  );
 }
 
 const stepRow = <path d="M-12 0h24" />;
@@ -121,7 +171,7 @@ interface GuideProps {
 }
 
 function leap({ size }: GuideProps) {
-  const dot = Math.round(size / 4);
+  const dot = Math.round(size * DOT.diameter);
   const radius = ((size - dot) * 12) / size;
   return (
     <path d={`M${-radius} 0a${radius} ${radius} 0 0 1 ${2 * radius} 0Z`} />
@@ -142,7 +192,23 @@ function lattice(count: number, pitch: number) {
   );
 }
 
-const five = lattice(5, 96 / 19);
+function matrixGuide(count: 5 | 7) {
+  const { pitch, side } = matrixGrid(count);
+  return lattice(count, (24 * pitch) / side);
+}
+
+const five = matrixGuide(5);
+const blockSize = (24 * (1 - (BLOCKS.side - 1) * BLOCKS.gap)) / BLOCKS.side;
+const blockCenters = Array.from(
+  { length: BLOCKS.side },
+  (_, i) => (i - (BLOCKS.side - 1) / 2) * (blockSize + 24 * BLOCKS.gap)
+);
+const dotSize = DOT.diameter * 24;
+const dotPitch = (DOT.diameter + DOT.gap) * 24;
+const bounceTop = DOT.to * dotSize;
+const bounceTravel = (DOT.from - DOT.to) * dotSize;
+const slidePitch = (24 * (SLIDE.dot + SLIDE.gap)) / 100;
+const slideStart = -slidePitch / 2;
 const pixelDisc = orbit(11.5);
 
 const guides: Record<
@@ -153,28 +219,34 @@ const guides: Record<
   atom: (
     <>
       <circle r="12" />
-      {radial(6, <path d="M0 0h14" />)}
+      {radial(2 * ATOM_ORBITS, <path d="M0 0h14" />)}
     </>
   ),
   beacon: five,
-  blocks: [-8.8, 0, 8.8].map((x) =>
-    [-8.8, 0, 8.8].map((y) => (
+  blocks: blockCenters.map((x) =>
+    blockCenters.map((y) => (
       <rect
-        height="6.4"
+        height={blockSize}
         key={`${x},${y}`}
-        rx="1.5"
+        rx={24 * BLOCKS.radius}
         transform={`translate(${x} ${y})`}
-        width="6.4"
-        x="-3.2"
-        y="-3.2"
+        width={blockSize}
+        x={-blockSize / 2}
+        y={-blockSize / 2}
       />
     ))
   ),
-  bloom: lattice(7, 3.6),
-  "bouncing-dots": [-9, 0, 9].map((x) => (
+  bloom: matrixGuide(7),
+  "bouncing-dots": [-dotPitch, 0, dotPitch].map((x) => (
     <g key={x} transform={`translate(${x} 0)`}>
-      <rect height="12" rx="3" width="6" x="-3" y="-7.32" />
-      <path d="M0 -4.32v6" />
+      <rect
+        height={bounceTravel + dotSize}
+        rx={dotSize / 2}
+        width={dotSize}
+        x={-dotSize / 2}
+        y={bounceTop - dotSize / 2}
+      />
+      <path d={`M0 ${bounceTop}v${bounceTravel}`} />
     </g>
   )),
   braid: radial(
@@ -184,9 +256,13 @@ const guides: Record<
       {handles("M8.5 -4.75v9.5", [8.5, -4.75], [8.5, 4.75])}
     </>
   ),
-  cascade: [3.5, 7, 10.5].map(orbit),
-  chevrons: [-8.25, -2.75, 2.75].map((x) => (
-    <path d="M0 -5.5L5.5 0 0 5.5" key={x} transform={`translate(${x} 0)`} />
+  cascade: CASCADE.radii.map(orbit),
+  chevrons: CHEVRONS.map((x) => (
+    <path
+      d="M0 -5.5L5.5 0 0 5.5"
+      key={x}
+      transform={`translate(${x - 12} 0)`}
+    />
   )),
   cipher: five,
   "circular-dots": orbit(9.75),
@@ -212,8 +288,8 @@ const guides: Record<
   ),
   dual: (
     <>
-      {orbit(10)}
-      {orbit(5.5)}
+      {orbit(ARC.radius)}
+      {orbit(DUAL_INNER_RADIUS)}
     </>
   ),
   eclipse: (
@@ -231,7 +307,7 @@ const guides: Record<
   ),
   flip: (
     <>
-      {square(1.44)}
+      {square(SQUARE.flipRadius)}
       <path d="M-11 0h22M0 -11v22" />
     </>
   ),
@@ -242,7 +318,7 @@ const guides: Record<
       <path d="M0 0L7.44 7.44" />
     </>
   ),
-  glyph: lattice(5, 34 / 7),
+  glyph: lattice(5, (24 * GLYPH_PITCH) / PIXEL_SIDE),
   halves: (
     <>
       {orbit(7)}
@@ -260,10 +336,10 @@ const guides: Record<
     <path d="M-11.4 0C-11.4 -10  -6 -10 0 0S11.4 10 11.4 0S6 -10 0 0S-11.4 10 -11.4 0Z" />
   ),
   loading: radial(4, <path d="M0 -9.6L6.4 -6.4 9.6 0" />),
-  lockstep: lattice(4, 40 / 7),
+  lockstep: lattice(4, (24 * LOCKSTEP_PITCH) / PIXEL_SIDE),
   loop: (
     <>
-      <path d="M0 0c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.3-5.5-4Z" />
+      <path d={LOOP_PATH} transform="translate(-12 -12)" />
       {handles(
         "M-2 -2.7L2 2.7M-2 2.7L2 -2.7",
         [-2, -2.7],
@@ -275,14 +351,14 @@ const guides: Record<
   ),
   morph: (
     <>
-      {square(1.92)}
-      {orbit(7.68)}
+      {square(SQUARE.morphRadius)}
+      {orbit(squareSide / 2)}
     </>
   ),
   offset: <path d="M0 -12L12 0 0 12 -12 0Z" />,
   orbit: (
     <>
-      {orbit(9.33)}
+      {orbit(12 * (1 - (2 * ORBIT.inset) / 100 - ORBIT.stroke))}
       <circle r="3" />
     </>
   ),
@@ -302,21 +378,20 @@ const guides: Record<
   slide: radial(
     4,
     <>
-      <path d="M-6.48 -6.48h12.96" />
-      <circle cx="-6.48" cy="-6.48" r="4.08" />
+      <path d={`M${slideStart} ${slideStart}h${slidePitch}`} />
+      <circle cx={slideStart} cy={slideStart} r={(12 * SLIDE.dot) / 100} />
     </>
   ),
   snake: arc,
   split: (
     <>
-      <circle r="4" />
-      <circle cx="-5" r="2.6" />
-      <circle cx="5" r="2.6" />
+      <circle r={SPLIT.radius} />
+      <circle cx={-SPLIT.offset} r={SPLIT.radius * SPLIT.scale} />
+      <circle cx={SPLIT.offset} r={SPLIT.radius * SPLIT.scale} />
     </>
   ),
   stencil: (
     <>
-      {" "}
       <rect height="24" width="24" x="-12" y="-12" />
       <path d="M0 -12L12 0 0 12 -12 0Z" />
     </>
@@ -341,7 +416,7 @@ const guides: Record<
   ),
   umbra: pixelDisc,
   vault: (
-    <g transform={`scale(${24 / 21})`}>
+    <g transform={`scale(${24 / PIXEL_SIDE})`}>
       <path d="M-10 0 -5 -9H5L10 0 5 9H-5Z" />
     </g>
   ),

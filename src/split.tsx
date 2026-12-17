@@ -1,19 +1,20 @@
 import { SpinnerFrame, step } from "./frame";
+import { SPLIT } from "./geometry";
 import { animation, STEP_VAR } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const DOTS = [0, 1];
 
-const APART = `calc((var(${STEP_VAR}) * 2 - 1) * 5px) 0`;
+const APART = `calc((var(${STEP_VAR}) * 2 - 1) * ${SPLIT.offset}px) 0`;
 
 const css = `
-.ld-split-dot {
+.ld2-split-dot {
   transform-box: fill-box;
   transform-origin: center;
-  ${animation("split", "ld-split-part", "cubic-bezier(0.65, 0, 0.35, 1)")}
+  ${animation("split", "ld2-split-part", "cubic-bezier(0.65, 0, 0.35, 1)")}
 }
 
-@keyframes ld-split-part {
+@keyframes ld2-split-part {
   0%,
   100% {
     translate: 0 0;
@@ -22,14 +23,14 @@ const css = `
   40%,
   60% {
     translate: ${APART};
-    scale: 0.65;
+    scale: ${SPLIT.scale};
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-split-dot {
+  .ld2-split-dot {
     translate: ${APART};
-    scale: 0.65;
+    scale: ${SPLIT.scale};
   }
 }
 `;
@@ -38,18 +39,18 @@ export function Split(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="split" props={props}>
       <svg
-        className="ld-split-drawing"
+        className="ld2-split-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
       >
         {DOTS.map((dot) => (
           <circle
-            className="ld-split-dot"
+            className="ld2-split-dot"
             cx="12"
             cy="12"
             key={dot}
-            r="4"
+            r={SPLIT.radius}
             style={step(dot)}
           />
         ))}

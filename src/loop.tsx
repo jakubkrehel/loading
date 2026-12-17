@@ -1,12 +1,10 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
 import { SpinnerFrame } from "./frame";
+import { LOOP_PATH } from "./geometry";
 import type { SpinnerProps } from "./types";
 
 export interface LoopProps extends SpinnerProps, EasingProps, CapProps {}
-
-const PATH =
-  "M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 0 0 0 8c1.9 0 3.5-1.3 5.5-4s3.6-4 5.5-4a4 4 0 0 1 0 8c-1.9 0-3.5-1.3-5.5-4z";
 
 const LENGTH = 100;
 
@@ -25,17 +23,17 @@ export function Loop({ cap, easing, ...rest }: LoopProps) {
   return (
     <SpinnerFrame css={css} name="loop" props={rest}>
       <svg
-        className="ld-loop-drawing"
+        className="ld2-loop-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
         strokeWidth="2.5"
         viewBox="0 0 24 24"
       >
-        <path d={PATH} opacity="0.2" />
+        <path d={LOOP_PATH} opacity="0.2" />
         <path
           className={spinClass("loop", easing)}
-          d={PATH}
+          d={LOOP_PATH}
           pathLength={LENGTH}
           strokeDasharray={`${DASH} ${LENGTH - DASH}`}
           strokeLinecap={linecap(cap)}

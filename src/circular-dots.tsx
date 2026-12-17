@@ -21,14 +21,14 @@ export function CircularDots(props: SpinnerProps) {
   return (
     <SpinnerFrame css={css} name="circular-dots" props={props}>
       <svg
-        className="ld-circular-dots-drawing"
+        className="ld2-circular-dots-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 16 16"
       >
         {DOTS.map(([cx, cy], index) => (
           <circle
-            className="ld-circular-dots-dot"
+            className="ld2-circular-dots-dot"
             cx={cx}
             cy={cy}
             key={`${cx}-${cy}`}
