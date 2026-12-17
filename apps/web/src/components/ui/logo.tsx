@@ -1,6 +1,7 @@
 import { Loading } from "loading-dev";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { opticalScale } from "../../../../../src/optical";
 
 const SEGMENTS = [
   { opacity: 1, x: 12, y: 6 },
@@ -38,7 +39,7 @@ export function LogoMark({ className }: { className?: string }) {
 }
 
 const restartOnHoverAndFadeOut =
-  "hidden opacity-0 transition-[display,opacity] transition-discrete duration-200 ease-out motion-safe:hover-hover:group-hover:block motion-safe:hover-hover:group-hover:opacity-100 motion-safe:hover-hover:group-hover:duration-0";
+  "absolute inset-0 hidden place-content-center opacity-0 transition-[display,opacity] transition-discrete duration-200 ease-out motion-safe:hover-hover:group-hover:grid motion-safe:hover-hover:group-hover:opacity-100 motion-safe:hover-hover:group-hover:duration-0";
 
 export function Logo({
   className,
@@ -51,7 +52,7 @@ export function Logo({
     <Link
       aria-label="Home"
       className={cn(
-        "group grid size-7.5 shrink-0 rounded-sm text-orange *:col-start-1 *:row-start-1",
+        "group relative grid size-7.5 shrink-0 rounded-sm text-orange *:col-start-1 *:row-start-1",
         className
       )}
       href="/"
@@ -63,7 +64,9 @@ export function Logo({
         )}
       />
       {playOnHover && (
-        <Loading className={restartOnHoverAndFadeOut} size={30} />
+        <span className={restartOnHoverAndFadeOut}>
+          <Loading size={30 / opticalScale("loading")} />
+        </span>
       )}
     </Link>
   );
