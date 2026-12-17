@@ -480,7 +480,7 @@ const SHAPES = [
 ];
 
 export const SPINNER_GROUPS = [
-  { items: RINGS, label: "Rings & arcs" },
+  { items: RINGS, label: "Rings & Arcs" },
   { items: DOTS, label: "Dots" },
   { items: GRIDS, label: "Grids" },
   { items: PIXELS, label: "Pixels" },
