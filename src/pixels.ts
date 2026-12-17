@@ -124,7 +124,7 @@ export function pixels(
   mask-size: var(--ld-pitch) var(--ld-pitch);
   mask-composite: intersect;
 }
-.ld-${name}-drawing > span {
+.ld-${name}-drawing > * {
   display: block;
   background: currentColor;
   height: ${count * 100}%;
