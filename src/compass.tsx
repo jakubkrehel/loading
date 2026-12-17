@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -17,10 +17,9 @@ const css = `
 
 export function Compass(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="compass">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="compass" props={props}>
       <svg
-        {...spinnerRoot("compass", props)}
+        className="ld-compass-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"
@@ -32,6 +31,6 @@ export function Compass(props: SpinnerProps) {
           <path d="M0.666667 8.66667C0.298477 8.66667 1.60941e-08 8.3682 0 8.00001C-1.60941e-08 7.63182 0.298477 7.33334 0.666667 7.33334H3.33333C3.70152 7.33334 4 7.63182 4 8.00001C4 8.3682 3.70152 8.66667 3.33333 8.66667H0.666667Z" />
         </g>
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

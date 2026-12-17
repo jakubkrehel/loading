@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -28,10 +28,9 @@ const css = `
 
 export function Scan(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="scan">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="scan" props={props}>
       <svg
-        {...spinnerRoot("scan", props)}
+        className="ld-scan-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
@@ -56,6 +55,6 @@ export function Scan(props: SpinnerProps) {
           y2="6.5"
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

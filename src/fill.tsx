@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -33,10 +33,9 @@ const css = `
 
 export function Fill(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="fill">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="fill" props={props}>
       <svg
-        {...spinnerRoot("fill", props)}
+        className="ld-fill-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
@@ -53,6 +52,6 @@ export function Fill(props: SpinnerProps) {
           transform="rotate(-90 12 12)"
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

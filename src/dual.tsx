@@ -1,6 +1,6 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface DualProps extends SpinnerProps, EasingProps, CapProps {}
@@ -21,10 +21,9 @@ ${rotationCss("dual")}
 
 export function Dual({ cap, easing, ...rest }: DualProps) {
   return (
-    <>
-      <SpinnerStyle name="dual">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="dual" props={rest}>
       <svg
-        {...spinnerRoot("dual", rest)}
+        className="ld-dual-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
@@ -47,6 +46,6 @@ export function Dual({ cap, easing, ...rest }: DualProps) {
           strokeDasharray="10 24.6"
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

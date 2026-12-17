@@ -1,21 +1,21 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const DOTS = Array.from({ length: 3 }, (_, index) => index);
 
 const css = `
-.ld-leap {
-  --ld-leap-dot: round(calc(${SIZE} * 0.22), 1px);
-  --ld-leap-gap: round(down, calc((${SIZE} - var(--ld-leap-dot)) / 2), 1px);
+.ld-leap-drawing {
+  --ld-leap-dot: round(calc(${SIZE} / 4), 1px);
+  --ld-leap-gap: calc((${SIZE} - var(--ld-leap-dot)) / 2);
   position: relative;
 }
 
 .ld-leap-wrapper {
   position: absolute;
-  top: round(calc((${SIZE} - var(--ld-leap-dot)) / 2), 1px);
-  left: calc(${SIZE} - var(--ld-leap-dot) - var(--ld-leap-gap) * 2);
-  width: calc(var(--ld-leap-gap) * 2 + var(--ld-leap-dot));
+  top: var(--ld-leap-gap);
+  left: 0;
+  width: 100%;
   height: var(--ld-leap-dot);
   ${animation("leap", "ld-leap-hop", "ease-in-out")}
   animation-delay: ${stagger("leap", DOTS.length)};
@@ -53,15 +53,14 @@ const css = `
 
 export function Leap(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="leap">{css}</SpinnerStyle>
-      <div {...spinnerRoot("leap", props)} key={props.size}>
+    <SpinnerFrame css={css} name="leap" props={props}>
+      <div className="ld-leap-drawing" key={props.size}>
         {DOTS.map((index) => (
           <div className="ld-leap-wrapper" key={index} style={step(index)}>
             <div className="ld-leap-dot" />
           </div>
         ))}
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

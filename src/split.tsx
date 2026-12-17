@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, STEP_VAR } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -36,10 +36,9 @@ const css = `
 
 export function Split(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="split">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="split" props={props}>
       <svg
-        {...spinnerRoot("split", props)}
+        className="ld-split-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -55,6 +54,6 @@ export function Split(props: SpinnerProps) {
           />
         ))}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

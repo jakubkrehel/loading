@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation, duration } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -39,10 +39,9 @@ export function Phases(props: SpinnerProps) {
   const shade = useId();
 
   return (
-    <>
-      <SpinnerStyle name="phases">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="phases" props={props}>
       <svg
-        {...spinnerRoot("phases", props)}
+        className="ld-phases-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -62,6 +61,6 @@ export function Phases(props: SpinnerProps) {
         <circle cx="12" cy="12" opacity="0.2" r={RADIUS} />
         <circle cx="12" cy="12" mask={`url(#${shade})`} r={RADIUS} />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

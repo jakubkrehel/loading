@@ -1,6 +1,6 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface LoopProps extends SpinnerProps, EasingProps, CapProps {}
@@ -23,10 +23,9 @@ ${rotationCss(
 
 export function Loop({ cap, easing, ...rest }: LoopProps) {
   return (
-    <>
-      <SpinnerStyle name="loop">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="loop" props={rest}>
       <svg
-        {...spinnerRoot("loop", rest)}
+        className="ld-loop-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
@@ -42,6 +41,6 @@ export function Loop({ cap, easing, ...rest }: LoopProps) {
           strokeLinecap={linecap(cap)}
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

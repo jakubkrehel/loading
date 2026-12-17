@@ -1,6 +1,6 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -37,10 +37,9 @@ ${rotationCss("snake")}
 
 export function Snake({ cap, easing, ...rest }: SnakeProps) {
   return (
-    <>
-      <SpinnerStyle name="snake">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="snake" props={rest}>
       <svg
-        {...spinnerRoot("snake", rest)}
+        className="ld-snake-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 24 24"
@@ -57,6 +56,6 @@ export function Snake({ cap, easing, ...rest }: SnakeProps) {
           />
         </g>
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

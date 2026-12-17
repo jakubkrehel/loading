@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -30,11 +30,10 @@ const css = `
 
 export function Morph(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="morph">{css}</SpinnerStyle>
-      <div {...spinnerRoot("morph", props)}>
+    <SpinnerFrame css={css} name="morph" props={props}>
+      <div className="ld-morph-drawing">
         <div className="ld-morph-shape" />
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,12 +1,12 @@
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
 export interface CometProps extends SpinnerProps, EasingProps {}
 
 const css = `
-.ld-comet {
+.ld-comet-drawing {
   --ld-comet-stroke: calc(${SIZE} * 0.12);
   position: relative;
 }
@@ -41,14 +41,13 @@ ${rotationCss("comet")}
 
 export function Comet({ easing, ...rest }: CometProps) {
   return (
-    <>
-      <SpinnerStyle name="comet">{css}</SpinnerStyle>
-      <div {...spinnerRoot("comet", rest)}>
+    <SpinnerFrame css={css} name="comet" props={rest}>
+      <div className="ld-comet-drawing">
         <div className={spinClass("comet", easing)}>
           <div className="ld-comet-tail" />
           <div className="ld-comet-head" />
         </div>
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

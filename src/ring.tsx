@@ -1,6 +1,6 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface RingProps extends SpinnerProps, EasingProps, CapProps {}
@@ -11,10 +11,9 @@ ${rotationCss("ring")}
 
 export function Ring({ cap, easing, ...rest }: RingProps) {
   return (
-    <>
-      <SpinnerStyle name="ring">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="ring" props={rest}>
       <svg
-        {...spinnerRoot("ring", rest)}
+        className="ld-ring-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 24 24"
@@ -38,6 +37,6 @@ export function Ring({ cap, easing, ...rest }: RingProps) {
           strokeWidth="2.5"
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

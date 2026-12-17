@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -32,7 +32,7 @@ const SWEEPS: Record<
 };
 
 const css = `
-.ld-blocks {
+.ld-blocks-drawing {
   display: grid;
   grid-template-columns: repeat(${SIDE}, 1fr);
   grid-template-rows: repeat(${SIDE}, 1fr);
@@ -74,9 +74,8 @@ ${Object.entries(SWEEPS)
 export function Blocks({ sweep = DEFAULT_BLOCKS_SWEEP, ...rest }: BlocksProps) {
   const { place } = SWEEPS[sweep];
   return (
-    <>
-      <SpinnerStyle name="blocks">{css}</SpinnerStyle>
-      <div {...spinnerRoot("blocks", rest)}>
+    <SpinnerFrame css={css} name="blocks" props={rest}>
+      <div className="ld-blocks-drawing">
         {CELLS.map((cell) => (
           <div
             className={`ld-blocks-cell ld-blocks-cell-${sweep}`}
@@ -85,6 +84,6 @@ export function Blocks({ sweep = DEFAULT_BLOCKS_SWEEP, ...rest }: BlocksProps) {
           />
         ))}
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -11,7 +11,7 @@ const css = `
 @keyframes ld-pulse-ripple {
   from {
     opacity: 0.4;
-    transform: scale(0.25);
+    transform: scale(0.5);
   }
   to {
     opacity: 0;
@@ -28,10 +28,9 @@ const css = `
 
 export function Pulse(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="pulse">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="pulse" props={props}>
       <svg
-        {...spinnerRoot("pulse", props)}
+        className="ld-pulse-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"
@@ -43,8 +42,8 @@ export function Pulse(props: SpinnerProps) {
           fill="currentColor"
           r="8"
         />
-        <circle cx="8" cy="8" fill="currentColor" r="2" />
+        <circle cx="8" cy="8" fill="currentColor" r="4" />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

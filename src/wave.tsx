@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -13,7 +13,7 @@ export interface WaveProps extends SpinnerProps {
 const BARS = Array.from({ length: 5 }, (_, index) => index);
 
 const css = `
-.ld-wave {
+.ld-wave-drawing {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -51,9 +51,8 @@ const css = `
 
 export function Wave({ origin = DEFAULT_WAVE_ORIGIN, ...rest }: WaveProps) {
   return (
-    <>
-      <SpinnerStyle name="wave">{css}</SpinnerStyle>
-      <div {...spinnerRoot("wave", rest)}>
+    <SpinnerFrame css={css} name="wave" props={rest}>
+      <div className="ld-wave-drawing">
         {BARS.map((index) => (
           <div
             className={`ld-wave-bar ld-wave-bar-${origin}`}
@@ -62,6 +61,6 @@ export function Wave({ origin = DEFAULT_WAVE_ORIGIN, ...rest }: WaveProps) {
           />
         ))}
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

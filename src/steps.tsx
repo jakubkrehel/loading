@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -45,10 +45,9 @@ const css = `
 
 export function Steps({ rows = DEFAULT_STEPS_ROWS, ...rest }: StepsProps) {
   return (
-    <>
-      <SpinnerStyle name="steps">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="steps" props={rest}>
       <svg
-        {...spinnerRoot("steps", rest)}
+        className="ld-steps-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -68,6 +67,6 @@ export function Steps({ rows = DEFAULT_STEPS_ROWS, ...rest }: StepsProps) {
           ))
         )}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

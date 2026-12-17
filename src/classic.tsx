@@ -1,5 +1,5 @@
 import { fadeCss } from "./fade";
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { SIZE, STEP_VAR } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -16,8 +16,8 @@ const css = `
 
 .ld-classic-bar {
   position: absolute;
-  top: -3.9%;
-  left: -10%;
+  top: -4%;
+  left: -12%;
   width: 24%;
   height: 8%;
   background: currentColor;
@@ -30,15 +30,14 @@ ${fadeCss("classic", "bar", BARS.length, { dim: 0.15, rest: 0.5 })}
 
 export function Classic(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="classic">{css}</SpinnerStyle>
-      <div {...spinnerRoot("classic", props)}>
+    <SpinnerFrame css={css} name="classic" props={props}>
+      <div className="ld-classic-drawing">
         <div className="ld-classic-inner">
           {BARS.map((bar) => (
             <div className="ld-classic-bar" key={bar} style={step(bar)} />
           ))}
         </div>
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

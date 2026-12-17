@@ -1,12 +1,12 @@
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
 export interface OrbitProps extends SpinnerProps, EasingProps {}
 
 const css = `
-.ld-orbit {
+.ld-orbit-drawing {
   --ld-orbit-stroke: calc(${SIZE} * 0.0625);
   position: relative;
 }
@@ -36,12 +36,11 @@ ${rotationCss("orbit")}
 
 export function Orbit({ easing, ...rest }: OrbitProps) {
   return (
-    <>
-      <SpinnerStyle name="orbit">{css}</SpinnerStyle>
-      <div {...spinnerRoot("orbit", rest)}>
+    <SpinnerFrame css={css} name="orbit" props={rest}>
+      <div className="ld-orbit-drawing">
         <div className="ld-orbit-dot" />
         <div className={`ld-orbit-track ${spinClass("orbit", easing)}`} />
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,4 +1,4 @@
-import { cssVars, SpinnerStyle, spinnerRoot, step } from "./frame";
+import { cssVars, SpinnerFrame, step } from "./frame";
 import { animation, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -17,7 +17,7 @@ const RESTS = [
 ];
 
 const css = `
-.ld-slide {
+.ld-slide-drawing {
   position: relative;
 }
 
@@ -64,9 +64,8 @@ const css = `
 
 export function Slide(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="slide">{css}</SpinnerStyle>
-      <div {...spinnerRoot("slide", props)}>
+    <SpinnerFrame css={css} name="slide" props={props}>
+      <div className="ld-slide-drawing">
         {RESTS.map((rest, index) => (
           <div
             className="ld-slide-dot"
@@ -75,6 +74,6 @@ export function Slide(props: SpinnerProps) {
           />
         ))}
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

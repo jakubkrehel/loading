@@ -1,6 +1,6 @@
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface ArcProps extends SpinnerProps, EasingProps, CapProps {}
@@ -11,10 +11,9 @@ ${rotationCss("arc")}
 
 export function Arc({ cap, easing, ...rest }: ArcProps) {
   return (
-    <>
-      <SpinnerStyle name="arc">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="arc" props={rest}>
       <svg
-        {...spinnerRoot("arc", rest)}
+        className="ld-arc-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 24 24"
@@ -30,6 +29,6 @@ export function Arc({ cap, easing, ...rest }: ArcProps) {
           strokeWidth="2.5"
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

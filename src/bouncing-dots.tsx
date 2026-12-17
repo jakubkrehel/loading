@@ -1,14 +1,14 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const DOTS = Array.from({ length: 3 }, (_, index) => index);
 
 const css = `
-.ld-bouncing-dots {
+.ld-bouncing-dots-drawing {
   display: flex;
   align-items: center;
-  gap: calc(${SIZE} * 0.2);
+  gap: calc(${SIZE} / 8);
   width: auto;
 }
 
@@ -33,13 +33,12 @@ const css = `
 
 export function BouncingDots(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="bouncing-dots">{css}</SpinnerStyle>
-      <div {...spinnerRoot("bouncing-dots", props)}>
+    <SpinnerFrame css={css} name="bouncing-dots" props={props}>
+      <div className="ld-bouncing-dots-drawing">
         {DOTS.map((dot) => (
           <div className="ld-bouncing-dots-dot" key={dot} style={step(dot)} />
         ))}
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

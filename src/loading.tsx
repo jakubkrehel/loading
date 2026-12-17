@@ -1,5 +1,5 @@
 import { fadeCss } from "./fade";
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import type { SpinnerProps } from "./types";
 
 const BLOCK = "M0 0h1v1H0zM2 0h1v1H2zM0 2h1v1H0zM2 2h1v1H2z";
@@ -21,10 +21,9 @@ ${fadeCss("loading", "segment", SEGMENTS.length, { dim: 0.2, rest: 0.6 })}
 
 export function Loading(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="loading">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="loading" props={props}>
       <svg
-        {...spinnerRoot("loading", props)}
+        className="ld-loading-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 15 15"
@@ -39,6 +38,6 @@ export function Loading(props: SpinnerProps) {
           />
         ))}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -31,6 +31,18 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
     );
   });
 
+  it("sizes the artwork independently of the requested square", () => {
+    const html = renderToStaticMarkup(<Spinner size={24} />);
+    const frame = html.split(`.ld-${name} {`)[1].split("}")[0];
+
+    expect(frame).toContain("width: var(--ld-size, 20px)");
+    expect(frame).toContain("height: var(--ld-size, 20px)");
+    expect(frame).toContain("--ld-drawing-size: calc(var(--ld-size, 20px) * ");
+    expect(html).toContain(`style="--ld-size:24px"><`);
+    expect(html).toContain(`class="ld-${name}-drawing"`);
+    expect(html).toContain("--ld-size: var(--ld-drawing-size)");
+  });
+
   it("preserves explicitly supplied zero values", () => {
     const html = renderToStaticMarkup(<Spinner duration={0} size={0} />);
 

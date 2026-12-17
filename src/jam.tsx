@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, duration, STEP_VAR } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -52,10 +52,9 @@ const css = `
 
 export function Jam(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="jam">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="jam" props={props}>
       <svg
-        {...spinnerRoot("jam", props)}
+        className="ld-jam-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -73,6 +72,6 @@ export function Jam(props: SpinnerProps) {
           ))}
         </g>
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, duration, STEP_VAR } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -53,10 +53,9 @@ ${sway("ld-braid-over", "Y", HEIGHT)}
 
 export function Braid(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="braid">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="braid" props={props}>
       <svg
-        {...spinnerRoot("braid", props)}
+        className="ld-braid-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -71,12 +70,12 @@ export function Braid(props: SpinnerProps) {
               className="ld-braid-strand"
               cx="12"
               cy="12"
-              r="2.25"
+              r="2.75"
               style={{ transform: rest("Y", HEIGHT, strand * 2 + 0.75) }}
             />
           </g>
         ))}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

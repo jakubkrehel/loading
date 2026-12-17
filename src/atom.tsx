@@ -1,5 +1,5 @@
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { cssVars, SpinnerStyle, spinnerRoot, step } from "./frame";
+import { cssVars, SpinnerFrame, step } from "./frame";
 import { SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -14,7 +14,7 @@ const STROKE = `calc(${SIZE} * 0.055)`;
 const INNER_STROKE = `calc(${SIZE} * 0.045)`;
 
 const css = `
-.ld-atom {
+.ld-atom-drawing {
   position: relative;
 }
 
@@ -60,9 +60,8 @@ ${rotationCss("atom")}
 
 export function Atom({ easing, ...rest }: AtomProps) {
   return (
-    <>
-      <SpinnerStyle name="atom">{css}</SpinnerStyle>
-      <div {...spinnerRoot("atom", rest)}>
+    <SpinnerFrame css={css} name="atom" props={rest}>
+      <div className="ld-atom-drawing">
         <div className="ld-atom-shell" />
         {ORBITS.map((index) => (
           <div
@@ -76,6 +75,6 @@ export function Atom({ easing, ...rest }: AtomProps) {
           </div>
         ))}
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

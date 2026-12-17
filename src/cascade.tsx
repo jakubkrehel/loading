@@ -1,5 +1,5 @@
 import { type CapProps, linecap } from "./cap";
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -25,10 +25,9 @@ const css = `
 
 export function Cascade({ cap, ...rest }: CascadeProps) {
   return (
-    <>
-      <SpinnerStyle name="cascade">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="cascade" props={rest}>
       <svg
-        {...spinnerRoot("cascade", rest)}
+        className="ld-cascade-drawing"
         fill="none"
         role="presentation"
         stroke="currentColor"
@@ -49,6 +48,6 @@ export function Cascade({ cap, ...rest }: CascadeProps) {
           />
         ))}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,20 +1,20 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const DOTS = Array.from({ length: 3 }, (_, index) => index);
 
 const css = `
-.ld-linear-dots {
+.ld-linear-dots-drawing {
   display: flex;
   align-items: center;
-  gap: calc(${SIZE} * 0.1875);
+  gap: calc(${SIZE} / 8);
   width: auto;
 }
 
 .ld-linear-dots-dot {
-  width: calc(${SIZE} * 0.1875);
-  height: calc(${SIZE} * 0.1875);
+  width: calc(${SIZE} / 4);
+  height: calc(${SIZE} / 4);
   background: currentColor;
   border-radius: 9999px;
   ${animation("linear-dots", "ld-linear-dots-fade", "linear")}
@@ -42,13 +42,12 @@ const css = `
 
 export function LinearDots(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="linear-dots">{css}</SpinnerStyle>
-      <div {...spinnerRoot("linear-dots", props)}>
+    <SpinnerFrame css={css} name="linear-dots" props={props}>
+      <div className="ld-linear-dots-drawing">
         {DOTS.map((dot) => (
           <div className="ld-linear-dots-dot" key={dot} style={step(dot)} />
         ))}
       </div>
-    </>
+    </SpinnerFrame>
   );
 }

@@ -1,9 +1,9 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const css = `
-.ld-flip {
+.ld-flip-drawing {
   perspective: calc(${SIZE} * 3);
 }
 
@@ -31,11 +31,10 @@ const css = `
 
 export function Flip(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="flip">{css}</SpinnerStyle>
-      <div {...spinnerRoot("flip", props)}>
+    <SpinnerFrame css={css} name="flip" props={props}>
+      <div className="ld-flip-drawing">
         <div className="ld-flip-face" />
       </div>
-    </>
+    </SpinnerFrame>
   );
 }
