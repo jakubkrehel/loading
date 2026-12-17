@@ -186,8 +186,8 @@ importers:
         specifier: ^19.3.0
         version: 19.3.0(@types/react@19.3.3)
       outtrue:
-        specifier: 0.10.0
-        version: 0.10.0(oxlint@1.97.0)
+        specifier: 1.1.1
+        version: 1.1.1(oxlint@1.97.0)
       oxlint:
         specifier: 1.97.0
         version: 1.97.0
@@ -2566,8 +2566,8 @@ packages:
   oniguruma-to-es@4.3.6:
     resolution: {integrity: sha512-csuQ9x3Yr0cEIs/Zgx/OEt9iBw9vqIunAPQkx19R/fiMq2oGVTgcMqO/V3Ybqefr1TBvosI6jU539ksaBULJyA==}
 
-  outtrue@0.10.0:
-    resolution: {integrity: sha512-cGK+q1KwoaVkQy8D2paGFRDuqwAtGXIbWUD20dK3NMyQ7uuKW1U964UKR5NW861BKOGrR4YDJ7HfVkZvr7cUjA==}
+  outtrue@1.1.1:
+    resolution: {integrity: sha512-0pqQGviKkiPdgUXwXPckDGhrmndYUFQVJhJo3+ISaeIi3Om0z0gPC6byvmo1bvFCJggaKOaZVvtiI1MB9rsw3A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -5292,7 +5292,7 @@ snapshots:
       regex: 6.1.0
       regex-recursion: 6.0.2
 
-  outtrue@0.10.0(oxlint@1.97.0):
+  outtrue@1.1.1(oxlint@1.97.0):
     optionalDependencies:
       oxlint: 1.97.0
 
