@@ -29,13 +29,15 @@ const FAVORITES: SpinnerName[] = [
   "gather",
   "flip",
 ];
-const ITEMS = [
-  ...SPINNER_ITEMS.filter(({ slug }) => FAVORITES.includes(slug)).sort(
-    (a, b) => FAVORITES.indexOf(a.slug) - FAVORITES.indexOf(b.slug)
-  ),
-  ...SPINNER_ITEMS.filter(({ slug }) => !FAVORITES.includes(slug)),
-];
-const PER_PAGE = FAVORITES.length;
+function rank({ slug }: SpinnerItem) {
+  const index = FAVORITES.indexOf(slug);
+  return index < 0 ? FAVORITES.length : index;
+}
+const ITEMS = [...SPINNER_ITEMS].sort((a, b) => rank(a) - rank(b));
+const GRID_SIDE = 3;
+const PER_PAGE = GRID_SIDE ** 2;
+const tracks = `repeat(${GRID_SIDE}, 1fr)`;
+const gridLayout = { gridTemplate: `${tracks} / ${tracks}` };
 
 function Drawing({
   item,
@@ -94,23 +96,10 @@ export default function Preview() {
       </main>
     );
   }
-  return <Gallery />;
+  return <Gallery params={params} />;
 }
 
-function Gallery() {
-  const params = useSearchParams();
-  const grid = params.has("grid");
-  const plain = params.has("plain");
-  const count = grid ? Math.ceil(ITEMS.length / PER_PAGE) : ITEMS.length;
-  const index = grid
-    ? Number(params.get("grid")) - 1
-    : ITEMS.findIndex((item) => item.slug === params.get("spinner"));
-  const page =
-    Number.isInteger(index) && index >= 0 && index < count ? index : 0;
-  const start = grid ? page * PER_PAGE : page;
-  const selected = ITEMS[start];
-  const board = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState(0);
+function useIdleControls() {
   const [idle, setIdle] = useState(false);
 
   useEffect(() => {
@@ -130,6 +119,12 @@ function Gallery() {
     };
   }, []);
 
+  return idle;
+}
+
+function useBoardSize(grid: boolean) {
+  const board = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState(0);
   useLayoutEffect(() => {
     const element = board.current;
     if (!element) {
@@ -137,7 +132,7 @@ function Gallery() {
     }
     const measure = () => {
       const height = element.getBoundingClientRect().height;
-      setSize(Math.round(height * (grid ? 0.46 / 3 : 0.6)));
+      setSize(Math.round(height * (grid ? 0.46 / GRID_SIDE : 0.6)));
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -145,6 +140,21 @@ function Gallery() {
     return () => observer.disconnect();
   }, [grid]);
 
+  return { board, size };
+}
+
+function Gallery({ params }: { params: URLSearchParams }) {
+  const grid = params.has("grid");
+  const plain = params.has("plain");
+  const pageSize = grid ? PER_PAGE : 1;
+  const count = Math.ceil(ITEMS.length / pageSize);
+  const index = grid
+    ? Number(params.get("grid")) - 1
+    : ITEMS.findIndex((item) => item.slug === params.get("spinner"));
+  const page =
+    Number.isInteger(index) && index >= 0 && index < count ? index : 0;
+  const start = page * pageSize;
+  const selected = ITEMS[start];
   const suffix = plain ? "&plain=1" : "";
   const singleHref = (item: SpinnerItem) =>
     `/preview?spinner=${item.slug}${suffix}`;
@@ -161,24 +171,31 @@ function Gallery() {
     toggle.set("plain", "1");
   }
 
+  const { board, size } = useBoardSize(grid);
+  const idle = useIdleControls();
+  const items = ITEMS.slice(start, start + pageSize);
+  const switchView = grid
+    ? singleHref(selected)
+    : gridHref(Math.floor(start / PER_PAGE));
   return (
     <main className={cn(styles.preview, plain && styles.plain)}>
-      <div className={grid ? styles.grid : styles.single} ref={board}>
+      <div
+        className={grid ? styles.grid : styles.single}
+        ref={board}
+        style={grid ? gridLayout : undefined}
+      >
         {size > 0 &&
           (grid ? (
-            Array.from({ length: PER_PAGE }, (_, offset) => {
-              const item = ITEMS[(start + offset) % ITEMS.length];
-              return (
-                <Link
-                  aria-label={item.name}
-                  className="min-h-0 min-w-0"
-                  href={singleHref(item)}
-                  key={item.slug}
-                >
-                  <Drawing item={item} plain={plain} size={size} />
-                </Link>
-              );
-            })
+            items.map((item) => (
+              <Link
+                aria-label={item.name}
+                className="min-h-0 min-w-0"
+                href={singleHref(item)}
+                key={item.slug}
+              >
+                <Drawing item={item} plain={plain} size={size} />
+              </Link>
+            ))
           ) : (
             <Drawing item={selected} plain={plain} size={size} />
           ))}
@@ -210,19 +227,14 @@ function Gallery() {
         <Link aria-label="Next" className={cn(control, "w-9")} href={next}>
           <ChevronRightIcon className="size-4" />
         </Link>
-        <Link
-          className={cn(control, "px-2")}
-          href={
-            grid ? singleHref(selected) : gridHref(Math.floor(start / PER_PAGE))
-          }
-        >
+        <Link className={cn(control, "px-2")} href={switchView}>
           {grid ? (
             <SquareIcon className="size-4" />
           ) : (
             <ViewGridIcon className="size-4" />
           )}
           <Text as="span" size="sm">
-            {grid ? "Single" : "3×3"}
+            {grid ? "Single" : `${GRID_SIDE}×${GRID_SIDE}`}
           </Text>
         </Link>
         <Link

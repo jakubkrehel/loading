@@ -1,7 +1,7 @@
 .preview {
   display: grid;
   place-items: center;
-  height: 100dvh;
+  min-height: 100dvh;
   overflow: clip;
 }
 
@@ -19,7 +19,6 @@ body:has(.preview) nextjs-portal {
 
 .grid {
   display: grid;
-  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
   width: min(100vw, 100dvh * 149 / 106);
   aspect-ratio: 149 / 106;
 }
