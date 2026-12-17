@@ -23,7 +23,14 @@ export default function SpinnerCard({
       href={item.href}
     >
       <div className="relative flex size-24 items-center justify-center">
-        {grid && <SpinnerGrid expanded />}
+        <div
+          className={cn(
+            "pointer-events-none absolute inset-0 transition-opacity duration-250 ease-out",
+            grid ? "will-change-[opacity]" : "opacity-0"
+          )}
+        >
+          <SpinnerGrid expanded />
+        </div>
         <div
           className={cn(
             "relative flex",
