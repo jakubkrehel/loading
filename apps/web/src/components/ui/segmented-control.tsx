@@ -1,15 +1,8 @@
 "use client";
 
-import { m } from "motion/react";
 import { useId } from "react";
 import { CONTROL_SURFACE } from "@/components/ui/control";
 import { cn } from "@/lib/utils";
-
-const INDICATOR_TRANSITION = {
-  bounce: 0,
-  duration: 0.3,
-  type: "spring",
-} as const;
 
 export default function SegmentedControl<Value extends string | number>({
   disabled = false,
@@ -31,45 +24,34 @@ export default function SegmentedControl<Value extends string | number>({
       aria-label={label}
       className={cn(
         CONTROL_SURFACE,
-        "w-full",
-        "flex items-center transition-opacity duration-200 ease-out disabled:pointer-events-none disabled:opacity-50"
+        "relative flex w-full items-center transition-opacity duration-200 ease-out disabled:pointer-events-none disabled:opacity-50"
       )}
       disabled={disabled}
     >
-      {options.map((option) => {
-        const isActive = option.value === value;
-
-        return (
-          <label
-            className={cn(
-              "relative flex cursor-pointer items-center justify-center font-medium transition-colors duration-200 ease-out",
-              "h-8 pointer-coarse:h-10 min-w-0 flex-1 rounded-lg text-sm",
-              "has-focus-visible:outline-2 has-focus-visible:outline-content has-focus-visible:outline-offset-2",
-              isActive
-                ? "text-content"
-                : "text-content-subtle hover-hover:hover:text-content"
-            )}
-            key={option.value}
-          >
-            <input
-              checked={isActive}
-              className="sr-only"
-              name={groupId}
-              onChange={() => onValueChange(option.value)}
-              type="radio"
-              value={String(option.value)}
-            />
-            {isActive && (
-              <m.span
-                className="pointer-events-none absolute inset-0 rounded-lg border border-border bg-background"
-                layoutId={`segmented-control-${groupId}`}
-                transition={INDICATOR_TRANSITION}
-              />
-            )}
-            <span className="relative z-10 select-none">{option.label}</span>
-          </label>
-        );
-      })}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 start-0 rounded-lg border border-border bg-background transition-transform duration-300 ease-out"
+        style={{
+          width: `${100 / options.length}%`,
+          translate: `${options.findIndex((option) => option.value === value) * 100}%`,
+        }}
+      />
+      {options.map((option) => (
+        <label
+          className="relative flex h-8 min-w-0 flex-1 cursor-pointer select-none items-center justify-center rounded-lg font-medium text-content-subtle text-sm transition-colors duration-200 ease-out has-checked:text-content has-focus-visible:outline-2 has-focus-visible:outline-content has-focus-visible:outline-offset-2 hover-hover:hover:text-content pointer-coarse:h-10"
+          key={option.value}
+        >
+          <input
+            checked={option.value === value}
+            className="sr-only"
+            name={groupId}
+            onChange={() => onValueChange(option.value)}
+            type="radio"
+            value={String(option.value)}
+          />
+          {option.label}
+        </label>
+      ))}
     </fieldset>
   );
 }

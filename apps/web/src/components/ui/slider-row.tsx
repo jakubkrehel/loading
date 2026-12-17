@@ -11,8 +11,6 @@ import { cn } from "@/lib/utils";
 const FOCUS_RING =
   "has-focus-visible:outline-2 has-focus-visible:outline-content has-focus-visible:outline-offset-2";
 
-const TICKS = Array.from({ length: 9 }, (_, index) => index);
-
 export default function SliderRow({
   format,
   inverted = false,
@@ -52,12 +50,8 @@ export default function SliderRow({
       >
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-center justify-around opacity-0 transition-opacity duration-200 ease-out hover-hover:group-hover:opacity-100 group-data-dragging:opacity-100 motion-reduce:transition-none"
-        >
-          {TICKS.map((tick) => (
-            <span className="h-1.75 w-px rounded-full bg-border" key={tick} />
-          ))}
-        </span>
+          className="slider-ticks pointer-events-none absolute inset-x-0 top-1/2 h-1.75 -translate-y-1/2 opacity-0 transition-opacity duration-200 ease-out hover-hover:group-hover:opacity-100 group-data-dragging:opacity-100"
+        />
         <Slider.Indicator className="absolute inset-y-0 bg-background" />
         <Slider.Thumb
           aria-label={label}

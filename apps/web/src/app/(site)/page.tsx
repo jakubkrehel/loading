@@ -18,7 +18,7 @@ export default function Home() {
           </>
         }
       />
-      <InstallCommand command="npm install loading-dev" />
+      <InstallCommand />
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {SPINNER_ITEMS.map((item) => (
           <SpinnerCard item={item} key={item.slug} />

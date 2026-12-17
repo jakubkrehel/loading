@@ -1,14 +1,9 @@
 "use client";
 
-import { lazy, type ReactNode, Suspense } from "react";
+import type { ReactNode } from "react";
 import { CodeFrame, CodeFrameLine } from "@/components/code/code-frame";
 import { snippet } from "@/lib/customization";
 import { useCustomization } from "./spinner-customization";
-
-const HighlightedLines = lazy(async () => {
-  const block = await import("@/components/code/code-block");
-  return { default: block.HighlightedLines };
-});
 
 export default function LiveSnippet({
   children,
@@ -29,19 +24,13 @@ export default function LiveSnippet({
       }}
       text={code}
     >
-      {customized ? (
-        <Suspense
-          fallback={code
+      {customized
+        ? code
             .split("\n")
             .map((line, index) => (
               <CodeFrameLine key={index}>{line || " "}</CodeFrameLine>
-            ))}
-        >
-          <HighlightedLines code={code} />
-        </Suspense>
-      ) : (
-        children
-      )}
+            ))
+        : children}
     </CodeFrame>
   );
 }

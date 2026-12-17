@@ -1,39 +1,28 @@
 "use client";
 
-import {
-  type ReactNode,
-  useEffect,
-  useEffectEvent,
-  useRef,
-  useState,
-} from "react";
+import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
 import { SearchContext } from "@/components/search/search-context";
-import SearchDialog from "@/components/search/search-dialog";
+import { Dialog, DialogPortal } from "@/components/ui/dialog";
 import { useGoToShortcut } from "@/lib/use-go-to-shortcut";
+
+const SearchDialog = lazy(() => import("./search-dialog"));
 
 export default function SearchProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const returnFocusRef = useRef<HTMLElement | null>(null);
-
-  const openSearch = () => {
-    const active = document.activeElement;
-    returnFocusRef.current =
-      active instanceof HTMLElement && active !== document.body ? active : null;
-    setOpen(true);
-  };
-
-  const onKeyDown = useEffectEvent((event: KeyboardEvent) => {
-    if (event.key?.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) {
-      event.preventDefault();
-      if (open) {
-        setOpen(false);
-      } else {
-        openSearch();
-      }
-    }
-  });
 
   useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (
+        event.key?.toLowerCase() === "k" &&
+        (event.metaKey || event.ctrlKey)
+      ) {
+        event.preventDefault();
+        if (!event.repeat) {
+          setOpen((current) => !current);
+        }
+      }
+    }
+
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
@@ -41,13 +30,17 @@ export default function SearchProvider({ children }: { children: ReactNode }) {
   useGoToShortcut(!open);
 
   return (
-    <SearchContext.Provider value={{ isSearchOpen: open, openSearch }}>
+    <SearchContext.Provider
+      value={{ isSearchOpen: open, openSearch: () => setOpen(true) }}
+    >
       {children}
-      <SearchDialog
-        onOpenChange={setOpen}
-        open={open}
-        returnFocusRef={returnFocusRef}
-      />
+      <Dialog onOpenChange={setOpen} open={open}>
+        <DialogPortal>
+          <Suspense fallback={null}>
+            <SearchDialog onClose={() => setOpen(false)} />
+          </Suspense>
+        </DialogPortal>
+      </Dialog>
     </SearchContext.Provider>
   );
 }

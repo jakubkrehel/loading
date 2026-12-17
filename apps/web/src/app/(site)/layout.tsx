@@ -2,8 +2,7 @@ import { InterfereProvider } from "@interfere/next/provider";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import RootDocument from "@/app/root-document";
-import MotionProvider from "@/components/motion-provider";
+import { interVariable, paperMono } from "@/app/fonts";
 import SearchProvider from "@/components/search/search-provider";
 import MobileNav from "@/components/sidebar/mobile-nav";
 import Sidebar from "@/components/sidebar/sidebar";
@@ -14,6 +13,7 @@ import {
   SITE_NAME,
   TWITTER_HANDLE,
 } from "@/lib/constants";
+import { cn } from "@/lib/utils";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -65,9 +65,15 @@ export default function RootLayout({
   children: ReactNode;
 }) {
   return (
-    <RootDocument className="bg-surface leading-relaxed">
-      <InterfereProvider>
-        <MotionProvider>
+    <html lang="en">
+      <body
+        className={cn(
+          interVariable.variable,
+          paperMono.variable,
+          "bg-surface font-sans text-content leading-relaxed antialiased"
+        )}
+      >
+        <InterfereProvider>
           <SearchProvider>
             <a
               className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:inset-s-4 focus:z-60 focus:rounded-lg focus:border focus:border-border focus:bg-modal focus:px-4 focus:py-2 focus:font-medium focus:text-content focus:text-sm focus:shadow-custom"
@@ -88,9 +94,9 @@ export default function RootLayout({
               {aside}
             </div>
           </SearchProvider>
-        </MotionProvider>
-        <Analytics />
-      </InterfereProvider>
-    </RootDocument>
+          <Analytics />
+        </InterfereProvider>
+      </body>
+    </html>
   );
 }

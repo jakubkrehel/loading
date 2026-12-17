@@ -1,19 +1,32 @@
 "use client";
 
-import { type RefObject, useEffect } from "react";
-import type { SpinnerOptions } from "@/lib/catalog";
+import { useEffect, useRef } from "react";
 
-export function usePlaybackRate(
-  ref: RefObject<HTMLElement | null>,
-  rate: number,
-  inContext: boolean,
-  options: SpinnerOptions,
-  size: number
-) {
+export function usePlaybackRate(rate: number) {
+  const stage = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    for (const animation of ref.current?.getAnimations({ subtree: true }) ??
-      []) {
+    const element = stage.current;
+    if (!element) {
+      return;
+    }
+    for (const animation of element.getAnimations({ subtree: true })) {
       animation.updatePlaybackRate(rate);
     }
-  }, [ref, rate, inContext, options, size]);
+
+    if (rate === 1) {
+      return;
+    }
+    function onStart(event: AnimationEvent) {
+      if (event.target instanceof Element) {
+        for (const animation of event.target.getAnimations()) {
+          animation.updatePlaybackRate(rate);
+        }
+      }
+    }
+    element.addEventListener("animationstart", onStart);
+    return () => element.removeEventListener("animationstart", onStart);
+  }, [rate]);
+
+  return stage;
 }

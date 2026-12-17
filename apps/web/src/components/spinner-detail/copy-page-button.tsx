@@ -53,7 +53,7 @@ export default function CopyPageButton({
             size="sm"
             weight="medium"
           >
-            Copy page
+            {status === "copied" ? "Copied" : "Copy page"}
           </Text>
           <ChevronDownIcon className="size-4 text-content-subtle transition-transform duration-200 ease-out group-data-popup-open:rotate-180" />
         </DropdownMenuTrigger>

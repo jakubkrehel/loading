@@ -11,9 +11,6 @@ const MARKDOWN_ACCEPT = {
 } as const;
 
 const nextConfig = {
-  experimental: {
-    optimizePackageImports: ["motion"],
-  },
   headers: async () => [
     {
       headers: [

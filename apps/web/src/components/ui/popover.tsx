@@ -1,18 +1,9 @@
 "use client";
 
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
-import { useCloseOnBreakpointChange } from "@/lib/use-breakpoint-change";
 import { cn } from "@/lib/utils";
 
-function Popover({
-  ...props
-}: React.ComponentProps<typeof PopoverPrimitive.Root>) {
-  const actionsRef =
-    useCloseOnBreakpointChange<PopoverPrimitive.Root.Actions>();
-
-  return <PopoverPrimitive.Root {...props} actionsRef={actionsRef} />;
-}
-
+const Popover = PopoverPrimitive.Root;
 const PopoverTrigger = PopoverPrimitive.Trigger;
 
 function PopoverContent({
