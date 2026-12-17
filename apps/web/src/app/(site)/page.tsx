@@ -16,7 +16,7 @@ function GridIcon() {
   return (
     <svg
       aria-hidden
-      className="size-4.5 fill-none stroke-current"
+      className="size-4 fill-none stroke-current"
       strokeWidth="1.5"
       viewBox="0 0 24 24"
     >
@@ -41,7 +41,7 @@ export default function Home() {
       aria-pressed={grid}
       className={cn(
         BUTTON_BASE,
-        "size-9 rounded-lg bg-background text-content-subtle shadow-custom"
+        "relative size-7 rounded-md bg-background text-content-subtle shadow-custom after:absolute after:-inset-1"
       )}
       onClick={() => setGrid((current) => !current)}
     >
@@ -50,7 +50,7 @@ export default function Home() {
   );
 
   return (
-    <div className="@container relative flex flex-col gap-6">
+    <div className="@container flex flex-col gap-6">
       <PageHeader
         description={SITE_DESCRIPTION}
         title={
@@ -61,7 +61,6 @@ export default function Home() {
           </>
         }
       />
-      <div className="absolute end-0 top-0">{gridToggle}</div>
       <InstallCommand command="npm install loading-dev" />
       <div className="flex flex-col gap-10">
         {SPINNER_GROUPS.map(({ items, label }, index) => (
@@ -70,7 +69,7 @@ export default function Home() {
               <Heading as="h2" size={5}>
                 {label}
               </Heading>
-              {index === 0 && <div className="-my-1">{gridToggle}</div>}
+              {index === 0 && gridToggle}
             </div>
             <div className="grid grid-cols-2 gap-2 @min-[27rem]:grid-cols-3">
               {items.map((item) => (
