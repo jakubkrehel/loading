@@ -6,7 +6,7 @@ import { Text } from "@/components/ui/text";
 import type { SpinnerItem } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
-const GRID_SIZE = 96;
+const PREVIEW_SIZE = 48;
 
 export default function SpinnerCard({
   grid,
@@ -22,7 +22,7 @@ export default function SpinnerCard({
       className="group @container relative flex h-50 [content-visibility:auto] flex-col items-center justify-center overflow-clip rounded-2xl bg-background-subtle pb-10 shadow-custom transition-colors duration-200 ease-out hover-hover:hover:bg-background"
       href={item.href}
     >
-      <div className="relative flex items-center justify-center">
+      <div className="relative flex size-24 items-center justify-center">
         {grid && <SpinnerGrid expanded />}
         <div
           className={cn(
@@ -31,11 +31,11 @@ export default function SpinnerCard({
               "transition-opacity duration-200 group-focus-visible:opacity-55 hover-hover:group-hover:opacity-55"
           )}
         >
-          <Spinner size={grid ? GRID_SIZE : 24} />
+          <Spinner size={PREVIEW_SIZE} />
         </div>
         {grid && (
           <div className="pointer-events-none absolute flex items-center justify-center opacity-0 transition-opacity duration-200 group-focus-visible:opacity-100 hover-hover:group-hover:opacity-100">
-            <SpinnerGuides size={GRID_SIZE} slug={item.slug} />
+            <SpinnerGuides size={PREVIEW_SIZE} slug={item.slug} />
           </div>
         )}
       </div>

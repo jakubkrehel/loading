@@ -42,7 +42,7 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
       viewBox={expanded ? "-48 -48 96 96" : "-80 -80 160 160"}
     >
       <g shapeRendering="crispEdges">
-        <path d={expanded ? CARD_GRID : GRID} opacity="0.055" />
+        <path d={expanded ? CARD_GRID : GRID} opacity="0.04" />
         <path
           d="M-48 -43v-5h5M43 -48h5v5M48 43v5h-5M-43 48h-5v-5M-2 0h4M0 -2v4"
           opacity="0.32"
