@@ -21,11 +21,12 @@ function registrationMarks(r: number) {
         height={2 * r}
         opacity="0.18"
         strokeDasharray="2 2"
+        strokeDashoffset="1"
         width={2 * r}
         x={-r}
         y={-r}
       />
-      {radial(4, <path d={`M${r + 8} ${r}h-5m-3 3v5`} opacity="0.32" />)}
+      {radial(4, <path d={`M${r + 8} ${r}h-8v8`} opacity="0.32" />)}
     </>
   );
 }
