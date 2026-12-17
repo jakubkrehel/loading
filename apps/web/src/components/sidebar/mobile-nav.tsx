@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { NewBadge } from "@/components/new-badge";
 import InterfacesCard from "@/components/sidebar/interfaces-card";
 import {
   Dialog,
@@ -16,7 +17,7 @@ import IconButton from "@/components/ui/icon-button";
 import { Logo } from "@/components/ui/logo";
 import NavigationMobileIcon from "@/components/ui/navigation-mobile-icon";
 import { Text } from "@/components/ui/text";
-import { NAV_ITEMS, SOCIAL_LINKS } from "@/lib/navigation";
+import { NAV_GROUPS, SOCIAL_LINKS } from "@/lib/navigation";
 import { useBreakpointChange } from "@/lib/use-breakpoint-change";
 
 export default function MobileNav() {
@@ -61,26 +62,43 @@ function NavigationDialog({ pathname }: { pathname: string }) {
           </div>
 
           <div className="-mx-1 flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-1 pb-1">
-            <nav className="pb-4">
-              <ul className="flex flex-col">
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.href}>
+            <nav className="flex flex-col gap-5 pb-4">
+              {NAV_GROUPS.map(({ items, label }) => (
+                <div key={label ?? "overview"}>
+                  {label && (
                     <Text
-                      aria-current={pathname === item.href ? "page" : undefined}
-                      as={Link}
-                      className="flex h-12 w-full items-center"
-                      color="content"
-                      href={item.href}
-                      onNavigate={() => setOpen(false)}
-                      prefetch={false}
-                      size="xl"
+                      as="h2"
+                      className="mb-1"
+                      color="content-subtle"
                       weight="medium"
                     >
-                      {item.label}
+                      {label}
                     </Text>
-                  </li>
-                ))}
-              </ul>
+                  )}
+                  <ul className="flex flex-col">
+                    {items.map((item) => (
+                      <li key={item.href}>
+                        <Text
+                          aria-current={
+                            pathname === item.href ? "page" : undefined
+                          }
+                          as={Link}
+                          className="flex h-12 w-full items-center gap-2"
+                          color="content"
+                          href={item.href}
+                          onNavigate={() => setOpen(false)}
+                          prefetch={false}
+                          size="xl"
+                          weight="medium"
+                        >
+                          {item.label}
+                          {item.isNew && <NewBadge />}
+                        </Text>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </nav>
 
             <div className="mt-auto border-border border-t pt-4">

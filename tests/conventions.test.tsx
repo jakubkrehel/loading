@@ -51,11 +51,11 @@ describe("library source", () => {
   });
 
   it.each(Object.entries(SPINNERS))(
-    "%s keeps its class names and keyframes under its own ld- key",
+    "%s keeps its class names and keyframes under its own ld2- key",
     (name, Spinner) => {
       const html = renderToStaticMarkup(<Spinner />);
       const css = html.slice(html.indexOf(">") + 1, html.indexOf("</style>"));
-      const own = new RegExp(`^ld-${name}(?:-|$)`);
+      const own = new RegExp(`^ld2-${name}(?:-|$)`);
 
       const classes = [...html.matchAll(/class="([^"]+)"/g)].flatMap(
         ([, value]) => value.split(" ")

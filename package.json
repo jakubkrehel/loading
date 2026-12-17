@@ -1,6 +1,6 @@
 {
   "name": "loading-dev",
-  "version": "0.3.10",
+  "version": "0.4.0",
   "description": "A lightweight library full of beautiful loading indicators for React.",
   "keywords": [
     "react",
@@ -20,6 +20,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./geometry": {
+      "types": "./dist/geometry.d.ts",
+      "import": "./dist/geometry.js"
     }
   },
   "main": "./dist/index.js",
@@ -32,13 +36,14 @@
     "build:web": "pnpm --filter web build",
     "check": "pnpm lint && biome check --error-on-warnings .",
     "dev": "pnpm run \"/^dev:/\"",
-    "dev:lib": "tsdown --watch src",
+    "dev:lib": "tsdown --watch src --watch artwork",
     "dev:web": "pnpm --filter web dev",
     "fix": "oxlint --fix . && biome check --write .",
     "format": "biome format --write .",
     "lint": "oxlint --deny-warnings --report-unused-disable-directives-severity error .",
     "prepublishOnly": "tsdown",
     "test": "vitest run",
+    "test:browser": "pnpm build && node --test tests/browser.mjs",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit && pnpm build && pnpm --filter web typecheck"
   },
@@ -48,8 +53,8 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "outtrue": "0.10.0",
-    "oxlint": "1.96.0",
+    "outtrue": "1.1.1",
+    "oxlint": "1.97.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "tsdown": "^0.23.7",

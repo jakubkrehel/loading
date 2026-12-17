@@ -1,17 +1,11 @@
 import { Loading } from "loading-dev";
+import {
+  LOADING_BLOCK,
+  LOADING_SEGMENTS,
+  opticalScale,
+} from "loading-dev/geometry";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-
-const SEGMENTS = [
-  { opacity: 1, x: 12, y: 6 },
-  { opacity: 0.9, x: 10, y: 2 },
-  { opacity: 0.8, x: 6, y: 0 },
-  { opacity: 0.7, x: 2, y: 2 },
-  { opacity: 0.6, x: 0, y: 6 },
-  { opacity: 0.5, x: 2, y: 10 },
-  { opacity: 0.4, x: 6, y: 12 },
-  { opacity: 0.3, x: 10, y: 10 },
-];
 
 export function LogoMark({ className }: { className?: string }) {
   return (
@@ -21,24 +15,20 @@ export function LogoMark({ className }: { className?: string }) {
       fill="currentColor"
       viewBox="0 0 15 15"
     >
-      {SEGMENTS.map(({ opacity, x, y }) => (
-        <g
+      {LOADING_SEGMENTS.map(({ x, y }, index) => (
+        <path
+          d={LOADING_BLOCK}
           key={`${x}-${y}`}
-          opacity={opacity}
+          opacity={index === 0 ? 1 : (index + 2) / 10}
           transform={`translate(${x} ${y})`}
-        >
-          <rect height="1" width="1" x="0" y="0" />
-          <rect height="1" width="1" x="2" y="0" />
-          <rect height="1" width="1" x="0" y="2" />
-          <rect height="1" width="1" x="2" y="2" />
-        </g>
+        />
       ))}
     </svg>
   );
 }
 
 const restartOnHoverAndFadeOut =
-  "hidden opacity-0 transition-[display,opacity] transition-discrete duration-200 ease-out motion-safe:hover-hover:group-hover:block motion-safe:hover-hover:group-hover:opacity-100 motion-safe:hover-hover:group-hover:duration-0";
+  "absolute inset-0 hidden place-content-center opacity-0 transition-[display,opacity] transition-discrete duration-200 ease-out motion-safe:hover-hover:group-hover:grid motion-safe:hover-hover:group-hover:opacity-100 motion-safe:hover-hover:group-hover:duration-0";
 
 export function Logo({
   className,
@@ -51,7 +41,7 @@ export function Logo({
     <Link
       aria-label="Home"
       className={cn(
-        "group grid size-7.5 shrink-0 rounded-sm text-orange *:col-start-1 *:row-start-1",
+        "group relative grid size-7.5 shrink-0 rounded-sm text-orange *:col-start-1 *:row-start-1",
         className
       )}
       href="/"
@@ -63,7 +53,9 @@ export function Logo({
         )}
       />
       {playOnHover && (
-        <Loading className={restartOnHoverAndFadeOut} size={30} />
+        <span className={restartOnHoverAndFadeOut}>
+          <Loading size={30 / opticalScale("loading")} />
+        </span>
       )}
     </Link>
   );

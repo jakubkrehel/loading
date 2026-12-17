@@ -1,22 +1,24 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
+import { SQUARE } from "./geometry";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const css = `
-.ld-flip {
+.ld2-flip-drawing {
   perspective: calc(${SIZE} * 3);
 }
 
-.ld-flip-face {
-  width: 64%;
-  height: 64%;
-  margin: 18%;
+.ld2-flip-face {
+  display: block;
+  width: ${SQUARE.side}%;
+  height: ${SQUARE.side}%;
+  margin: ${(100 - SQUARE.side) / 2}%;
   background: currentColor;
-  border-radius: calc(${SIZE} * 0.06);
-  ${animation("flip", "ld-flip-turn", "ease-in-out")}
+  border-radius: calc(${SIZE} * ${SQUARE.flipRadius});
+  ${animation("flip", "ld2-flip-turn", "ease-in-out")}
 }
 
-@keyframes ld-flip-turn {
+@keyframes ld2-flip-turn {
   0% {
     transform: rotateX(0) rotateY(0);
   }
@@ -31,11 +33,10 @@ const css = `
 
 export function Flip(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="flip">{css}</SpinnerStyle>
-      <div {...spinnerRoot("flip", props)}>
-        <div className="ld-flip-face" />
-      </div>
-    </>
+    <SpinnerFrame css={css} name="flip" props={props}>
+      <span className="ld2-flip-drawing">
+        <span className="ld2-flip-face" />
+      </span>
+    </SpinnerFrame>
   );
 }

@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -13,25 +13,25 @@ export interface RippleProps extends SpinnerProps {
 const RINGS = Array.from({ length: 3 }, (_, index) => index);
 
 const css = `
-.ld-ripple {
+.ld2-ripple-drawing {
   position: relative;
 }
 
-.ld-ripple-ring {
+.ld2-ripple-ring {
   position: absolute;
   inset: 0;
   box-sizing: border-box;
-  border: calc(${SIZE} * 0.08) solid currentColor;
+  border: calc(${SIZE} / 11) solid currentColor;
   border-radius: 9999px;
-  ${animation("ripple", "ld-ripple-spread", "ease-out")}
+  ${animation("ripple", "ld2-ripple-spread", "ease-out")}
   animation-delay: ${stagger("ripple", RINGS.length)};
 }
 
-.ld-ripple-ring-in {
+.ld2-ripple-ring-in {
   animation-direction: reverse;
 }
 
-@keyframes ld-ripple-spread {
+@keyframes ld2-ripple-spread {
   from {
     opacity: 1;
     transform: scale(0);
@@ -43,7 +43,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-ripple-ring {
+  .ld2-ripple-ring {
     opacity: 0.4;
     transform: scale(calc((var(${STEP_VAR}) + 1) / ${RINGS.length}));
   }
@@ -55,17 +55,16 @@ export function Ripple({
   ...rest
 }: RippleProps) {
   return (
-    <>
-      <SpinnerStyle name="ripple">{css}</SpinnerStyle>
-      <div {...spinnerRoot("ripple", rest)}>
+    <SpinnerFrame css={css} name="ripple" props={rest}>
+      <span className="ld2-ripple-drawing">
         {RINGS.map((index) => (
-          <div
-            className={`ld-ripple-ring ld-ripple-ring-${direction}`}
+          <span
+            className={`ld2-ripple-ring ld2-ripple-ring-${direction}`}
             key={index}
             style={step(index)}
           />
         ))}
-      </div>
-    </>
+      </span>
+    </SpinnerFrame>
   );
 }

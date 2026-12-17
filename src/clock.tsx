@@ -1,5 +1,5 @@
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface ClockProps extends SpinnerProps, EasingProps {}
@@ -10,10 +10,9 @@ ${rotationCss("clock")}
 
 export function Clock({ easing, ...rest }: ClockProps) {
   return (
-    <>
-      <SpinnerStyle name="clock">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="clock" props={rest}>
       <svg
-        {...spinnerRoot("clock", rest)}
+        className="ld2-clock-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"
@@ -25,6 +24,6 @@ export function Clock({ easing, ...rest }: ClockProps) {
           fill="currentColor"
         />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

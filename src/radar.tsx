@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface RadarProps extends SpinnerProps, EasingProps {}
@@ -13,10 +13,9 @@ export function Radar({ easing, ...rest }: RadarProps) {
   const beamGradient = useId();
 
   return (
-    <>
-      <SpinnerStyle name="radar">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="radar" props={rest}>
       <svg
-        {...spinnerRoot("radar", rest)}
+        className="ld2-radar-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"
@@ -42,6 +41,6 @@ export function Radar({ easing, ...rest }: RadarProps) {
         />
         <circle cx="8" cy="8" fill="currentColor" r="2" />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

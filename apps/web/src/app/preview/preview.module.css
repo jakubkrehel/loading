@@ -1,0 +1,98 @@
+.preview {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  overflow: clip;
+}
+
+body:has(.preview) nextjs-portal {
+  display: none;
+}
+
+.plain {
+  --color-content: #141413;
+  --color-content-subtle: #656563;
+  --color-background: rgb(0 0 0 / 5%);
+  color: var(--color-content);
+  background: #fcfcfc;
+}
+
+.grid {
+  display: grid;
+  width: min(100vw, 100dvh * 149 / 106);
+  aspect-ratio: 149 / 106;
+}
+
+.single {
+  width: min(94vw, 84dvh);
+  aspect-ratio: 1;
+}
+
+.paper,
+.guides {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.grid .paper {
+  height: calc(46% / 0.6);
+}
+
+.paper path {
+  vector-effect: non-scaling-stroke;
+}
+
+.paper path[stroke-dasharray] {
+  stroke-dasharray: 3 3;
+}
+
+.guides :is(path, circle, rect) {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.guides svg {
+  stroke-dasharray: 5 4;
+}
+
+.single .guides circle[fill] {
+  r: 0.29px;
+}
+
+.controls {
+  position: fixed;
+  bottom: max(0.5rem, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.25rem;
+  background: var(--color-surface);
+  border-radius: 0.75rem;
+}
+
+.plain .controls {
+  background: #fcfcfc;
+}
+
+@media (aspect-ratio < 1) {
+  .grid {
+    height: min(120vw, 100dvh);
+    aspect-ratio: auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .controls {
+    transition: opacity 180ms ease-out;
+  }
+
+  .controls[data-idle="true"]:not(:hover, :has(:focus-visible)) {
+    opacity: 0;
+  }
+}

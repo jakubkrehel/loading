@@ -1,4 +1,4 @@
-import { cssVars, SpinnerStyle, spinnerRoot } from "./frame";
+import { cssVars, SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -18,16 +18,16 @@ function apart(reach: number): string {
 }
 
 const css = `
-.ld-halves-disc {
+.ld2-halves-disc {
   transform-origin: center;
-  ${animation("halves", "ld-halves-turn", "cubic-bezier(0.65, 0, 0.35, 1)")}
+  ${animation("halves", "ld2-halves-turn", "cubic-bezier(0.65, 0, 0.35, 1)")}
 }
 
-.ld-halves-half {
-  ${animation("halves", "ld-halves-part", "cubic-bezier(0.65, 0, 0.35, 1)")}
+.ld2-halves-half {
+  ${animation("halves", "ld2-halves-part", "cubic-bezier(0.65, 0, 0.35, 1)")}
 }
 
-@keyframes ld-halves-turn {
+@keyframes ld2-halves-turn {
   0%,
   22% {
     transform: rotate(0);
@@ -42,7 +42,7 @@ const css = `
   }
 }
 
-@keyframes ld-halves-part {
+@keyframes ld2-halves-part {
   0%,
   4%,
   42%,
@@ -60,7 +60,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-halves-half {
+  .ld2-halves-half {
     ${apart(SLIDE)}
   }
 }
@@ -68,18 +68,17 @@ const css = `
 
 export function Halves(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="halves">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="halves" props={props}>
       <svg
-        {...spinnerRoot("halves", props)}
+        className="ld2-halves-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
       >
-        <g className="ld-halves-disc">
+        <g className="ld2-halves-disc">
           {HALVES.map(({ side, sweep }) => (
             <path
-              className="ld-halves-half"
+              className="ld2-halves-half"
               d={`M${12 - RADIUS} ${12 - side * OVERLAP}v${side * OVERLAP}a${RADIUS} ${RADIUS} 0 0 ${sweep} ${2 * RADIUS} 0v${-side * OVERLAP}z`}
               key={side}
               style={cssVars({ "--ld-halves-side": side })}
@@ -87,6 +86,6 @@ export function Halves(props: SpinnerProps) {
           ))}
         </g>
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

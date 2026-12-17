@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation, duration } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -10,12 +10,12 @@ const BLEED = 0.25;
 const CLEAR = 2 * (RADIUS + BLEED);
 
 const css = `
-.ld-phases-shade {
-  ${animation("phases", "ld-phases-wax", "ease-out")}
+.ld2-phases-shade {
+  ${animation("phases", "ld2-phases-wax", "ease-out")}
   animation-delay: calc(${duration("phases")} / -2);
 }
 
-@keyframes ld-phases-wax {
+@keyframes ld2-phases-wax {
   from {
     transform: translateX(${CLEAR}px);
   }
@@ -29,7 +29,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-phases-shade {
+  .ld2-phases-shade {
     transform: translateX(${-RADIUS}px);
   }
 }
@@ -39,10 +39,9 @@ export function Phases(props: SpinnerProps) {
   const shade = useId();
 
   return (
-    <>
-      <SpinnerStyle name="phases">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="phases" props={props}>
       <svg
-        {...spinnerRoot("phases", props)}
+        className="ld2-phases-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 24 24"
@@ -51,7 +50,7 @@ export function Phases(props: SpinnerProps) {
           <mask id={shade}>
             <circle cx="12" cy="12" fill="white" r={RADIUS} />
             <circle
-              className="ld-phases-shade"
+              className="ld2-phases-shade"
               cx="12"
               cy="12"
               fill="black"
@@ -62,6 +61,6 @@ export function Phases(props: SpinnerProps) {
         <circle cx="12" cy="12" opacity="0.2" r={RADIUS} />
         <circle cx="12" cy="12" mask={`url(#${shade})`} r={RADIUS} />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

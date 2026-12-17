@@ -1,14 +1,14 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const css = `
-.ld-compass-ticks {
+.ld2-compass-ticks {
   transform-origin: center;
-  ${animation("compass", "ld-compass-turn", "ease-in-out")}
+  ${animation("compass", "ld2-compass-turn", "ease-in-out")}
 }
 
-@keyframes ld-compass-turn {
+@keyframes ld2-compass-turn {
   to {
     transform: rotate(90deg);
   }
@@ -17,15 +17,14 @@ const css = `
 
 export function Compass(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="compass">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="compass" props={props}>
       <svg
-        {...spinnerRoot("compass", props)}
+        className="ld2-compass-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"
       >
-        <g className="ld-compass-ticks" fill="currentColor">
+        <g className="ld2-compass-ticks" fill="currentColor">
           {[0, 90, 180, 270].map((angle) => (
             <rect
               height="4"
@@ -38,6 +37,6 @@ export function Compass(props: SpinnerProps) {
           ))}
         </g>
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

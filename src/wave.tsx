@@ -1,4 +1,4 @@
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -13,27 +13,27 @@ export interface WaveProps extends SpinnerProps {
 const BARS = Array.from({ length: 5 }, (_, index) => index);
 
 const css = `
-.ld-wave {
+.ld2-wave-drawing {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.ld-wave-bar {
+.ld2-wave-bar {
   width: calc(${SIZE} * 0.12);
   height: 100%;
   background: currentColor;
   border-radius: 9999px;
-  ${animation("wave", "ld-wave-rise", "ease-in-out")}
+  ${animation("wave", "ld2-wave-rise", "ease-in-out")}
   animation-delay: ${stagger("wave", BARS.length)};
 }
 
-.ld-wave-bar-bottom {
+.ld2-wave-bar-bottom {
   --ld-wave-inset: 70% 0 0;
   align-self: flex-end;
 }
 
-@keyframes ld-wave-rise {
+@keyframes ld2-wave-rise {
   0%,
   100% {
     clip-path: inset(var(--ld-wave-inset, 35% 0) round 9999px);
@@ -44,7 +44,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-wave-bar {
+  .ld2-wave-bar {
     height: calc((0.4 + var(${STEP_VAR}) * 0.15) * 100%);
   }
 }
@@ -52,17 +52,16 @@ const css = `
 
 export function Wave({ origin = DEFAULT_WAVE_ORIGIN, ...rest }: WaveProps) {
   return (
-    <>
-      <SpinnerStyle name="wave">{css}</SpinnerStyle>
-      <div {...spinnerRoot("wave", rest)}>
+    <SpinnerFrame css={css} name="wave" props={rest}>
+      <span className="ld2-wave-drawing">
         {BARS.map((index) => (
-          <div
-            className={`ld-wave-bar ld-wave-bar-${origin}`}
+          <span
+            className={`ld2-wave-bar ld2-wave-bar-${origin}`}
             key={index}
             style={step(index)}
           />
         ))}
-      </div>
-    </>
+      </span>
+    </SpinnerFrame>
   );
 }

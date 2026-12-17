@@ -5,7 +5,7 @@ const PACKAGE = "loading-dev";
 
 export default function InstallCommand() {
   return (
-    <div className="flex h-12 w-full items-center gap-2 rounded-2xl border border-border bg-background-subtle pe-1 ps-4">
+    <div className="flex h-12 w-full items-center gap-2 rounded-2xl bg-background-subtle pe-1 ps-4 shadow-custom">
       <Text as="span" color="content-subtle" font="mono" size="sm">
         $
       </Text>

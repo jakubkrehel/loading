@@ -35,6 +35,7 @@ export type SpinnerOptions = {
 export interface SpinnerItem {
   description: string;
   href: string;
+  isNew?: boolean;
   name: string;
   options?: readonly SpinnerOption[];
   slug: SpinnerName;

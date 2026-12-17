@@ -8,12 +8,14 @@ export const NAV_ROW =
 
 export function NavItem({
   active = false,
+  badge,
   href,
   icon,
   kind = "route",
   label,
 }: {
   active?: boolean;
+  badge?: ReactNode;
   href: string;
   icon?: ReactNode;
   kind?: "external" | "route";
@@ -46,6 +48,7 @@ export function NavItem({
       >
         {label}
       </Text>
+      {badge}
     </Component>
   );
 }

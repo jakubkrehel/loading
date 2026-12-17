@@ -1,5 +1,5 @@
 import { fadeCss } from "./fade";
-import { SpinnerStyle, spinnerRoot, step } from "./frame";
+import { SpinnerFrame, step } from "./frame";
 import type { SpinnerProps } from "./types";
 
 const TICKS = [0, 45, 90, 135, 180, 225, 270, 315];
@@ -10,17 +10,16 @@ ${fadeCss("classic-v2", "tick", TICKS.length, { dim: 0.4, rest: 0.5 })}
 
 export function ClassicV2(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="classic-v2">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="classic-v2" props={props}>
       <svg
-        {...spinnerRoot("classic-v2", props)}
+        className="ld2-classic-v2-drawing"
         fill="currentColor"
         role="presentation"
         viewBox="0 0 16 16"
       >
         {TICKS.map((angle, index) => (
           <rect
-            className="ld-classic-v2-tick"
+            className="ld2-classic-v2-tick"
             height="4"
             key={angle}
             rx={2 / 3}
@@ -31,6 +30,6 @@ export function ClassicV2(props: SpinnerProps) {
           />
         ))}
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

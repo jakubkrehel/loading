@@ -1,17 +1,17 @@
-import { SpinnerStyle, spinnerRoot } from "./frame";
+import { SpinnerFrame } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
 const css = `
-.ld-pulse-ring {
+.ld2-pulse-ring {
   transform-origin: center;
-  ${animation("pulse", "ld-pulse-ripple", "ease-out")}
+  ${animation("pulse", "ld2-pulse-ripple", "ease-out")}
 }
 
-@keyframes ld-pulse-ripple {
+@keyframes ld2-pulse-ripple {
   from {
     opacity: 0.4;
-    transform: scale(0.25);
+    transform: scale(0.5);
   }
   to {
     opacity: 0;
@@ -20,7 +20,7 @@ const css = `
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ld-pulse-ring {
+  .ld2-pulse-ring {
     opacity: 0.2;
   }
 }
@@ -28,23 +28,22 @@ const css = `
 
 export function Pulse(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="pulse">{css}</SpinnerStyle>
+    <SpinnerFrame css={css} name="pulse" props={props}>
       <svg
-        {...spinnerRoot("pulse", props)}
+        className="ld2-pulse-drawing"
         fill="none"
         role="presentation"
         viewBox="0 0 16 16"
       >
         <circle
-          className="ld-pulse-ring"
+          className="ld2-pulse-ring"
           cx="8"
           cy="8"
           fill="currentColor"
           r="8"
         />
-        <circle cx="8" cy="8" fill="currentColor" r="2" />
+        <circle cx="8" cy="8" fill="currentColor" r="4" />
       </svg>
-    </>
+    </SpinnerFrame>
   );
 }

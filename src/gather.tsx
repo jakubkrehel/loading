@@ -1,4 +1,4 @@
-import { cssVars, SpinnerStyle, spinnerRoot } from "./frame";
+import { cssVars, SpinnerFrame } from "./frame";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -18,22 +18,22 @@ const BLOCK = (100 - GAP) / 2;
 const PULL = `${(((GAP - GAP_IN) / 2 / BLOCK) * 100).toFixed(1)}%`;
 
 const css = `
-.ld-gather-group {
+.ld2-gather-group {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: ${GAP}%;
   width: 100%;
   height: 100%;
-  ${animation("gather", "ld-gather-turn", "ease-in-out")}
+  ${animation("gather", "ld2-gather-turn", "ease-in-out")}
 }
 
-.ld-gather-block {
+.ld2-gather-block {
   background: currentColor;
   border-radius: calc(${SIZE} * 0.14);
-  ${animation("gather", "ld-gather-pull", "ease-in-out")}
+  ${animation("gather", "ld2-gather-pull", "ease-in-out")}
 }
 
-@keyframes ld-gather-pull {
+@keyframes ld2-gather-pull {
   0%,
   100% {
     transform: translate(0, 0);
@@ -47,7 +47,7 @@ const css = `
   }
 }
 
-@keyframes ld-gather-turn {
+@keyframes ld2-gather-turn {
   0%,
   30% {
     transform: rotate(0);
@@ -61,19 +61,18 @@ const css = `
 
 export function Gather(props: SpinnerProps) {
   return (
-    <>
-      <SpinnerStyle name="gather">{css}</SpinnerStyle>
-      <div {...spinnerRoot("gather", props)}>
-        <div className="ld-gather-group">
+    <SpinnerFrame css={css} name="gather" props={props}>
+      <span className="ld2-gather-drawing">
+        <span className="ld2-gather-group">
           {BLOCKS.map(({ x, y }) => (
-            <div
-              className="ld-gather-block"
+            <span
+              className="ld2-gather-block"
               key={`${x}${y}`}
               style={cssVars({ "--ld-gather-x": x, "--ld-gather-y": y })}
             />
           ))}
-        </div>
-      </div>
-    </>
+        </span>
+      </span>
+    </SpinnerFrame>
   );
 }

@@ -12,7 +12,7 @@ export function spinClass(
   name: SpinnerName,
   easing: Easing = DEFAULT_EASING
 ): string {
-  const base = `ld-${name}-spin`;
+  const base = `ld2-${name}-spin`;
   return easing === "linear" ? base : `${base} ${base}-${easing}`;
 }
 
@@ -22,22 +22,22 @@ const ROTATE = `to {
 
 export function rotationCss(name: SpinnerName, turn = ROTATE): string {
   return `
-.ld-${name}-spin {
+.ld2-${name}-spin {
   transform-origin: center;
-  ${animation(name, `ld-${name}-rotate`, "linear")}
+  ${animation(name, `ld2-${name}-rotate`, "linear")}
 }
 
-.ld-${name}-spin-ease-in-out {
+.ld2-${name}-spin-ease-in-out {
   animation-timing-function: ease-in-out;
 }
 
-.ld-${name}-spin-stacked {
-  animation-name: ld-${name}-rotate, ld-${name}-rotate;
+.ld2-${name}-spin-stacked {
+  animation-name: ld2-${name}-rotate, ld2-${name}-rotate;
   animation-timing-function: linear, ease-in-out;
   animation-composition: add;
 }
 
-@keyframes ld-${name}-rotate {
+@keyframes ld2-${name}-rotate {
   ${turn}
 }
 `;
