@@ -38,7 +38,7 @@ const CAP_OPTION: OptionOf<CapProps> = {
   ],
 };
 
-const CATALOG = [
+const RINGS = [
   entry({
     description: "A single open stroke rotating in a circle.",
     name: "Arc",
@@ -54,23 +54,68 @@ const CATALOG = [
     speed: { max: 2400, min: 300 },
   }),
   entry({
-    description: "Nine blocks shrinking and growing in a sweep across a grid.",
-    name: "Blocks",
+    description:
+      "Three nested arcs fanning into a spiral and snapping back in line.",
+    name: "Cascade",
+    options: [CAP_OPTION],
+    slug: "cascade",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "A full ring fading into its tail.",
+    name: "Comet",
+    options: [EASING_OPTION],
+    slug: "comet",
+    speed: { max: 2000, min: 200 },
+  }),
+  entry({
+    description: "Two arcs turning in opposite directions.",
+    name: "Dual",
+    options: [EASING_OPTION, CAP_OPTION],
+    slug: "dual",
+    speed: { max: 2000, min: 250 },
+  }),
+  entry({
+    description: "A fading half-arc rotating around a dot.",
+    name: "Orbit",
+    options: [EASING_OPTION],
+    slug: "orbit",
+    speed: { max: 2000, min: 200 },
+  }),
+  entry({
+    description: "An arc rotating in a faint circle.",
+    name: "Ring",
+    options: [EASING_OPTION, CAP_OPTION],
+    slug: "ring",
+    speed: { max: 2000, min: 200 },
+  }),
+  entry({
+    description: "Three rings spreading out from the center.",
+    name: "Ripple",
     options: [
       {
-        defaultValue: DEFAULT_BLOCKS_SWEEP,
-        label: "Sweep",
-        prop: "sweep",
+        defaultValue: DEFAULT_RIPPLE_DIRECTION,
+        label: "Direction",
+        prop: "direction",
         values: [
-          { label: "Diagonal", value: "diagonal" },
-          { label: "Rows", value: "rows" },
-          { label: "Columns", value: "columns" },
+          { label: "Out", value: "out" },
+          { label: "In", value: "in" },
         ],
       },
     ],
-    slug: "blocks",
-    speed: { max: 2600, min: 400 },
+    slug: "ripple",
+    speed: { max: 2400, min: 400 },
   }),
+  entry({
+    description: "An arc stretching and shrinking as it circles.",
+    name: "Snake",
+    options: [EASING_OPTION, CAP_OPTION],
+    slug: "snake",
+    speed: { max: 2800, min: 400 },
+  }),
+];
+
+const DOTS = [
   entry({
     description: "Three staggered dots bouncing up and down.",
     name: "Bouncing dots",
@@ -84,94 +129,16 @@ const CATALOG = [
     speed: { max: 3600, min: 600 },
   }),
   entry({
-    description:
-      "Three nested arcs fanning into a spiral and snapping back in line.",
-    name: "Cascade",
-    options: [CAP_OPTION],
-    slug: "cascade",
-    speed: { max: 3000, min: 400 },
-  }),
-  entry({
-    description: "Three chevrons lighting up in turn, pointing forward.",
-    name: "Chevrons",
-    slug: "chevrons",
-    speed: { max: 2400, min: 300 },
-  }),
-  entry({
     description: "Eight dots in a ring, the brightest hopping around.",
     name: "Circular dots",
     slug: "circular-dots",
     speed: { max: 2000, min: 200 },
   }),
   entry({
-    description: "Twelve fading bars arranged in a radial pattern.",
-    name: "Classic",
-    slug: "classic",
-    speed: { max: 2400, min: 400 },
-  }),
-  entry({
-    description: "Two lit ticks stepping around a ring of eight.",
-    name: "Classic v2",
-    slug: "classic-v2",
-    speed: { max: 2000, min: 400 },
-  }),
-  entry({
-    description: "A clock hand sweeping around a faint face.",
-    name: "Clock",
-    options: [EASING_OPTION],
-    slug: "clock",
-    speed: { max: 3000, min: 300 },
-  }),
-  entry({
-    description: "A full ring fading into its tail.",
-    name: "Comet",
-    options: [EASING_OPTION],
-    slug: "comet",
-    speed: { max: 2000, min: 200 },
-  }),
-  entry({
-    description: "Four ticks turning a quarter turn at a time.",
-    name: "Compass",
-    slug: "compass",
-    speed: { max: 1500, min: 200 },
-  }),
-  entry({
-    description: "Two arcs turning in opposite directions.",
-    name: "Dual",
-    options: [EASING_OPTION, CAP_OPTION],
-    slug: "dual",
-    speed: { max: 2000, min: 250 },
-  }),
-  entry({
     description: "Two dots trading places, one passing behind the other.",
     name: "Eclipse",
     slug: "eclipse",
     speed: { max: 2400, min: 300 },
-  }),
-  entry({
-    description: "A circle filling clockwise like a pie, then emptying.",
-    name: "Fill",
-    slug: "fill",
-    speed: { max: 3200, min: 400 },
-  }),
-  entry({
-    description: "A square flipping over on one axis, then the other.",
-    name: "Flip",
-    slug: "flip",
-    speed: { max: 2400, min: 300 },
-  }),
-  entry({
-    description: "Four blocks pulling together, turning, and pushing apart.",
-    name: "Gather",
-    slug: "gather",
-    speed: { max: 3200, min: 400 },
-  }),
-  entry({
-    description:
-      "A disc splitting along its diameter, the halves sliding apart and closing as it turns.",
-    name: "Halves",
-    slug: "halves",
-    speed: { max: 6400, min: 1200 },
   }),
   entry({
     description:
@@ -200,10 +167,243 @@ const CATALOG = [
     speed: { max: 2400, min: 300 },
   }),
   entry({
+    description: "Three dots sliding into the empty corner of a square.",
+    name: "Slide",
+    slug: "slide",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "A dot splitting in two and merging back.",
+    name: "Split",
+    slug: "split",
+    speed: { max: 2800, min: 500 },
+  }),
+];
+
+const GRIDS = [
+  entry({
+    description: "A beam sweeping clockwise across a five-by-five grid.",
+    isNew: true,
+    name: "Beacon",
+    slug: "beacon",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "Four petals turning around a hollow center.",
+    isNew: true,
+    name: "Bloom",
+    slug: "bloom",
+    speed: { max: 4600, min: 600 },
+  }),
+  entry({
+    description: "Two mirrored trails crossing at the center of a grid.",
+    isNew: true,
+    name: "Knot",
+    slug: "knot",
+    speed: { max: 5400, min: 700 },
+  }),
+  entry({
+    description:
+      "Four groups of three blocks stepping around their corners in sync.",
+    isNew: true,
+    name: "Lockstep",
+    slug: "lockstep",
+    speed: { max: 5200, min: 600 },
+  }),
+  entry({
+    description: "Two curved blades spinning around a fixed center pixel.",
+    isNew: true,
+    name: "Pinwheel",
+    slug: "pinwheel",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "A diamond-shaped wave spreading from the center of a grid.",
+    isNew: true,
+    name: "Tide",
+    slug: "tide",
+    speed: { max: 3500, min: 400 },
+  }),
+];
+
+const PIXELS = [
+  entry({
+    description:
+      "Four pixel symbols switching in place on a five-by-five grid.",
+    isNew: true,
+    name: "Cipher",
+    slug: "cipher",
+    speed: { max: 6000, min: 800 },
+  }),
+  entry({
+    description: "A cross, diamond, X and square taking turns on a grid.",
+    isNew: true,
+    name: "Glyph",
+    slug: "glyph",
+    speed: { max: 6400, min: 800 },
+  }),
+  entry({
+    description:
+      "Pixels draining through a narrow waist, then reversing direction.",
+    isNew: true,
+    name: "Hourglass",
+    slug: "hourglass",
+    speed: { max: 6400, min: 800 },
+  }),
+  entry({
+    description: "Parallel bands bending as they turn inside a disc.",
+    isNew: true,
+    name: "Lenticular",
+    slug: "lenticular",
+    speed: { max: 5200, min: 600 },
+  }),
+  entry({
+    description: "Two highlights tracing the loops of a figure eight.",
+    isNew: true,
+    name: "Lissajous",
+    slug: "lissajous",
+    speed: { max: 5900, min: 700 },
+  }),
+  entry({
     description: "The loading.dev mark, its brightest block circling the ring.",
     name: "Loading",
     slug: "loading",
     speed: { max: 2400, min: 300 },
+  }),
+  entry({
+    description: "A dithered gradient turning inside a diamond.",
+    isNew: true,
+    name: "Offset",
+    slug: "offset",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "A highlight circling through concentric pixel rings.",
+    isNew: true,
+    name: "Portal",
+    slug: "portal",
+    speed: { max: 4600, min: 600 },
+  }),
+  entry({
+    description: "Nested outlines shifting between squares and diamonds.",
+    isNew: true,
+    name: "Stencil",
+    slug: "stencil",
+    speed: { max: 4300, min: 500 },
+  }),
+  entry({
+    description: "A dithered shadow passing over a disc.",
+    isNew: true,
+    name: "Umbra",
+    slug: "umbra",
+    speed: { max: 5800, min: 700 },
+  }),
+  entry({
+    description: "Nested hexagons lighting up from the center out.",
+    isNew: true,
+    name: "Vault",
+    slug: "vault",
+    speed: { max: 4900, min: 600 },
+  }),
+  entry({
+    description: "Two spiral arms turning through a field of scattered pixels.",
+    isNew: true,
+    name: "Vortex",
+    slug: "vortex",
+    speed: { max: 5200, min: 600 },
+  }),
+];
+
+const RADIAL = [
+  entry({
+    description: "Twelve fading bars arranged in a radial pattern.",
+    name: "Classic",
+    slug: "classic",
+    speed: { max: 2400, min: 400 },
+  }),
+  entry({
+    description: "Two lit ticks stepping around a ring of eight.",
+    name: "Classic v2",
+    slug: "classic-v2",
+    speed: { max: 2000, min: 400 },
+  }),
+  entry({
+    description: "A clock hand sweeping around a faint face.",
+    name: "Clock",
+    options: [EASING_OPTION],
+    slug: "clock",
+    speed: { max: 3000, min: 300 },
+  }),
+  entry({
+    description: "Four ticks turning a quarter turn at a time.",
+    name: "Compass",
+    slug: "compass",
+    speed: { max: 1500, min: 200 },
+  }),
+  entry({
+    description: "A ring rippling outward from a dot.",
+    name: "Pulse",
+    slug: "pulse",
+    speed: { max: 2400, min: 400 },
+  }),
+  entry({
+    description: "A fading beam sweeping around a faint dish.",
+    name: "Radar",
+    options: [EASING_OPTION],
+    slug: "radar",
+    speed: { max: 3000, min: 300 },
+  }),
+];
+
+const SHAPES = [
+  entry({
+    description: "Nine blocks shrinking and growing in a sweep across a grid.",
+    name: "Blocks",
+    options: [
+      {
+        defaultValue: DEFAULT_BLOCKS_SWEEP,
+        label: "Sweep",
+        prop: "sweep",
+        values: [
+          { label: "Diagonal", value: "diagonal" },
+          { label: "Rows", value: "rows" },
+          { label: "Columns", value: "columns" },
+        ],
+      },
+    ],
+    slug: "blocks",
+    speed: { max: 2600, min: 400 },
+  }),
+  entry({
+    description: "Three chevrons lighting up in turn, pointing forward.",
+    name: "Chevrons",
+    slug: "chevrons",
+    speed: { max: 2400, min: 300 },
+  }),
+  entry({
+    description: "A circle filling clockwise like a pie, then emptying.",
+    name: "Fill",
+    slug: "fill",
+    speed: { max: 3200, min: 400 },
+  }),
+  entry({
+    description: "A square flipping over on one axis, then the other.",
+    name: "Flip",
+    slug: "flip",
+    speed: { max: 2400, min: 300 },
+  }),
+  entry({
+    description: "Four blocks pulling together, turning, and pushing apart.",
+    name: "Gather",
+    slug: "gather",
+    speed: { max: 3200, min: 400 },
+  }),
+  entry({
+    description:
+      "A disc splitting along its diameter, the halves sliding apart and closing as it turns.",
+    name: "Halves",
+    slug: "halves",
+    speed: { max: 6400, min: 1200 },
   }),
   entry({
     description: "A dash running along a figure-eight.",
@@ -219,79 +419,16 @@ const CATALOG = [
     speed: { max: 2400, min: 300 },
   }),
   entry({
-    description: "A fading half-arc rotating around a dot.",
-    name: "Orbit",
-    options: [EASING_OPTION],
-    slug: "orbit",
-    speed: { max: 2000, min: 200 },
-  }),
-  entry({
     description: "A moon moving through its phases.",
     name: "Phases",
     slug: "phases",
     speed: { max: 6000, min: 800 },
   }),
   entry({
-    description: "A ring rippling outward from a dot.",
-    name: "Pulse",
-    slug: "pulse",
-    speed: { max: 2400, min: 400 },
-  }),
-  entry({
-    description: "A fading beam sweeping around a faint dish.",
-    name: "Radar",
-    options: [EASING_OPTION],
-    slug: "radar",
-    speed: { max: 3000, min: 300 },
-  }),
-  entry({
-    description: "An arc rotating in a faint circle.",
-    name: "Ring",
-    options: [EASING_OPTION, CAP_OPTION],
-    slug: "ring",
-    speed: { max: 2000, min: 200 },
-  }),
-  entry({
-    description: "Three rings spreading out from the center.",
-    name: "Ripple",
-    options: [
-      {
-        defaultValue: DEFAULT_RIPPLE_DIRECTION,
-        label: "Direction",
-        prop: "direction",
-        values: [
-          { label: "Out", value: "out" },
-          { label: "In", value: "in" },
-        ],
-      },
-    ],
-    slug: "ripple",
-    speed: { max: 2400, min: 400 },
-  }),
-  entry({
     description: "A line sweeping down a page and back up.",
     name: "Scan",
     slug: "scan",
     speed: { max: 3600, min: 600 },
-  }),
-  entry({
-    description: "Three dots sliding into the empty corner of a square.",
-    name: "Slide",
-    slug: "slide",
-    speed: { max: 4800, min: 600 },
-  }),
-  entry({
-    description: "An arc stretching and shrinking as it circles.",
-    name: "Snake",
-    options: [EASING_OPTION, CAP_OPTION],
-    slug: "snake",
-    speed: { max: 2800, min: 400 },
-  }),
-  entry({
-    description: "A dot splitting in two and merging back.",
-    name: "Split",
-    slug: "split",
-    speed: { max: 2800, min: 500 },
   }),
   entry({
     description: "Four segments lighting up in turn, then clearing in turn.",
@@ -342,30 +479,41 @@ const CATALOG = [
   }),
 ];
 
-type Placed = (typeof CATALOG)[number]["slug"];
+export const SPINNER_GROUPS = [
+  { items: RINGS, label: "Rings & arcs" },
+  { items: DOTS, label: "Dots" },
+  { items: GRIDS, label: "Grids" },
+  { items: PIXELS, label: "Pixels" },
+  { items: RADIAL, label: "Radial" },
+  { items: SHAPES, label: "Shapes" },
+];
+
+type Placed = (typeof SPINNER_GROUPS)[number]["items"][number]["slug"];
 
 ({}) satisfies Record<Exclude<SpinnerName, Placed>, never>;
 
-export const SPINNER_ITEMS: SpinnerItem[] = CATALOG;
+export const SPINNER_ITEMS = SPINNER_GROUPS.flatMap<SpinnerItem>(
+  ({ items }) => items
+);
 
 export function spinnerParams(): SpinnerParams[] {
-  return CATALOG.map(({ slug }) => ({ slug }));
+  return SPINNER_ITEMS.map(({ slug }) => ({ slug }));
 }
 
 export function getSpinner(slug: string): SpinnerItem | undefined {
-  return CATALOG.find((item) => item.slug === slug);
+  return SPINNER_ITEMS.find((item) => item.slug === slug);
 }
 
 export function getAdjacentSpinners(slug: string): {
   next?: SpinnerItem;
   previous?: SpinnerItem;
 } {
-  const index = CATALOG.findIndex((item) => item.slug === slug);
+  const index = SPINNER_ITEMS.findIndex((item) => item.slug === slug);
   if (index === -1) {
     return {};
   }
   return {
-    next: CATALOG[index + 1],
-    previous: CATALOG[index - 1],
+    next: SPINNER_ITEMS[index + 1],
+    previous: SPINNER_ITEMS[index - 1],
   };
 }

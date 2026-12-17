@@ -3,12 +3,13 @@ import type { SpinnerName } from "loading-dev";
 import type { ComponentType } from "react";
 import MarkdownIcon from "@/icons/markdown-icon";
 import NpmIcon from "@/icons/npm-icon";
-import { SPINNER_ITEMS } from "@/lib/catalog";
+import { SPINNER_GROUPS } from "@/lib/catalog";
 
 export const GO_TO_KEY = "G";
 
 export interface NavLink {
   href: string;
+  isNew?: boolean;
   keywords?: string[];
   label: string;
   shortcut?: string;
@@ -28,14 +29,23 @@ export const TOP_LEVEL_NAV: NavLink[] = [
   { href: "/", label: "Overview", shortcut: "O" },
 ];
 
-export const SPINNER_NAV: SpinnerNavLink[] = SPINNER_ITEMS.map((item) => ({
-  href: item.href,
-  keywords: [item.slug],
-  label: item.name,
-  spinner: item.slug,
+export const SPINNER_NAV = SPINNER_GROUPS.map(({ items, label }) => ({
+  items: items.map(
+    (item): SpinnerNavLink => ({
+      href: item.href,
+      isNew: item.isNew,
+      keywords: [item.slug, label],
+      label: item.name,
+      spinner: item.slug,
+    })
+  ),
+  label,
 }));
 
-export const NAV_ITEMS: NavLink[] = [...TOP_LEVEL_NAV, ...SPINNER_NAV];
+export const NAV_GROUPS = [
+  { items: TOP_LEVEL_NAV, label: null },
+  ...SPINNER_NAV,
+];
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
