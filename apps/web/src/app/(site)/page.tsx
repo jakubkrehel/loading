@@ -63,7 +63,7 @@ export default function Home() {
           </>
         }
       />
-      <InstallCommand command="npm install loading-dev" />
+      <InstallCommand />
       <div className="flex flex-col gap-10">
         {SPINNER_GROUPS.map(({ items, label }, index) => (
           <section className="flex flex-col gap-3" key={label}>

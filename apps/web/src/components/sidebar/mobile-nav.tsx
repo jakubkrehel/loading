@@ -20,8 +20,6 @@ import { Text } from "@/components/ui/text";
 import { NAV_GROUPS, SOCIAL_LINKS } from "@/lib/navigation";
 import { useBreakpointChange } from "@/lib/use-breakpoint-change";
 
-const MOBILE_BREAKPOINTS = ["(min-width: 48rem)"];
-
 export default function MobileNav() {
   const pathname = usePathname();
   return <NavigationDialog key={pathname} pathname={pathname} />;
@@ -29,7 +27,7 @@ export default function MobileNav() {
 
 function NavigationDialog({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
-  useBreakpointChange(() => setOpen(false), MOBILE_BREAKPOINTS);
+  useBreakpointChange("(min-width: 48rem)", () => setOpen(false));
 
   return (
     <Dialog onOpenChange={setOpen} open={open}>
@@ -37,12 +35,7 @@ function NavigationDialog({ pathname }: { pathname: string }) {
         <Logo />
         <DialogTrigger
           render={
-            <IconButton
-              aria-label="Open navigation"
-              className="-me-2"
-              rounded
-              variant="ghost"
-            >
+            <IconButton aria-label="Open navigation" className="-me-2" rounded>
               <NavigationMobileIcon isExpanded={open} />
             </IconButton>
           }
@@ -61,7 +54,6 @@ function NavigationDialog({ pathname }: { pathname: string }) {
                   aria-label="Close navigation"
                   className="-me-2"
                   rounded
-                  variant="ghost"
                 >
                   <NavigationMobileIcon isExpanded={open} />
                 </IconButton>
@@ -86,25 +78,22 @@ function NavigationDialog({ pathname }: { pathname: string }) {
                   <ul className="flex flex-col">
                     {items.map((item) => (
                       <li key={item.href}>
-                        <DialogClose
-                          nativeButton={false}
-                          render={
-                            <Text
-                              aria-current={
-                                pathname === item.href ? "page" : undefined
-                              }
-                              as={Link}
-                              className="flex h-12 w-full items-center gap-2"
-                              color="content"
-                              href={item.href}
-                              size="xl"
-                              weight="medium"
-                            >
-                              {item.label}
-                              {item.isNew && <NewBadge />}
-                            </Text>
+                        <Text
+                          aria-current={
+                            pathname === item.href ? "page" : undefined
                           }
-                        />
+                          as={Link}
+                          className="flex h-12 w-full items-center gap-2"
+                          color="content"
+                          href={item.href}
+                          onNavigate={() => setOpen(false)}
+                          prefetch={false}
+                          size="xl"
+                          weight="medium"
+                        >
+                          {item.label}
+                          {item.isNew && <NewBadge />}
+                        </Text>
                       </li>
                     ))}
                   </ul>

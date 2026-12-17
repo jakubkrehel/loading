@@ -8,11 +8,8 @@ import { cn } from "@/lib/utils";
 
 const headingSizeClasses = {
   1: "text-4xl leading-none tracking-[-0.01em]",
-  2: "text-3xl tracking-tight",
-  3: "text-2xl tracking-[-0.0125em]",
   4: "text-xl",
   5: "text-lg",
-  6: "text-base",
 } as const;
 
 type HeadingSize = keyof typeof headingSizeClasses;

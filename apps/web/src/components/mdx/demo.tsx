@@ -19,8 +19,8 @@ export default function Demo({
     <CodePanel className="mt-8">
       <div className="flex min-h-60 [content-visibility:auto] items-center justify-center rounded-2xl border border-border bg-surface p-1">
         <div className={DEMO_ROW}>
-          {elements.map((props) => (
-            <Spinner key={JSON.stringify(props)} {...props} />
+          {elements.map((props, index) => (
+            <Spinner key={index} {...props} />
           ))}
         </div>
       </div>

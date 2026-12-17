@@ -1,26 +1,11 @@
 "use client";
 
-import { m } from "motion/react";
 import { useEffect, useState } from "react";
 import { NAV_ROW } from "@/components/ui/nav-item";
 import { Text } from "@/components/ui/text";
 import { PROSE_SECTION_ID } from "@/lib/constants";
 import type { DocumentHeading } from "@/lib/spinner-markdown";
 import { cn } from "@/lib/utils";
-
-const ROW_HEIGHT_REM = 2;
-const ROW_GAP_REM = 0.125;
-
-const HIGHLIGHT_SPRING = {
-  damping: 80,
-  mass: 2,
-  stiffness: 800,
-  type: "spring" as const,
-};
-
-function sameIndexes(a: number[], b: number[]) {
-  return a.length === b.length && a.every((value, index) => value === b[index]);
-}
 
 function TocLink({
   current,
@@ -36,13 +21,12 @@ function TocLink({
       aria-current={current ? "location" : undefined}
       className={cn(
         NAV_ROW,
-        "transition-colors duration-200 ease-out",
+        "h-8 transition-colors duration-200 ease-out",
         visible
           ? "text-content"
           : "text-content-subtle hover-hover:hover:text-content"
       )}
       href={`#${item.id}`}
-      style={{ height: `${ROW_HEIGHT_REM}rem` }}
     >
       <Text
         as="span"
@@ -58,101 +42,82 @@ function TocLink({
 }
 
 export default function Toc({ items }: { items: DocumentHeading[] }) {
-  const [visible, setVisible] = useState<number[]>([]);
+  const [{ first, last }, setRange] = useState({ first: -1, last: -1 });
 
   useEffect(() => {
-    if (items.length === 0) {
-      return;
-    }
-
     const desktop = window.matchMedia("(min-width: 80rem)");
-    const targets = items.flatMap(({ id }, index) => {
-      const element = document.getElementById(id);
-      return element ? [{ element, index }] : [];
-    });
+    const headings = items.map(({ id }) => document.getElementById(id));
     const prose = document.getElementById(PROSE_SECTION_ID);
-    let frame = 0;
+    const content = document.getElementById("content");
 
     function update() {
-      frame = 0;
-      const next: number[] = [];
-      let bottom = prose?.getBoundingClientRect().bottom ?? Infinity;
-      for (let i = targets.length - 1; i >= 0; i--) {
-        const { element, index } = targets[i];
-        const top = element.getBoundingClientRect().top;
-        if (bottom > 0 && top < window.innerHeight) {
-          next.unshift(index);
-        }
-        bottom = top;
-      }
-      setVisible((previous) => (sameIndexes(previous, next) ? previous : next));
-    }
-
-    function schedule() {
-      if (!frame) {
-        frame = window.requestAnimationFrame(update);
-      }
-    }
-
-    function stop() {
-      window.cancelAnimationFrame(frame);
-      frame = 0;
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-    }
-
-    function sync() {
       if (!desktop.matches) {
-        stop();
         return;
       }
-      update();
-      window.addEventListener("scroll", schedule, { passive: true });
-      window.addEventListener("resize", schedule);
+
+      let start = -1;
+      let end = -1;
+      let bottom = prose?.getBoundingClientRect().bottom ?? Infinity;
+      for (let i = headings.length - 1; i >= 0 && bottom > 0; i--) {
+        const heading = headings[i];
+        if (!heading) {
+          continue;
+        }
+        bottom = heading.getBoundingClientRect().top;
+        if (bottom < window.innerHeight) {
+          start = i;
+          if (end === -1) {
+            end = i;
+          }
+        }
+      }
+      setRange((current) =>
+        current.first === start && current.last === end
+          ? current
+          : { first: start, last: end }
+      );
     }
 
-    sync();
-    desktop.addEventListener("change", sync);
+    const observer = new ResizeObserver(update);
+    if (content) {
+      observer.observe(content);
+    }
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
-      stop();
-      desktop.removeEventListener("change", sync);
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, [items]);
 
-  const [first] = visible;
-  const last = visible.at(-1);
-  const highlight =
-    first === undefined || last === undefined
-      ? null
-      : {
-          height: `${(last - first + 1) * ROW_HEIGHT_REM + (last - first) * ROW_GAP_REM}rem`,
-          y: `${first * (ROW_HEIGHT_REM + ROW_GAP_REM)}rem`,
-        };
-
   return (
     <nav aria-label="On this page">
-      <ul
-        className="relative isolate flex flex-col"
-        style={{ gap: `${ROW_GAP_REM}rem` }}
-      >
-        {highlight && (
-          <m.div
-            animate={highlight}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 -z-1 rounded-lg bg-background"
-            initial={false}
-            transition={HIGHLIGHT_SPRING}
-          />
-        )}
-        {items.map((item, index) => (
-          <li key={item.id}>
-            <TocLink
-              current={first === index}
-              item={item}
-              visible={visible.includes(index)}
-            />
-          </li>
-        ))}
+      <ul className="flex flex-col gap-0.5">
+        {items.map((item, index) => {
+          const visible = index >= first && index <= last;
+          return (
+            <li
+              className={cn(
+                "relative transition-colors duration-200 ease-out",
+                visible && "bg-background",
+                visible &&
+                  index !== last &&
+                  "after:absolute after:inset-x-0 after:top-full after:h-0.5 after:bg-background",
+                index === first && "rounded-t-lg",
+                index === last && "rounded-b-lg"
+              )}
+              key={item.id}
+            >
+              <TocLink
+                current={first === index}
+                item={item}
+                visible={visible}
+              />
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

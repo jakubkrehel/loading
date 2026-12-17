@@ -1,21 +1,7 @@
-"use client";
+import { cn } from "@/lib/utils";
 
-import { m } from "motion/react";
-
-type Position = "top" | "bottom";
-
-const lineVariants = {
-  collapsed: (position: Position) => ({
-    rotate: 0,
-    scaleX: 1,
-    y: position === "top" ? -4 : 4,
-  }),
-  expanded: (position: Position) => ({
-    rotate: position === "top" ? 48 : -48,
-    scaleX: 1.1,
-    y: 0,
-  }),
-};
+const LINE =
+  "absolute h-0.5 w-4 bg-content transition-transform duration-150 ease-[cubic-bezier(0.31,0.05,0.43,1.02)]";
 
 export default function NavigationMobileIcon({
   isExpanded,
@@ -23,21 +9,22 @@ export default function NavigationMobileIcon({
   isExpanded: boolean;
 }) {
   return (
-    <div className="relative flex size-6 flex-col items-center justify-center will-change-transform">
-      {(["top", "bottom"] as const).map((position) => (
-        <m.div
-          animate={isExpanded ? "expanded" : "collapsed"}
-          className="absolute h-0.5 w-4 bg-content"
-          custom={position}
-          initial={false}
-          key={position}
-          transition={{
-            duration: 0.15,
-            ease: [0.31, 0.05, 0.43, 1.02],
-          }}
-          variants={lineVariants}
-        />
-      ))}
-    </div>
+    <span
+      aria-hidden="true"
+      className="relative flex size-6 items-center justify-center"
+    >
+      <span
+        className={cn(
+          LINE,
+          isExpanded ? "rotate-48 scale-x-110" : "-translate-y-1"
+        )}
+      />
+      <span
+        className={cn(
+          LINE,
+          isExpanded ? "-rotate-48 scale-x-110" : "translate-y-1"
+        )}
+      />
+    </span>
   );
 }

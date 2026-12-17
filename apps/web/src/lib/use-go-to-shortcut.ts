@@ -14,8 +14,7 @@ export function useGoToShortcut(enabled: boolean) {
     if (!enabled) {
       return;
     }
-    let awaitingKey = false;
-    let timer: number | undefined;
+    let deadline = 0;
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) {
@@ -25,17 +24,14 @@ export function useGoToShortcut(enabled: boolean) {
         return;
       }
       const key = event.key.toUpperCase();
-      if (!awaitingKey) {
-        if (key === GO_TO_KEY) {
-          awaitingKey = true;
-          timer = window.setTimeout(() => {
-            awaitingKey = false;
-          }, SEQUENCE_TIMEOUT_MS);
-        }
+      if (key === GO_TO_KEY) {
+        deadline = event.timeStamp + SEQUENCE_TIMEOUT_MS;
         return;
       }
-      awaitingKey = false;
-      window.clearTimeout(timer);
+      if (event.timeStamp >= deadline) {
+        return;
+      }
+      deadline = 0;
       const target = TOP_LEVEL_NAV.find((item) => item.shortcut === key);
       if (target) {
         event.preventDefault();
@@ -43,9 +39,6 @@ export function useGoToShortcut(enabled: boolean) {
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.clearTimeout(timer);
-      document.removeEventListener("keydown", onKeyDown);
-    };
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [enabled, router]);
 }

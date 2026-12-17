@@ -1,3 +1,4 @@
+import type { MDXContent } from "mdx/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HighlightedLines } from "@/components/code/code-block";
@@ -18,7 +19,8 @@ import {
 import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
 import { initialCustomization, snippet } from "@/lib/customization";
-import type { MDXModule } from "@/lib/mdx";
+
+const SNIPPET_HEIGHT_BY_OPTION_COUNT = ["min-h-51", "min-h-66", "min-h-71"];
 
 export const generateStaticParams = spinnerParams;
 
@@ -52,7 +54,7 @@ export default async function SpinnerPage({
 
   const sections = await Promise.all(
     documentParts(item).map(async (part) => {
-      const { default: Content }: MDXModule = await import(
+      const { default: Content }: { default: MDXContent } = await import(
         `@/content/${part}.mdx`
       );
       return { Content, part };
@@ -71,10 +73,14 @@ export default async function SpinnerPage({
         title={item.name}
       />
       <div className="flex flex-col">
-        <CodePanel>
+        <CodePanel className="@container">
           <CustomizationProvider item={item} key={slug}>
             <SpinnerPreview />
-            <div className="sm:min-h-51">
+            <div
+              className={
+                SNIPPET_HEIGHT_BY_OPTION_COUNT[item.options?.length ?? 0]
+              }
+            >
               <LiveSnippet initialCode={initialCode}>
                 <HighlightedLines code={initialCode} />
               </LiveSnippet>

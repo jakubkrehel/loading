@@ -3,7 +3,6 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import RootDocument from "@/app/root-document";
-import MotionProvider from "@/components/motion-provider";
 import SearchProvider from "@/components/search/search-provider";
 import MobileNav from "@/components/sidebar/mobile-nav";
 import Sidebar from "@/components/sidebar/sidebar";
@@ -67,28 +66,26 @@ export default function RootLayout({
   return (
     <RootDocument className="bg-surface leading-relaxed">
       <InterfereProvider>
-        <MotionProvider>
-          <SearchProvider>
-            <a
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:inset-s-4 focus:z-60 focus:rounded-lg focus:border focus:border-border focus:bg-modal focus:px-4 focus:py-2 focus:font-medium focus:text-content focus:text-sm focus:shadow-custom"
-              href="#content"
+        <SearchProvider>
+          <a
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:inset-s-4 focus:z-60 focus:rounded-lg focus:border focus:border-border focus:bg-modal focus:px-4 focus:py-2 focus:font-medium focus:text-content focus:text-sm focus:shadow-custom"
+            href="#content"
+          >
+            Skip to content
+          </a>
+          <MobileNav />
+          <Sidebar />
+          <div className="flex min-h-dvh gap-12 px-5 py-10 sm:px-6 md:py-20 md:ps-[calc(var(--sidebar-width)+1rem)]">
+            <main
+              className="mx-auto w-full max-w-160 focus-visible:outline-hidden"
+              id="content"
+              tabIndex={-1}
             >
-              Skip to content
-            </a>
-            <MobileNav />
-            <Sidebar />
-            <div className="flex min-h-dvh gap-12 px-5 py-10 sm:px-6 md:py-20 md:ps-[calc(var(--sidebar-width)+1rem)]">
-              <main
-                className="mx-auto w-full max-w-160 focus-visible:outline-hidden"
-                id="content"
-                tabIndex={-1}
-              >
-                {children}
-              </main>
-              {aside}
-            </div>
-          </SearchProvider>
-        </MotionProvider>
+              {children}
+            </main>
+            {aside}
+          </div>
+        </SearchProvider>
         <Analytics />
       </InterfereProvider>
     </RootDocument>

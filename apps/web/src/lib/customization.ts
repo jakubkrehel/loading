@@ -28,7 +28,7 @@ export function initialCustomization(item: SpinnerItem): Customization {
   };
 }
 
-export function customizationProps(
+function customizationProps(
   item: SpinnerItem,
   customization: Customization
 ): ElementProps {

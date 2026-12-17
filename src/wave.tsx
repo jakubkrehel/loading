@@ -29,16 +29,17 @@ const css = `
 }
 
 .ld2-wave-bar-bottom {
+  --ld-wave-inset: 70% 0 0;
   align-self: flex-end;
 }
 
 @keyframes ld2-wave-rise {
   0%,
   100% {
-    height: 30%;
+    clip-path: inset(var(--ld-wave-inset, 35% 0) round 9999px);
   }
   50% {
-    height: 100%;
+    clip-path: inset(0 round 9999px);
   }
 }
 

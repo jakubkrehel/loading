@@ -21,6 +21,7 @@ export default function SpinnerCard({
     <Link
       className="group @container relative flex h-50 [content-visibility:auto] flex-col items-center justify-center overflow-clip rounded-2xl bg-background-subtle pb-10 shadow-custom transition-colors duration-200 ease-out hover-hover:hover:bg-background"
       href={item.href}
+      prefetch={false}
     >
       <div className="relative flex size-24 items-center justify-center">
         <div

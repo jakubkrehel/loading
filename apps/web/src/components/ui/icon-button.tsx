@@ -1,8 +1,4 @@
-import {
-  BUTTON_BASE,
-  type ButtonVariant,
-  buttonVariants,
-} from "@/components/ui/button-styles";
+import { BUTTON_BASE, GHOST_BUTTON } from "@/components/ui/button-styles";
 import { cn } from "@/lib/utils";
 
 const sizes = {
@@ -21,7 +17,6 @@ type IconButtonProps = Omit<
   children: React.ReactNode;
   rounded?: boolean;
   size?: IconButtonSize;
-  variant?: ButtonVariant;
 };
 
 export default function IconButton({
@@ -30,7 +25,6 @@ export default function IconButton({
   className,
   rounded = false,
   size = "md",
-  variant = "tertiary",
   ...props
 }: IconButtonProps) {
   return (
@@ -39,7 +33,7 @@ export default function IconButton({
         BUTTON_BASE,
         rounded ? "rounded-full" : "rounded-lg",
         sizes[size],
-        buttonVariants[variant],
+        GHOST_BUTTON,
         active && "bg-background text-content",
         className
       )}

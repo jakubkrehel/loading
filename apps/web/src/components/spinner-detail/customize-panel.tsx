@@ -5,26 +5,18 @@ import Button from "@/components/ui/button";
 import SegmentedControl from "@/components/ui/segmented-control";
 import SliderRow from "@/components/ui/slider-row";
 import { SIZES } from "@/lib/customization";
-import { cn } from "@/lib/utils";
 import ColorPickerRow from "./color-picker-row";
 import { useCustomization } from "./spinner-customization";
 
 export default function CustomizePanel({
-  className,
   sizeDisabled,
 }: {
-  className?: string;
   sizeDisabled: boolean;
 }) {
-  const { customization, item, reset, setOption, update } = useCustomization();
+  const { customization, item, reset, update } = useCustomization();
 
   return (
-    <div
-      className={cn(
-        "flex size-full shrink-0 flex-col gap-2 rounded-xl bg-background p-2 sm:w-60",
-        className
-      )}
-    >
+    <div className="flex size-full shrink-0 flex-col gap-2 rounded-xl bg-background p-2 @max-lg:mt-1">
       <SegmentedControl
         disabled={sizeDisabled}
         label="Size"
@@ -36,7 +28,11 @@ export default function CustomizePanel({
         <SegmentedControl
           key={option.prop}
           label={option.label}
-          onValueChange={(value) => setOption(option.prop, value)}
+          onValueChange={(value) =>
+            update({
+              options: { ...customization.options, [option.prop]: value },
+            })
+          }
           options={option.values}
           value={customization.options[option.prop] ?? option.defaultValue}
         />
@@ -67,7 +63,7 @@ export default function CustomizePanel({
         value={customization.opacity}
       />
       <div className="mt-auto flex justify-center">
-        <Button onClick={reset} type="button" variant="ghost">
+        <Button onClick={reset} type="button">
           <ResetIcon className="size-4 shrink-0" />
           Reset
         </Button>

@@ -7,29 +7,36 @@ import type { SpinnerProps } from "./types";
 export interface ArcProps extends SpinnerProps, EasingProps, CapProps {}
 
 const css = `
+.ld2-arc-spin {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 ${rotationCss("arc")}
 `;
 
 export function Arc({ cap, easing, ...rest }: ArcProps) {
   return (
     <SpinnerFrame css={css} name="arc" props={rest}>
-      <svg
-        className="ld2-arc-drawing"
-        fill="none"
-        role="presentation"
-        viewBox="0 0 24 24"
-      >
-        <circle
+      <span className="ld2-arc-drawing">
+        <svg
           className={spinClass("arc", easing)}
-          cx="12"
-          cy="12"
-          r={ARC.radius}
-          stroke="currentColor"
-          strokeDasharray="18 44.8"
-          strokeLinecap={linecap(cap)}
-          strokeWidth={ARC.stroke}
-        />
-      </svg>
+          fill="none"
+          role="presentation"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r={ARC.radius}
+            stroke="currentColor"
+            strokeDasharray="18 44.8"
+            strokeLinecap={linecap(cap)}
+            strokeWidth={ARC.stroke}
+          />
+        </svg>
+      </span>
     </SpinnerFrame>
   );
 }

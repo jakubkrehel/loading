@@ -75,3 +75,12 @@
     scale: 0.25;
   }
 }
+
+.slider-ticks {
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0 calc(100% / 18 - 0.5px),
+    var(--color-border) 0 calc(100% / 18 + 0.5px),
+    transparent 0 calc(100% / 9)
+  );
+}
