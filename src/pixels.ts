@@ -93,13 +93,8 @@ export function pixels(
   name: SpinnerName,
   count: number,
   light: Light,
-  side = 21,
-  cells = 1
+  side = 21
 ) {
-  const compact = `round(nearest, min(${SIZE}, ${side}px) + 1px, ${cells}px) - 1px`;
-  const edge = `round(nearest, ${SIZE}, 1px)`;
-  const snapped =
-    cells === 1 ? edge : `calc(${compact} + max(0px, ${edge} - ${side}px))`;
   let css: string;
   return () => {
     css ??= `
@@ -109,7 +104,7 @@ export function pixels(
 }
 @supports (width: round(nearest, 1px, 1px)) {
   .ld-${name}-drawing {
-    --ld-edge: ${snapped};
+    --ld-edge: round(nearest, ${SIZE}, 1px);
     width: var(--ld-edge);
     height: var(--ld-edge);
     max-width: 100%;
@@ -163,7 +158,6 @@ export function matrix(
         base + (1 - base) * light(index(col), index(row), t, threshold);
       return level >= 0.83 ? level : level * (0.72 + 0.9 * threshold);
     },
-    side,
-    cells
+    side
   );
 }
