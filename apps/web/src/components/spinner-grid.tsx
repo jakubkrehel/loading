@@ -33,37 +33,42 @@ function gridLines(radius: number) {
 const GRID = gridLines(72);
 const CARD_GRID = gridLines(168);
 
+const gridShade = (percent: number) =>
+  `color-mix(in srgb, var(--color-content) ${percent}%, var(--color-surface))`;
+
 function registrationMarks(r: number) {
   return (
     <>
       <rect
         height={2 * r}
-        opacity="0.18"
+        stroke={gridShade(21)}
         strokeDasharray="2 2"
-        strokeDashoffset="1"
+        strokeDashoffset="-1"
         width={2 * r}
         x={-r}
         y={-r}
       />
-      {radial(4, <path d={`M${r + 8} ${r}h-8v8`} opacity="0.32" />)}
+      {radial(4, <path d={`M${r + 8} ${r}h-8v8`} stroke={gridShade(35)} />)}
     </>
   );
 }
 
-const crosshairs = (
-  <path
-    d="M-48 -43v-5h5M43 -48h5v5M48 43v5h-5M-43 48h-5v-5M-2 0h4M0 -2v4"
-    opacity="0.32"
-  />
-);
+function crosshairs(radius: number) {
+  return (
+    <g stroke={gridShade(35)}>
+      {radial(4, <path d={`M${radius - 5} ${radius}h5v-5`} />)}
+      <path d="M-2 0h4M0 -2v4" />
+    </g>
+  );
+}
 
 export function CardGridDefinitions() {
   return (
     <svg aria-hidden className="absolute size-0">
       <defs>
         <g id="card-grid">
-          <path d={CARD_GRID} opacity="0.04" />
-          {crosshairs}
+          <path d={CARD_GRID} stroke={gridShade(7.5)} />
+          {crosshairs(24)}
         </g>
         <g id="card-marks">{registrationMarks(72)}</g>
         <g id="compact-card-marks">{registrationMarks(56)}</g>
@@ -76,7 +81,7 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
   return (
     <svg
       aria-hidden
-      className="pointer-events-none absolute size-full overflow-visible fill-none stroke-current"
+      className="pointer-events-none absolute size-full overflow-visible fill-none"
       shapeRendering="crispEdges"
       viewBox={expanded ? "-48 -48 96 96" : "-80 -80 160 160"}
     >
@@ -88,8 +93,8 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
         </>
       ) : (
         <>
-          <path d={GRID} opacity="0.04" />
-          {crosshairs}
+          <path d={GRID} stroke={gridShade(4)} />
+          {crosshairs(48)}
           {registrationMarks(72)}
         </>
       )}
