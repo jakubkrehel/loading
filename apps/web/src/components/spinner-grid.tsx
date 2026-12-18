@@ -50,12 +50,14 @@ function registrationMarks(r: number) {
   );
 }
 
-const crosshairs = (
-  <path
-    d="M-48 -43v-5h5M43 -48h5v5M48 43v5h-5M-43 48h-5v-5M-2 0h4M0 -2v4"
-    opacity="0.32"
-  />
-);
+function crosshairs(radius: number) {
+  return (
+    <g opacity="0.32">
+      {radial(4, <path d={`M${radius - 5} ${radius}h5v-5`} />)}
+      <path d="M-2 0h4M0 -2v4" />
+    </g>
+  );
+}
 
 export function CardGridDefinitions() {
   return (
@@ -63,7 +65,7 @@ export function CardGridDefinitions() {
       <defs>
         <g id="card-grid">
           <path d={CARD_GRID} opacity="0.04" />
-          {crosshairs}
+          {crosshairs(24)}
         </g>
         <g id="card-marks">{registrationMarks(72)}</g>
         <g id="compact-card-marks">{registrationMarks(56)}</g>
@@ -89,7 +91,7 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
       ) : (
         <>
           <path d={GRID} opacity="0.04" />
-          {crosshairs}
+          {crosshairs(48)}
           {registrationMarks(72)}
         </>
       )}
