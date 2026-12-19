@@ -192,8 +192,8 @@ const vaultRadii = [0, 4, 7, 10];
 
 export const vault = pixels(35, (x, y, t) => {
   const row = Math.abs(y);
-  const radius = Math.max(row, Math.abs(x) + Math.round(row / 2));
-  const ring = vaultRadii.indexOf(radius);
+  const radius = Math.max(row, Math.abs(x) + row / 2);
+  const ring = vaultRadii.findIndex((r) => Math.abs(radius - r) <= 0.5);
   return ring < 0 ? 0 : beam(t - ring / 5);
 });
 
