@@ -36,7 +36,6 @@ export default function Home() {
   const [grid, setGrid] = useState(false);
   const gridToggle = (
     <IconButton
-      active={grid}
       aria-label="Grid"
       aria-pressed={grid}
       bordered

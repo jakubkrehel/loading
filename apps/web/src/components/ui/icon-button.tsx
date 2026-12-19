@@ -30,6 +30,8 @@ export default function IconButton({
   size = "md",
   ...props
 }: IconButtonProps) {
+  const pressed = props["aria-pressed"] ?? active;
+
   return (
     <button
       className={cn(
@@ -38,7 +40,8 @@ export default function IconButton({
         rounded && "rounded-full",
         bordered && "border border-border",
         GHOST_BUTTON,
-        active && "bg-background text-content",
+        (pressed === true || pressed === "true") &&
+          "bg-background text-content",
         className
       )}
       {...props}
