@@ -25,6 +25,7 @@ import type { SpinnerOptions } from "@/lib/catalog";
 export const CARD_PREVIEW_SIZE = 48;
 const CARD_PREVIEW_RADIUS = CARD_PREVIEW_SIZE / 2;
 const CARD_GRID_STEP = 8;
+const CARD_GRID_RADIUS = 168;
 const CENTERLINE_START = CARD_PREVIEW_RADIUS + CARD_GRID_STEP;
 
 function gridLines(radius: number, step: number) {
@@ -36,7 +37,7 @@ function gridLines(radius: number, step: number) {
 }
 
 const PREVIEW_GRID = gridLines(72, 8);
-const CARD_GRID = gridLines(168, CARD_GRID_STEP);
+const CARD_GRID = gridLines(CARD_GRID_RADIUS, CARD_GRID_STEP);
 
 const gridShade = (percent: number) =>
   `color-mix(in srgb, var(--color-content) ${percent}%, var(--color-surface))`;
@@ -47,24 +48,11 @@ const frameStroke = {
   strokeDashoffset: "-1",
 };
 
-function dashedFrame(r: number) {
-  return <rect {...frameStroke} height={2 * r} width={2 * r} x={-r} y={-r} />;
-}
-
 function registrationMarks(r: number) {
   return (
     <>
-      {dashedFrame(r)}
+      <rect {...frameStroke} height={2 * r} width={2 * r} x={-r} y={-r} />
       {radial(4, <path d={`M${r + 8} ${r}h-8v8`} stroke={gridShade(35)} />)}
-    </>
-  );
-}
-
-function cardMarks(r: number) {
-  return (
-    <>
-      {dashedFrame(r)}
-      {radial(4, <path {...frameStroke} d={`M${CENTERLINE_START} 0H${r}`} />)}
     </>
   );
 }
@@ -88,9 +76,14 @@ export function CardGridDefinitions() {
             stroke={`light-dark(${gridShade(5.5)}, ${gridShade(7)})`}
           />
           {crosshairs(CARD_PREVIEW_RADIUS)}
+          {radial(
+            4,
+            <path
+              {...frameStroke}
+              d={`M${CENTERLINE_START} 0H${CARD_GRID_RADIUS}`}
+            />
+          )}
         </g>
-        <g id="card-marks">{cardMarks(72)}</g>
-        <g id="compact-card-marks">{cardMarks(56)}</g>
       </defs>
     </svg>
   );
@@ -102,16 +95,14 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
       aria-hidden
       className="pointer-events-none absolute size-full overflow-visible fill-none"
       shapeRendering="crispEdges"
-      viewBox={expanded ? "-48 -48 96 96" : "-80 -80 160 160"}
+      viewBox={expanded ? undefined : "-80 -80 160 160"}
     >
       {expanded ? (
         <>
-          <use href="#card-grid" />
-          <use className="@max-[calc(10rem-2px)]:hidden" href="#card-marks" />
-          <use
-            className="@min-[calc(10rem-2px)]:hidden"
-            href="#compact-card-marks"
-          />
+          <g clipPath="inset(0.5px) view-box">
+            <use href="#card-grid" x="50%" y="50%" />
+          </g>
+          <rect {...frameStroke} height="100%" width="100%" />
         </>
       ) : (
         <>

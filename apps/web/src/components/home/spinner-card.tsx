@@ -21,14 +21,14 @@ export default function SpinnerCard({
 
   return (
     <Link
-      className="group @container relative flex h-50 [content-visibility:auto] flex-col items-center justify-center overflow-clip rounded-2xl border border-border bg-background-subtle pb-10 transition-colors duration-200 ease-out hover-hover:hover:bg-background"
+      className="group relative flex h-50 [content-visibility:auto] flex-col items-center justify-center overflow-clip rounded-2xl border border-border bg-background-subtle pb-10 transition-colors duration-200 ease-out hover-hover:hover:bg-background"
       href={item.href}
       prefetch={false}
     >
-      <div className="relative flex size-24 items-center justify-center">
+      <div className="relative flex size-full items-center justify-center">
         <div
           className={cn(
-            "pointer-events-none absolute inset-0 transition-opacity duration-250 ease-out",
+            "pointer-events-none absolute inset-1.75 transition-opacity duration-250 ease-out",
             grid ? "will-change-[opacity]" : "opacity-0"
           )}
         >
