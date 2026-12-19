@@ -1,12 +1,14 @@
 import { SPINNERS } from "loading-dev";
 import Link from "next/link";
 import { NewBadge } from "@/components/new-badge";
-import { SpinnerGrid, SpinnerGuides } from "@/components/spinner-grid";
+import {
+  CARD_PREVIEW_SIZE,
+  SpinnerGrid,
+  SpinnerGuides,
+} from "@/components/spinner-grid";
 import { Text } from "@/components/ui/text";
 import type { SpinnerItem } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
-
-const PREVIEW_SIZE = 48;
 
 export default function SpinnerCard({
   grid,
@@ -39,11 +41,11 @@ export default function SpinnerCard({
               "transition-opacity duration-200 group-focus-visible:opacity-55 hover-hover:group-hover:opacity-55"
           )}
         >
-          <Spinner size={PREVIEW_SIZE} />
+          <Spinner size={CARD_PREVIEW_SIZE} />
         </div>
         {grid && (
           <div className="pointer-events-none absolute flex items-center justify-center opacity-0 transition-opacity duration-200 group-focus-visible:opacity-100 hover-hover:group-hover:opacity-100">
-            <SpinnerGuides size={PREVIEW_SIZE} slug={item.slug} />
+            <SpinnerGuides size={CARD_PREVIEW_SIZE} slug={item.slug} />
           </div>
         )}
       </div>

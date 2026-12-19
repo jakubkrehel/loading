@@ -22,16 +22,21 @@ import {
 import type { ReactNode } from "react";
 import type { SpinnerOptions } from "@/lib/catalog";
 
-function gridLines(radius: number) {
-  const count = radius / 8 - 1;
+export const CARD_PREVIEW_SIZE = 48;
+const CARD_PREVIEW_RADIUS = CARD_PREVIEW_SIZE / 2;
+const CARD_GRID_STEP = 8;
+const CENTERLINE_START = CARD_PREVIEW_RADIUS + CARD_GRID_STEP;
+
+function gridLines(radius: number, step: number) {
+  const count = Math.ceil(radius / step) - 1;
   return Array.from({ length: 2 * count + 1 }, (_, index) => {
-    const offset = (index - count) * 8;
+    const offset = (index - count) * step;
     return `M${offset} -${radius}v${2 * radius}M-${radius} ${offset}h${2 * radius}`;
   }).join("");
 }
 
-const GRID = gridLines(72);
-const CARD_GRID = gridLines(168);
+const PREVIEW_GRID = gridLines(72, 8);
+const CARD_GRID = gridLines(168, CARD_GRID_STEP);
 
 const gridShade = (percent: number) =>
   `color-mix(in srgb, var(--color-content) ${percent}%, var(--color-surface))`;
@@ -59,7 +64,7 @@ function cardMarks(r: number) {
   return (
     <>
       {dashedFrame(r)}
-      {radial(4, <path {...frameStroke} d={`M32 0H${r}`} />)}
+      {radial(4, <path {...frameStroke} d={`M${CENTERLINE_START} 0H${r}`} />)}
     </>
   );
 }
@@ -82,7 +87,7 @@ export function CardGridDefinitions() {
             d={CARD_GRID}
             stroke={`light-dark(${gridShade(5.5)}, ${gridShade(7)})`}
           />
-          {crosshairs(24)}
+          {crosshairs(CARD_PREVIEW_RADIUS)}
         </g>
         <g id="card-marks">{cardMarks(72)}</g>
         <g id="compact-card-marks">{cardMarks(56)}</g>
@@ -111,7 +116,7 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
         </>
       ) : (
         <>
-          <path d={GRID} stroke={gridShade(4)} />
+          <path d={PREVIEW_GRID} stroke={gridShade(4)} />
           {crosshairs(48)}
           {registrationMarks(72)}
         </>
