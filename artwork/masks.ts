@@ -192,7 +192,10 @@ export const vault = pixels(35, (x, y, t) => {
   const row = Math.abs(y);
   const distance = Math.max(row, (Math.sqrt(3) * Math.abs(x) + row) / 2);
   const ring = Math.min(3, Math.round(distance / 3));
-  return Math.abs(distance - ring * 3) < 0.5 ? beam(t - ring / 5) : 0;
+  if (Math.abs(distance - ring * 3) >= 0.5) {
+    return 0;
+  }
+  return 0.17 + 0.83 * trail(t - ring / 5, 0.2, 0.48);
 });
 
 export const vortex = pixels(40, (x, y, t, b) => {
