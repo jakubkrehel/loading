@@ -24,21 +24,22 @@ export function pixelCss(name: SpinnerName, { count, side, data }: PixelMask) {
 .ld2-${name}-drawing {
   --ld-pitch: max(1px, var(--ld-edge) / ${side});
   --ld-gap: clamp(0px, calc((var(--ld-pitch) - 1px) / 2), calc(var(--ld-pitch) / 4));
-  --ld-dot: black calc(100% - var(--ld-gap) - 0.5px), transparent calc(100% - var(--ld-gap) + 0.5px);
+  --ld-dot: black calc(100% - var(--ld-gap)), transparent 0;
   mask: linear-gradient(90deg, var(--ld-dot)), linear-gradient(var(--ld-dot));
   mask-size: var(--ld-pitch) var(--ld-pitch);
+  mask-position: calc(var(--ld-gap) / 2) calc(var(--ld-gap) / 2);
   mask-composite: intersect;
 }
 .ld2-${name}-drawing > * {
   display: block;
   background: currentColor;
-  height: ${count * 100}%;
+  height: 100%;
   image-rendering: pixelated;
-  mask: url("data:image/png;base64,${data}") center / 100% 100% no-repeat;
+  mask: url("data:image/png;base64,${data}") 0 0 / 100% ${count * 100}% no-repeat;
   ${animation(name, `ld2-${name}-advance`, `steps(${count})`)}
 }
 @keyframes ld2-${name}-advance {
-  to { transform: translateY(-100%); }
+  to { mask-position: 0 calc(100% * ${count} / ${count - 1}); }
 }
 `;
 }
