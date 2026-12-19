@@ -21,7 +21,7 @@ export default function SpinnerCard({
 
   return (
     <Link
-      className="group relative flex h-50 [content-visibility:auto] flex-col items-center justify-center overflow-clip rounded-2xl border border-border bg-background-subtle pb-10 transition-colors duration-200 ease-out hover-hover:hover:bg-background"
+      className="group relative flex @max-[27rem]:aspect-square @min-[27rem]:h-50 min-h-0 @max-[27rem]:box-content [content-visibility:auto] flex-col items-center justify-center overflow-clip rounded-2xl border border-border bg-background-subtle pb-10 transition-colors duration-200 ease-out hover-hover:hover:bg-background"
       href={item.href}
       prefetch={false}
     >
