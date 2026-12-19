@@ -36,6 +36,8 @@ export const LOADING_SEGMENTS = [
 ] as const;
 
 export const PIXEL_SIDE = 21;
+export const LISSAJOUS = { side: 23, halfWidth: 11, halfHeight: 10 } as const;
+export const VAULT = { ringCount: 3, spacing: 3 } as const;
 export const GLYPH_PITCH = 4.25;
 export const LOCKSTEP_PITCH = 5;
 

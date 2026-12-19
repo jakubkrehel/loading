@@ -8,6 +8,7 @@ import {
   DOT,
   DUAL_INNER_RADIUS,
   GLYPH_PITCH,
+  LISSAJOUS,
   LOCKSTEP_PITCH,
   LOOP_PATH,
   matrixGrid,
@@ -18,6 +19,7 @@ import {
   SLIDE,
   SPLIT,
   SQUARE,
+  VAULT,
 } from "loading-dev/geometry";
 import type { ReactNode } from "react";
 import type { SpinnerOptions } from "@/lib/catalog";
@@ -215,6 +217,12 @@ const bounceTravel = (DOT.from - DOT.to) * dotSize;
 const slidePitch = (24 * (SLIDE.dot + SLIDE.gap)) / 100;
 const slideStart = -slidePitch / 2;
 const pixelDisc = orbit(11.5);
+const vaultHeight = VAULT.ringCount * VAULT.spacing;
+const vaultRadius = Math.round((2 * vaultHeight) / Math.sqrt(3));
+
+function pixelGuideScale(side: number, halfWidth: number, halfHeight: number) {
+  return `scale(${(2 * halfWidth) / side} ${(2 * halfHeight) / side})`;
+}
 
 const guides: Record<
   SpinnerName,
@@ -338,7 +346,14 @@ const guides: Record<
   lenticular: pixelDisc,
   "linear-dots": stepRow,
   lissajous: (
-    <path d="M-11.4 0C-11.4 -10  -6 -10 0 0S11.4 10 11.4 0S6 -10 0 0S-11.4 10 -11.4 0Z" />
+    <path
+      d="M-12 0C-12 -16 -6 -16 0 0S12 16 12 0S6 -16 0 0S-12 16 -12 0Z"
+      transform={pixelGuideScale(
+        LISSAJOUS.side,
+        LISSAJOUS.halfWidth,
+        LISSAJOUS.halfHeight
+      )}
+    />
   ),
   loading: radial(4, <path d="M0 -9.6L6.4 -6.4 9.6 0" />),
   lockstep: lattice(4, (24 * LOCKSTEP_PITCH) / PIXEL_SIDE),
@@ -369,7 +384,7 @@ const guides: Record<
   ),
   phases: orbit(10),
   pinwheel: five,
-  portal: <ellipse rx="11.5" ry="8.75" />,
+  portal: pixelDisc,
   pulse: (
     <>
       {orbit(12)}
@@ -421,9 +436,10 @@ const guides: Record<
   ),
   umbra: pixelDisc,
   vault: (
-    <g transform={`scale(${24 / PIXEL_SIDE})`}>
-      <path d="M-10 0 -5 -9H5L10 0 5 9H-5Z" />
-    </g>
+    <path
+      d="M-12 0 -6 -12H6L12 0 6 12H-6Z"
+      transform={pixelGuideScale(PIXEL_SIDE, vaultRadius, vaultHeight)}
+    />
   ),
   vortex: pixelDisc,
   wave: [-10.56, -5.28, 0, 5.28, 10.56].map((x) => (

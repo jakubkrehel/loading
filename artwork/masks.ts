@@ -1,4 +1,9 @@
-import { GLYPH_PITCH, LOCKSTEP_PITCH } from "../src/geometry.ts";
+import {
+  GLYPH_PITCH,
+  LISSAJOUS,
+  LOCKSTEP_PITCH,
+  VAULT,
+} from "../src/geometry.ts";
 import {
   angle,
   beam,
@@ -115,14 +120,15 @@ export const lenticular = pixels(48, (x, y, t) => {
 export const lissajous = pixels(
   36,
   (x, y, t) => {
-    const u = x / 11;
-    const curve = 20 * u * Math.sqrt(Math.max(0, 1 - u * u));
+    const u = x / LISSAJOUS.halfWidth;
+    const curve =
+      2 * LISSAJOUS.halfHeight * u * Math.sqrt(Math.max(0, 1 - u * u));
     const r = Math.min(Math.abs(y - curve), Math.abs(y + curve));
     const end = Math.hypot(Math.abs(x) - 6.8, y / 2.4);
     const onCurve = Math.abs(x) > 8 ? Math.abs(end - 4.2) < 0.86 : r < 1.4;
     return onCurve ? beam(t - angle(Math.abs(x) - 5.5, y)) : 0;
   },
-  23
+  LISSAJOUS.side
 );
 
 const corners = [
@@ -191,8 +197,8 @@ export const umbra = pixels(36, (x, y, t, b) => {
 export const vault = pixels(35, (x, y, t) => {
   const row = Math.abs(y);
   const distance = Math.max(row, (Math.sqrt(3) * Math.abs(x) + row) / 2);
-  const ring = Math.min(3, Math.round(distance / 3));
-  if (Math.abs(distance - ring * 3) >= 0.5) {
+  const ring = Math.min(VAULT.ringCount, Math.round(distance / VAULT.spacing));
+  if (Math.abs(distance - ring * VAULT.spacing) >= 0.5) {
     return 0;
   }
   return 0.17 + 0.83 * trail(t - ring / 5, 0.2, 0.48);
