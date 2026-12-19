@@ -2,8 +2,9 @@ import { BUTTON_BASE, GHOST_BUTTON } from "@/components/ui/button-styles";
 import { cn } from "@/lib/utils";
 
 const sizes = {
-  md: "size-10",
-  sm: "size-9",
+  md: "size-10 rounded-lg",
+  sm: "size-9 rounded-lg",
+  xs: "relative size-7 rounded-md after:absolute after:size-9",
 };
 
 type IconButtonSize = keyof typeof sizes;
@@ -31,8 +32,8 @@ export default function IconButton({
     <button
       className={cn(
         BUTTON_BASE,
-        rounded ? "rounded-full" : "rounded-lg",
         sizes[size],
+        rounded && "rounded-full",
         GHOST_BUTTON,
         active && "bg-background text-content",
         className
