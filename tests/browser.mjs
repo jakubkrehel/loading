@@ -5,6 +5,8 @@ import { SPINNERS } from "loading-dev";
 import { createElement as element } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import * as masks from "../artwork/masks.ts";
+
 function browser(args, input) {
   return execFileSync("agent-browser", ["--session", "loading", ...args], {
     encoding: "utf8",
@@ -69,6 +71,30 @@ const failures = checkInlineLoaders();
 
 test("all loaders stay inline in a paragraph and respect layered utilities", () => {
   assert.deepEqual(failures, []);
+});
+
+const frameCounts = Object.fromEntries(
+  Object.entries(masks).map(([name, mask]) => [name, mask.count])
+);
+const misplacedFrames =
+  evaluate(`Object.entries(${JSON.stringify(frameCounts)}).flatMap(([name, count]) => {
+  const spinner = document.getElementById(name).firstElementChild;
+  const [animation] = spinner.getAnimations({subtree: true});
+  const { duration } = animation.effect.getTiming();
+  const sprite = animation.effect.target;
+  const style = getComputedStyle(sprite);
+  const failures = [];
+  for (let frame = 0; frame < count; frame++) {
+    animation.currentTime = duration * (frame + 0.5) / count;
+    const y = parseFloat(style.maskPosition.split(" ")[1]);
+    const height = parseFloat(style.maskSize.split(" ")[1]) / 100;
+    const actual = y * (height - 1) / 100;
+    if (!(Math.abs(actual - frame) < 0.001)) failures.push({ name, frame, actual });
+  }
+  return failures;
+})`);
+test("each pixel spinner advances exactly one mask frame per step", () => {
+  assert.deepEqual(misplacedFrames, []);
 });
 
 browser(["set", "media", "light", "reduced-motion"]);

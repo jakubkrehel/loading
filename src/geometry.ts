@@ -36,6 +36,8 @@ export const LOADING_SEGMENTS = [
 ] as const;
 
 export const PIXEL_SIDE = 21;
+export const LISSAJOUS = { side: 23, halfWidth: 11, halfHeight: 10 } as const;
+export const VAULT = { ringCount: 3, spacing: 3 } as const;
 export const GLYPH_PITCH = 4.25;
 export const LOCKSTEP_PITCH = 5;
 
@@ -80,7 +82,7 @@ const spansOn24UnitGrid: Record<
   leap: [24, 22],
   lenticular: [24, 21],
   "linear-dots": [24, 22],
-  lissajous: [24, 23],
+  lissajous: [24, 21],
   loading: [24, 21],
   lockstep: [24, 21],
   loop: [21.5, 22],
@@ -89,7 +91,7 @@ const spansOn24UnitGrid: Record<
   orbit: [24 * (1 - (2 * ORBIT.inset) / 100), 21],
   phases: [20, 17],
   pinwheel: [24, 19],
-  portal: [24, 23],
+  portal: [24, 21],
   pulse: [24, 22],
   radar: [24, 19],
   ring: [arcDiameter, 20],

@@ -1,4 +1,9 @@
-import { GLYPH_PITCH, LOCKSTEP_PITCH } from "../src/geometry.ts";
+import {
+  GLYPH_PITCH,
+  LISSAJOUS,
+  LOCKSTEP_PITCH,
+  VAULT,
+} from "../src/geometry.ts";
 import {
   angle,
   beam,
@@ -105,7 +110,7 @@ export const knot = matrix(16, (x, y, t) => {
 export const lenticular = pixels(48, (x, y, t) => {
   const u = x * cos(t) + y * sin(t);
   const v = y * cos(t) - x * sin(t);
-  const r = Math.hypot(u + 1.8 * cos(t), v);
+  const r = Math.hypot(x, y);
   if (r > 10.35) {
     return 0;
   }
@@ -115,14 +120,15 @@ export const lenticular = pixels(48, (x, y, t) => {
 export const lissajous = pixels(
   36,
   (x, y, t) => {
-    const u = x / 11;
-    const curve = 14.5 * u * Math.sqrt(Math.max(0, 1 - u * u));
+    const u = x / LISSAJOUS.halfWidth;
+    const curve =
+      2 * LISSAJOUS.halfHeight * u * Math.sqrt(Math.max(0, 1 - u * u));
     const r = Math.min(Math.abs(y - curve), Math.abs(y + curve));
-    const end = Math.hypot(Math.abs(x) - 6.8, y / 1.72);
+    const end = Math.hypot(Math.abs(x) - 6.8, y / 2.4);
     const onCurve = Math.abs(x) > 8 ? Math.abs(end - 4.2) < 0.86 : r < 1.4;
     return onCurve ? beam(t - angle(Math.abs(x) - 5.5, y)) : 0;
   },
-  23
+  LISSAJOUS.side
 );
 
 const corners = [
@@ -165,8 +171,8 @@ export const pinwheel = matrix(12, (x, y, t) => {
 export const portal = pixels(
   32,
   (x, y, t) => {
-    const width = Math.hypot(x, y * 1.3);
-    return width < 11.6 ? lines(width - 3.8, t - angle(x, y)) : 0;
+    const radius = Math.hypot(x, y);
+    return radius < 11.6 ? lines(radius - 3.8, t - angle(x, y)) : 0;
   },
   23
 );
@@ -188,13 +194,14 @@ export const umbra = pixels(36, (x, y, t, b) => {
   return r < 10.1 ? Number((shade - 2) / 10 > b) : 0;
 });
 
-const pixelRadii = [2.4, 5, 7.6, 10];
-
 export const vault = pixels(35, (x, y, t) => {
-  const slope = Math.abs(y) / Math.sqrt(3);
-  const radius = Math.max(Math.abs(x) + slope, 2 * slope);
-  const ring = pixelRadii.findIndex((r) => Math.abs(radius - r) < 0.5);
-  return ring < 0 ? 0 : beam(t - ring / 5 - (Math.sign(x) * y) / 48);
+  const row = Math.abs(y);
+  const distance = Math.max(row, (Math.sqrt(3) * Math.abs(x) + row) / 2);
+  const ring = Math.min(VAULT.ringCount, Math.round(distance / VAULT.spacing));
+  if (Math.abs(distance - ring * VAULT.spacing) >= 0.5) {
+    return 0;
+  }
+  return 0.17 + 0.83 * trail(t - ring / 5, 0.2, 0.48);
 });
 
 export const vortex = pixels(40, (x, y, t, b) => {
