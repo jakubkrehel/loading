@@ -24,32 +24,36 @@ import {
 import type { ReactNode } from "react";
 import type { SpinnerOptions } from "@/lib/catalog";
 
-function gridLines(radius: number) {
-  const count = radius / 8 - 1;
+export const CARD_PREVIEW_SIZE = 48;
+const CARD_PREVIEW_RADIUS = CARD_PREVIEW_SIZE / 2;
+const CARD_GRID_STEP = 8;
+const CARD_GRID_RADIUS = 168;
+const CENTERLINE_START = CARD_PREVIEW_RADIUS + CARD_GRID_STEP;
+
+function gridLines(radius: number, step: number) {
+  const count = Math.ceil(radius / step) - 1;
   return Array.from({ length: 2 * count + 1 }, (_, index) => {
-    const offset = (index - count) * 8;
+    const offset = (index - count) * step;
     return `M${offset} -${radius}v${2 * radius}M-${radius} ${offset}h${2 * radius}`;
   }).join("");
 }
 
-const GRID = gridLines(72);
-const CARD_GRID = gridLines(168);
+const PREVIEW_GRID = gridLines(72, 8);
+const CARD_GRID = gridLines(CARD_GRID_RADIUS, CARD_GRID_STEP);
 
 const gridShade = (percent: number) =>
   `color-mix(in srgb, var(--color-content) ${percent}%, var(--color-surface))`;
 
+const frameStroke = {
+  stroke: gridShade(21),
+  strokeDasharray: "2 2",
+  strokeDashoffset: "-1",
+};
+
 function registrationMarks(r: number) {
   return (
     <>
-      <rect
-        height={2 * r}
-        stroke={gridShade(21)}
-        strokeDasharray="2 2"
-        strokeDashoffset="-1"
-        width={2 * r}
-        x={-r}
-        y={-r}
-      />
+      <rect {...frameStroke} height={2 * r} width={2 * r} x={-r} y={-r} />
       {radial(4, <path d={`M${r + 8} ${r}h-8v8`} stroke={gridShade(35)} />)}
     </>
   );
@@ -69,11 +73,19 @@ export function CardGridDefinitions() {
     <svg aria-hidden className="absolute size-0">
       <defs>
         <g id="card-grid">
-          <path d={CARD_GRID} stroke={gridShade(7.5)} />
-          {crosshairs(24)}
+          <path
+            d={CARD_GRID}
+            stroke={`light-dark(${gridShade(5.5)}, ${gridShade(7)})`}
+          />
+          {crosshairs(CARD_PREVIEW_RADIUS)}
+          {radial(
+            4,
+            <path
+              {...frameStroke}
+              d={`M${CENTERLINE_START} 0H${CARD_GRID_RADIUS}`}
+            />
+          )}
         </g>
-        <g id="card-marks">{registrationMarks(72)}</g>
-        <g id="compact-card-marks">{registrationMarks(56)}</g>
       </defs>
     </svg>
   );
@@ -85,17 +97,18 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
       aria-hidden
       className="pointer-events-none absolute size-full overflow-visible fill-none"
       shapeRendering="crispEdges"
-      viewBox={expanded ? "-48 -48 96 96" : "-80 -80 160 160"}
+      viewBox={expanded ? undefined : "-80 -80 160 160"}
     >
       {expanded ? (
         <>
-          <use href="#card-grid" />
-          <use className="@max-[10rem]:hidden" href="#card-marks" />
-          <use className="@min-[10rem]:hidden" href="#compact-card-marks" />
+          <g clipPath="inset(0.5px) view-box">
+            <use href="#card-grid" x="50%" y="50%" />
+          </g>
+          <rect {...frameStroke} height="100%" width="100%" />
         </>
       ) : (
         <>
-          <path d={GRID} stroke={gridShade(4)} />
+          <path d={PREVIEW_GRID} stroke={gridShade(4)} />
           {crosshairs(48)}
           {registrationMarks(72)}
         </>

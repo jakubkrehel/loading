@@ -5,13 +5,11 @@ import InstallCommand from "@/components/home/install-command";
 import SpinnerCard from "@/components/home/spinner-card";
 import Credits from "@/components/sidebar/credits";
 import { CardGridDefinitions } from "@/components/spinner-grid";
-import { BUTTON_BASE } from "@/components/ui/button-styles";
 import Heading from "@/components/ui/heading";
+import IconButton from "@/components/ui/icon-button";
 import PageHeader from "@/components/ui/page-header";
-import UnstyledButton from "@/components/ui/unstyled-button";
 import { SPINNER_GROUPS } from "@/lib/catalog";
 import { SITE_DESCRIPTION } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
 function GridIcon() {
   return (
@@ -37,17 +35,16 @@ function GridIcon() {
 export default function Home() {
   const [grid, setGrid] = useState(false);
   const gridToggle = (
-    <UnstyledButton
+    <IconButton
       aria-label="Grid"
       aria-pressed={grid}
-      className={cn(
-        BUTTON_BASE,
-        "relative size-7 rounded-md bg-background text-content-subtle shadow-custom after:absolute after:-inset-1"
-      )}
+      bordered
       onClick={() => setGrid((current) => !current)}
+      size="xs"
+      type="button"
     >
       <GridIcon />
-    </UnstyledButton>
+    </IconButton>
   );
 
   return (
