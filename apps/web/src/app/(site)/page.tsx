@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { useState } from "react";
 import InstallCommand from "@/components/home/install-command";
 import SpinnerCard from "@/components/home/spinner-card";
 import Credits from "@/components/sidebar/credits";
@@ -12,11 +12,6 @@ import UnstyledButton from "@/components/ui/unstyled-button";
 import { SPINNER_GROUPS } from "@/lib/catalog";
 import { SITE_DESCRIPTION } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import {
-  type GridVariant,
-  useGridVariant,
-  VariantPicker,
-} from "./grid-variants";
 
 function GridIcon() {
   return (
@@ -40,27 +35,7 @@ function GridIcon() {
 }
 
 export default function Home() {
-  if (
-    process.env.NODE_ENV === "production" &&
-    process.env.NEXT_PUBLIC_VERCEL_ENV !== "preview"
-  ) {
-    return <Catalog />;
-  }
-
-  return (
-    <Suspense fallback={<Catalog />}>
-      <GridExperiment />
-    </Suspense>
-  );
-}
-
-function GridExperiment() {
-  const variant = useGridVariant();
-  return <Catalog variant={variant} />;
-}
-
-function Catalog({ variant }: { variant?: GridVariant }) {
-  const [grid, setGrid] = useState(Boolean(variant));
+  const [grid, setGrid] = useState(false);
   const gridToggle = (
     <UnstyledButton
       aria-label="Grid"
@@ -75,9 +50,9 @@ function Catalog({ variant }: { variant?: GridVariant }) {
     </UnstyledButton>
   );
 
-  const catalog = (
+  return (
     <div className="@container flex flex-col gap-6">
-      <CardGridDefinitions marks={variant?.marks} />
+      <CardGridDefinitions />
       <PageHeader
         description={SITE_DESCRIPTION}
         title={
@@ -108,14 +83,5 @@ function Catalog({ variant }: { variant?: GridVariant }) {
       </div>
       <Credits className="px-0 pb-0 md:hidden" />
     </div>
-  );
-
-  if (!variant) {
-    return catalog;
-  }
-  return (
-    <VariantPicker active={variant.id} onSelect={() => setGrid(true)}>
-      {catalog}
-    </VariantPicker>
   );
 }

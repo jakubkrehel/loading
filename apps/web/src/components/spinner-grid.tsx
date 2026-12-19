@@ -33,10 +33,10 @@ function gridLines(radius: number) {
 const GRID = gridLines(72);
 const CARD_GRID = gridLines(168);
 
-export const gridShade = (percent: number) =>
+const gridShade = (percent: number) =>
   `color-mix(in srgb, var(--color-content) ${percent}%, var(--color-surface))`;
 
-export function dashedFrame(r: number) {
+function dashedFrame(r: number) {
   return (
     <rect
       height={2 * r}
@@ -59,6 +59,23 @@ function registrationMarks(r: number) {
   );
 }
 
+function cardMarks(r: number) {
+  return (
+    <>
+      {dashedFrame(r)}
+      {radial(
+        4,
+        <path
+          d={`M32 0H${r}`}
+          stroke={gridShade(21)}
+          strokeDasharray="4 4"
+          strokeDashoffset="-2"
+        />
+      )}
+    </>
+  );
+}
+
 function crosshairs(radius: number) {
   return (
     <g stroke={gridShade(35)}>
@@ -68,20 +85,19 @@ function crosshairs(radius: number) {
   );
 }
 
-export function CardGridDefinitions({
-  marks = registrationMarks,
-}: {
-  marks?: (radius: number) => ReactNode;
-}) {
+export function CardGridDefinitions() {
   return (
     <svg aria-hidden className="absolute size-0">
       <defs>
         <g id="card-grid">
-          <path d={CARD_GRID} stroke={gridShade(7.5)} />
+          <path
+            d={CARD_GRID}
+            stroke={`light-dark(${gridShade(5.5)}, ${gridShade(7)})`}
+          />
           {crosshairs(24)}
         </g>
-        <g id="card-marks">{marks(72)}</g>
-        <g id="compact-card-marks">{marks(56)}</g>
+        <g id="card-marks">{cardMarks(72)}</g>
+        <g id="compact-card-marks">{cardMarks(56)}</g>
       </defs>
     </svg>
   );
