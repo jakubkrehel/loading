@@ -36,18 +36,14 @@ const CARD_GRID = gridLines(168);
 const gridShade = (percent: number) =>
   `color-mix(in srgb, var(--color-content) ${percent}%, var(--color-surface))`;
 
+const frameStroke = {
+  stroke: gridShade(21),
+  strokeDasharray: "2 2",
+  strokeDashoffset: "-1",
+};
+
 function dashedFrame(r: number) {
-  return (
-    <rect
-      height={2 * r}
-      stroke={gridShade(21)}
-      strokeDasharray="2 2"
-      strokeDashoffset="-1"
-      width={2 * r}
-      x={-r}
-      y={-r}
-    />
-  );
+  return <rect {...frameStroke} height={2 * r} width={2 * r} x={-r} y={-r} />;
 }
 
 function registrationMarks(r: number) {
@@ -63,15 +59,7 @@ function cardMarks(r: number) {
   return (
     <>
       {dashedFrame(r)}
-      {radial(
-        4,
-        <path
-          d={`M32 0H${r}`}
-          stroke={gridShade(21)}
-          strokeDasharray="4 4"
-          strokeDashoffset="-2"
-        />
-      )}
+      {radial(4, <path {...frameStroke} d={`M32 0H${r}`} />)}
     </>
   );
 }
