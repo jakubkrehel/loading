@@ -15,6 +15,7 @@ type IconButtonProps = Omit<
 > & {
   active?: boolean;
   "aria-label": string;
+  bordered?: boolean;
   children: React.ReactNode;
   rounded?: boolean;
   size?: IconButtonSize;
@@ -22,6 +23,7 @@ type IconButtonProps = Omit<
 
 export default function IconButton({
   active = false,
+  bordered = false,
   children,
   className,
   rounded = false,
@@ -34,6 +36,7 @@ export default function IconButton({
         BUTTON_BASE,
         sizes[size],
         rounded && "rounded-full",
+        bordered && "border border-border",
         GHOST_BUTTON,
         active && "bg-background text-content",
         className

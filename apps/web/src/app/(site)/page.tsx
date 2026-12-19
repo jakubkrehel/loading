@@ -39,7 +39,7 @@ export default function Home() {
       active={grid}
       aria-label="Grid"
       aria-pressed={grid}
-      className="border border-border"
+      bordered
       onClick={() => setGrid((current) => !current)}
       size="xs"
       type="button"
