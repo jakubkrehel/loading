@@ -36,10 +36,10 @@ export function pixelCss(name: SpinnerName, { count, side, data }: PixelMask) {
   height: 100%;
   image-rendering: pixelated;
   mask: url("data:image/png;base64,${data}") 0 0 / 100% ${count * 100}% no-repeat;
-  ${animation(name, `ld2-${name}-advance`, `steps(${count})`)}
+  ${animation(name, `ld2-${name}-advance`, `steps(${count}, jump-none)`)}
 }
 @keyframes ld2-${name}-advance {
-  to { mask-position: 0 calc(100% * ${count} / ${count - 1}); }
+  to { mask-position: 0 100%; }
 }
 `;
 }
