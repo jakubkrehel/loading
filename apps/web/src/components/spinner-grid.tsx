@@ -102,8 +102,12 @@ export function SpinnerGrid({ expanded = false }: { expanded?: boolean }) {
       {expanded ? (
         <>
           <use href="#card-grid" />
-          <use className="@max-[10rem]:hidden" href="#card-marks" />
-          <use className="@min-[10rem]:hidden" href="#compact-card-marks" />
+          {/* The 10rem card width includes both 1px borders. */}
+          <use className="@max-[calc(10rem-2px)]:hidden" href="#card-marks" />
+          <use
+            className="@min-[calc(10rem-2px)]:hidden"
+            href="#compact-card-marks"
+          />
         </>
       ) : (
         <>
