@@ -188,13 +188,13 @@ export const umbra = pixels(36, (x, y, t, b) => {
   return r < 10.1 ? Number((shade - 2) / 10 > b) : 0;
 });
 
-const pixelRadii = [2, 5, 8, 10];
+const vaultRadii = [0, 4, 7, 10];
 
 export const vault = pixels(35, (x, y, t) => {
   const row = Math.abs(y);
-  const radius = Math.max(row, Math.abs(x) + Math.floor(row / 2));
-  const ring = pixelRadii.indexOf(radius);
-  return ring < 0 ? 0 : beam(t - ring / 5 - (Math.sign(x) * y) / 48);
+  const radius = Math.max(row, Math.abs(x) + Math.round(row / 2));
+  const ring = vaultRadii.indexOf(radius);
+  return ring < 0 ? 0 : beam(t - ring / 5);
 });
 
 export const vortex = pixels(40, (x, y, t, b) => {
