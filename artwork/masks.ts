@@ -188,12 +188,12 @@ export const umbra = pixels(36, (x, y, t, b) => {
   return r < 10.1 ? Number((shade - 2) / 10 > b) : 0;
 });
 
-const pixelRadii = [2.4, 5, 7.6, 10];
+const pixelRadii = [2, 5, 8, 10];
 
 export const vault = pixels(35, (x, y, t) => {
-  const slope = Math.abs(y) / 2;
-  const radius = Math.max(Math.abs(x) + Math.round(slope), 2 * slope);
-  const ring = pixelRadii.findIndex((r) => Math.abs(radius - r) < 0.5);
+  const row = Math.abs(y);
+  const radius = Math.max(row, Math.abs(x) + Math.floor(row / 2));
+  const ring = pixelRadii.indexOf(radius);
   return ring < 0 ? 0 : beam(t - ring / 5 - (Math.sign(x) * y) / 48);
 });
 
