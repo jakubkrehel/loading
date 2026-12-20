@@ -14,8 +14,8 @@ const css = squareCss(
   "flare",
   4,
   `
-  0%, 100% { opacity: 1; transform: scale(1); }
-  42%, 82% { opacity: 0.18; transform: scale(0.64); }
+  0%, 100% { opacity: 1; }
+  42%, 82% { opacity: 0.18; }
 `
 );
 
