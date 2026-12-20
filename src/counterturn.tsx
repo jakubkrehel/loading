@@ -1,5 +1,5 @@
 import { SquareSpinner } from "./frame";
-import { squareCss } from "./squares";
+import { squareTrailCss } from "./squares";
 import type { SpinnerProps } from "./types";
 
 const ROWS = [
@@ -9,15 +9,7 @@ const ROWS = [
   [9, 8, 7, 6],
 ];
 
-const css = squareCss(
-  "counterturn",
-  12,
-  `
-  0%, 100% { opacity: 1; }
-  40%, 90% { opacity: 0.12; }
-`,
-  "linear"
-);
+const css = squareTrailCss("counterturn", 12, { dim: 0.12, length: 5 });
 
 export function Counterturn(props: SpinnerProps) {
   return (

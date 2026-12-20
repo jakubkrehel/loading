@@ -1,5 +1,5 @@
 import { SquareSpinner } from "./frame";
-import { squareCss } from "./squares";
+import { squareTrailCss } from "./squares";
 import type { SpinnerProps } from "./types";
 
 const ROWS = [
@@ -9,15 +9,7 @@ const ROWS = [
   [3, 2, 1, 0],
 ];
 
-const css = squareCss(
-  "loom",
-  4,
-  `
-  0%, 100% { opacity: 1; }
-  55%, 75% { opacity: 0.13; }
-`,
-  "linear"
-);
+const css = squareTrailCss("loom", 4, { dim: 0.13, length: 2 });
 
 export function Loom(props: SpinnerProps) {
   return <SquareSpinner css={css} name="loom" props={props} rows={ROWS} />;

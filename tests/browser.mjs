@@ -123,6 +123,27 @@ test("square grids keep solid, sharp, separated cells at small sizes", () => {
   assert.deepEqual(squareFailures, []);
 });
 
+const stepFailures = evaluate(`Object.entries({
+  circuit: 12, counterturn: 12, diamond: 4, drizzle: 10, echo: 3,
+  loom: 4, meter: 10, ribbon: 7, slalom: 16, sweep: 16
+}).flatMap(([name, count]) => {
+  const grid = document.querySelector("#" + name + " .ld2-" + name + "-drawing");
+  const animations = grid.getAnimations({subtree: true});
+  const { duration } = animations[0].effect.getTiming();
+  const sample = frame => {
+    for (const a of animations) a.currentTime = duration * frame / count;
+    return Array.from(grid.children, cell => getComputedStyle(cell).opacity).join(",");
+  };
+  for (let i = 0; i < count; i++) {
+    const start = sample(i);
+    if (start !== sample(i + 0.99) || start === sample(i + 1)) return [name];
+  }
+  return [];
+})`);
+test("stepped square grids hold each frame until the next beat", () => {
+  assert.deepEqual(stepFailures, []);
+});
+
 const circuit = evaluate(`(() => {
   const grid = document.querySelector("#circuit .ld2-circuit-drawing");
   const cells = [...grid.children];

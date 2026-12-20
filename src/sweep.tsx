@@ -1,5 +1,5 @@
 import { SquareSpinner } from "./frame";
-import { squareCss } from "./squares";
+import { squareTrailCss } from "./squares";
 import type { SpinnerProps } from "./types";
 
 const ROWS = [
@@ -10,16 +10,7 @@ const ROWS = [
   [10, 9, 8, 7, 6],
 ] as const;
 
-const css = squareCss(
-  "sweep",
-  16,
-  `
-  0%, 100% { opacity: 1; }
-  16% { opacity: 0.47; }
-  39%, 90% { opacity: 0.1; }
-`,
-  "linear"
-);
+const css = squareTrailCss("sweep", 16, { dim: 0.1, length: 6 });
 
 export function Sweep(props: SpinnerProps) {
   return <SquareSpinner css={css} name="sweep" props={props} rows={ROWS} />;

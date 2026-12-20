@@ -28,16 +28,40 @@ export function squareGridCss(name: SpinnerName, count: number) {
 `;
 }
 
+const STEP_BOUNDARY_EPSILON = "0.01ms";
+
+export function squareStepDelay(name: SpinnerName, beats: number) {
+  return `calc(${stagger(name, beats)} - ${STEP_BOUNDARY_EPSILON})`;
+}
+
+export function squareTrailCss(
+  name: SpinnerName,
+  beats: number,
+  { dim, length }: { dim: number; length: number }
+) {
+  return squareCss(
+    name,
+    beats,
+    `
+  from { opacity: 1; }
+  ${(length * 100) / beats}%, to { opacity: ${dim}; }
+`,
+    length
+  );
+}
+
 export function squareCss(
   name: SpinnerName,
   beats: number,
   keyframes: string,
-  timing = "ease-in-out"
+  steps?: number
 ) {
+  const timing = steps ? `steps(${steps})` : "ease-in-out";
+  const delay = steps ? squareStepDelay(name, beats) : stagger(name, beats);
   return `
 .ld2-${name}-cell {
   ${animation(name, `ld2-${name}-pulse`, timing)}
-  animation-delay: ${stagger(name, beats)};
+  animation-delay: ${delay};
 }
 
 @keyframes ld2-${name}-pulse {
