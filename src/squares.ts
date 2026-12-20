@@ -7,10 +7,15 @@ import {
   stepDelay,
 } from "./motion";
 
+const opticalTileWidths: Partial<Record<SpinnerName, number>> = {
+  diamond: 11,
+  meter: 6,
+};
+
 export function squareGridCss(name: SpinnerName, count: number) {
   const { pitch, side, tile } = squareGrid(count);
   const spacing = `calc(${SIZE} * ${pitch} / ${side})`;
-  const width = `calc(var(--ld-pitch) * ${tile} / ${pitch})`;
+  const width = `calc(var(--ld-pitch) * ${opticalTileWidths[name] ?? tile} / ${pitch})`;
   const remaining = `calc(var(--ld-grid-size) - var(--ld-pitch) * ${count - 1})`;
   const tracks = `repeat(${count}, var(--ld-tile))`;
   return `
@@ -31,7 +36,8 @@ export function squareGridCss(name: SpinnerName, count: number) {
     --ld-grid-unit: min(1px, calc(${SIZE} / ${count * 2 - 1}));
     --ld-pitch: round(nearest, ${spacing}, var(--ld-grid-unit));
     --ld-tile: min(
-      round(nearest, ${width}, var(--ld-grid-unit)),
+      round(nearest, max(2px, ${width}), var(--ld-grid-unit)),
+      var(--ld-pitch) - var(--ld-grid-unit),
       round(down, ${remaining}, var(--ld-grid-unit))
     );
   }

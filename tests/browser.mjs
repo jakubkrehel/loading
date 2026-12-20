@@ -83,18 +83,21 @@ const misplacedFrames =
   const { duration } = animation.effect.getTiming();
   const sprite = animation.effect.target;
   const style = getComputedStyle(sprite);
+  const pixels = value => Math.round(value * devicePixelRatio);
   const failures = [];
   for (const size of [16, 20, 24, 40, 48, 96]) {
     spinner.style.setProperty("--ld-size", size + "px");
     const height = sprite.getBoundingClientRect().height;
-    if (!height || height > size || parseFloat(style.maskSize.split(" ")[1]) !== count * 100) {
-      failures.push({ name, size, height });
+    const [maskWidth, maskHeight] = style.maskSize.split(" ").map(parseFloat);
+    if (!height || height > size || pixels(maskWidth) !== pixels(height) ||
+        pixels(maskHeight) !== pixels(count * height)) {
+      failures.push({ name, size, height, maskWidth, maskHeight });
     }
     for (let step = 0; step <= 2 * count; step++) {
       const frame = Math.floor(step / 2) % count;
       animation.currentTime = duration * step / (2 * count);
       const y = parseFloat(style.maskPosition.split(" ")[1]);
-      if (!(Math.abs(y + frame * height) < 0.001)) failures.push({ name, size, frame, y });
+      if (pixels(-y) !== pixels(frame * height)) failures.push({ name, size, frame, y });
     }
   }
   return failures;
@@ -113,7 +116,7 @@ test("pixel masks use the foreground color in the active palette", () => {
   assert.deepEqual(invisiblePixels, []);
 });
 
-const compactPixels = evaluate(`[16, 20, 24].map(size => {
+const compactPixels = evaluate(`[16, 20, 24, 40].map(size => {
   const drawing = name => {
     const root = document.getElementById(name).firstElementChild;
     root.style.setProperty("--ld-size", size + "px");
@@ -121,13 +124,22 @@ const compactPixels = evaluate(`[16, 20, 24].map(size => {
   };
   const beacon = drawing("beacon");
   const pitch = parseFloat(getComputedStyle(beacon).maskSize);
+  const beaconWidth = beacon.getBoundingClientRect().width;
+  const bloomWidth = drawing("bloom").getBoundingClientRect().width;
   const vaultWidth = drawing("vault").getBoundingClientRect().width;
-  return { columns: beacon.getBoundingClientRect().width / pitch, vaultWidth };
+  const fits = Math.round(beaconWidth * devicePixelRatio) === Math.round(5 * pitch * devicePixelRatio);
+  return { fits, vaultWidth, beaconWidth, bloomWidth };
 })`);
 test("small pixel spinners fit all five Beacon columns and a center pixel for Vault", () => {
-  for (const { columns, vaultWidth } of compactPixels) {
-    assert.equal(columns, 5);
+  for (const { fits, vaultWidth } of compactPixels) {
+    assert.ok(fits);
     assert.equal(vaultWidth % 2, 1);
+  }
+});
+
+test("Beacon and Bloom stay within a pixel of each other at small and card sizes", () => {
+  for (const { beaconWidth, bloomWidth } of compactPixels) {
+    assert.ok(Math.abs(beaconWidth - bloomWidth) <= 1);
   }
 });
 
@@ -194,6 +206,23 @@ const squareFailures =
 })`);
 test("square grids keep solid, separated cells in the foreground color", () => {
   assert.deepEqual(squareFailures, []);
+});
+
+const gridWeights = evaluate(`[40, 48].map(size =>
+  ["diamond", "drizzle", "meter"].map(name => {
+    const spinner = document.getElementById(name).firstElementChild;
+    spinner.style.setProperty("--ld-size", size + "px");
+    const grid = spinner.firstElementChild;
+    const width = grid.firstElementChild.getBoundingClientRect().width;
+    return { width, pitch: width + parseFloat(getComputedStyle(grid).columnGap) };
+  })
+)`);
+test("Diamond and Meter balance cell weight without moving the grid", () => {
+  for (const [diamond, drizzle, meter] of gridWeights) {
+    assert.ok(diamond.width > drizzle.width && drizzle.width > meter.width);
+    assert.equal(diamond.pitch, drizzle.pitch);
+    assert.equal(meter.pitch, drizzle.pitch);
+  }
 });
 
 const stepFailures =
