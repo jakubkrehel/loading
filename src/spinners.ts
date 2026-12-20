@@ -18,7 +18,6 @@ import { Clock } from "./clock";
 import { Comet } from "./comet";
 import { Compass } from "./compass";
 import { Counterturn } from "./counterturn";
-import { Crossing } from "./crossing";
 import { Diamond } from "./diamond";
 import { Drizzle } from "./drizzle";
 import { Dual } from "./dual";
@@ -28,10 +27,8 @@ import { Fill } from "./fill";
 import { Flare } from "./flare";
 import { Flip } from "./flip";
 import { Gather } from "./gather";
-import { Gleam } from "./gleam";
 import { Glint } from "./glint";
 import { Glyph } from "./glyph";
-import { Halo } from "./halo";
 import { Halves } from "./halves";
 import { Hexad } from "./hexad";
 import { Hourglass } from "./hourglass";
@@ -99,7 +96,6 @@ export const SPINNERS = {
   comet: Comet,
   compass: Compass,
   counterturn: Counterturn,
-  crossing: Crossing,
   diamond: Diamond,
   drizzle: Drizzle,
   dual: Dual,
@@ -109,10 +105,8 @@ export const SPINNERS = {
   flare: Flare,
   flip: Flip,
   gather: Gather,
-  gleam: Gleam,
   glint: Glint,
   glyph: Glyph,
-  halo: Halo,
   halves: Halves,
   hexad: Hexad,
   hourglass: Hourglass,

@@ -325,7 +325,6 @@ const guides: Record<
     </>
   ),
   counterturn: fourSquares,
-  crossing: fiveSquares,
   diamond: fiveSquares,
   drizzle: fiveSquares,
   dual: (
@@ -362,10 +361,8 @@ const guides: Record<
       <path d="M0 0L7.44 7.44" />
     </>
   ),
-  gleam: threeSquares,
   glint: fourSquares,
   glyph: lattice(5, (24 * GLYPH_PITCH) / PIXEL_SIDE),
-  halo: fiveSquares,
   halves: (
     <>
       {orbit(7)}

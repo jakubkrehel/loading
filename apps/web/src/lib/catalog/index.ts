@@ -250,13 +250,6 @@ const SQUARE_GRIDS = [
     speed: { max: 4000, min: 500 },
   }),
   entry({
-    description: "Two trails meeting at the center of a figure eight.",
-    isNew: true,
-    name: "Crossing",
-    slug: "crossing",
-    speed: { max: 2400, min: 300 },
-  }),
-  entry({
     description: "Two highlights chasing each other around a diamond.",
     isNew: true,
     name: "Diamond",
@@ -285,25 +278,11 @@ const SQUARE_GRIDS = [
     speed: { max: 4000, min: 500 },
   }),
   entry({
-    description: "A diagonal band of light wrapping around the grid.",
-    isNew: true,
-    name: "Gleam",
-    slug: "gleam",
-    speed: { max: 2000, min: 200 },
-  }),
-  entry({
     description: "Scattered squares flaring up in turn.",
     isNew: true,
     name: "Glint",
     slug: "glint",
     speed: { max: 4800, min: 600 },
-  }),
-  entry({
-    description: "Three lights chasing each other around a ring.",
-    isNew: true,
-    name: "Halo",
-    slug: "halo",
-    speed: { max: 1600, min: 200 },
   }),
   entry({
     description: "Alternating rows of light passing in opposite directions.",
