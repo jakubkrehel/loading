@@ -325,6 +325,7 @@ const guides: Record<
     </>
   ),
   counterturn: fourSquares,
+  crossing: fiveSquares,
   diamond: fiveSquares,
   drizzle: fiveSquares,
   dual: (
@@ -354,7 +355,6 @@ const guides: Record<
       <path d="M-11 0h22M0 -11v22" />
     </>
   ),
-  fold: threeSquares,
   gather: radial(
     4,
     <>
@@ -362,8 +362,10 @@ const guides: Record<
       <path d="M0 0L7.44 7.44" />
     </>
   ),
+  gleam: threeSquares,
   glint: fourSquares,
   glyph: lattice(5, (24 * GLYPH_PITCH) / PIXEL_SIDE),
+  halo: fiveSquares,
   halves: (
     <>
       {orbit(7)}
@@ -432,7 +434,6 @@ const guides: Record<
   ring: arc,
   ripple: [4, 8, 12].map(orbit),
   scan: <path d="M-4.5 -5.5v11h9v-11Z" />,
-  shutter: fourSquares,
   slalom: fourSquares,
   slide: radial(
     4,
@@ -450,7 +451,6 @@ const guides: Record<
       <circle cx={SPLIT.offset} r={SPLIT.radius * SPLIT.scale} />
     </>
   ),
-  stack: threeSquares,
   stencil: (
     <>
       <rect height="24" width="24" x="-12" y="-12" />
@@ -466,6 +466,7 @@ const guides: Record<
     ) : (
       stepRow
     ),
+  sweep: fiveSquares,
   swirl: radial(4, <path d="M-8.25 -8.25h16.5" />),
   tide: five,
   trace: radial(
@@ -487,7 +488,6 @@ const guides: Record<
   wave: [-10.56, -5.28, 0, 5.28, 10.56].map((x) => (
     <path d="M0 -12v24" key={x} transform={`translate(${x} 0)`} />
   )),
-  zipper: fiveSquares,
 };
 
 export function SpinnerGuides(props: GuideProps) {

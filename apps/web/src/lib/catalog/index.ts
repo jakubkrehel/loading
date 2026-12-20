@@ -250,6 +250,13 @@ const SQUARE_GRIDS = [
     speed: { max: 4000, min: 500 },
   }),
   entry({
+    description: "Two trails meeting at the center of a figure eight.",
+    isNew: true,
+    name: "Crossing",
+    slug: "crossing",
+    speed: { max: 2400, min: 300 },
+  }),
+  entry({
     description: "Two highlights chasing each other around a diamond.",
     isNew: true,
     name: "Diamond",
@@ -278,12 +285,11 @@ const SQUARE_GRIDS = [
     speed: { max: 4000, min: 500 },
   }),
   entry({
-    description:
-      "Two opposite corners folding in as the other two spread apart.",
+    description: "A diagonal band of light wrapping around the grid.",
     isNew: true,
-    name: "Fold",
-    slug: "fold",
-    speed: { max: 4000, min: 500 },
+    name: "Gleam",
+    slug: "gleam",
+    speed: { max: 2000, min: 200 },
   }),
   entry({
     description: "Scattered squares flaring up in turn.",
@@ -291,6 +297,13 @@ const SQUARE_GRIDS = [
     name: "Glint",
     slug: "glint",
     speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "Three lights chasing each other around a ring.",
+    isNew: true,
+    name: "Halo",
+    slug: "halo",
+    speed: { max: 1600, min: 200 },
   }),
   entry({
     description: "Alternating rows of light passing in opposite directions.",
@@ -330,13 +343,6 @@ const SQUARE_GRIDS = [
     speed: { max: 3000, min: 400 },
   }),
   entry({
-    description: "Four rows of squares sliding apart and back together.",
-    isNew: true,
-    name: "Shutter",
-    slug: "shutter",
-    speed: { max: 4000, min: 500 },
-  }),
-  entry({
     description: "A short trail weaving back and forth through four rows.",
     isNew: true,
     name: "Slalom",
@@ -352,10 +358,10 @@ const SQUARE_GRIDS = [
     speed: { max: 4800, min: 600 },
   }),
   entry({
-    description: "Three rows of squares stacking up from the bottom.",
+    description: "A beam of light sweeping around a fixed center.",
     isNew: true,
-    name: "Stack",
-    slug: "stack",
+    name: "Sweep",
+    slug: "sweep",
     speed: { max: 3000, min: 400 },
   }),
   entry({
@@ -364,14 +370,6 @@ const SQUARE_GRIDS = [
     isNew: true,
     name: "Turn",
     slug: "turn",
-    speed: { max: 3200, min: 400 },
-  }),
-  entry({
-    description:
-      "Interlocking rows lighting up from each side toward the center.",
-    isNew: true,
-    name: "Zipper",
-    slug: "zipper",
     speed: { max: 3200, min: 400 },
   }),
 ];

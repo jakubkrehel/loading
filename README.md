@@ -33,7 +33,7 @@ The spinners respect reduced motion out of the box and require React 19 or later
 
 Current list of indicators:
 
-`Arc`, `Atom`, `Beacon`, `Blocks`, `Bloom`, `BouncingDots`, `Braid`, `Cascade`, `Chevrons`, `Cipher`, `Circuit`, `CircularDots`, `Clasp`, `Classic`, `ClassicV2`, `Clock`, `Comet`, `Compass`, `Counterturn`, `Diamond`, `Drizzle`, `Dual`, `Echo`, `Eclipse`, `Fill`, `Flare`, `Flip`, `Fold`, `Gather`, `Glint`, `Glyph`, `Halves`, `Hexad`, `Hourglass`, `Jam`, `Knot`, `Leap`, `Lenticular`, `LinearDots`, `Lissajous`, `Loading`, `Lockstep`, `Loom`, `Loop`, `Meter`, `Morph`, `Offset`, `Orbit`, `Phases`, `Pinwheel`, `Pivot`, `Portal`, `Pulse`, `Quilt`, `Radar`, `Ribbon`, `Ring`, `Ripple`, `Scan`, `Shutter`, `Slalom`, `Slide`, `Snake`, `Spiral`, `Split`, `Stack`, `Stencil`, `Steps`, `Swirl`, `Tide`, `Trace`, `Turn`, `Umbra`, `Vault`, `Vortex`, `Wave`, `Zipper`.
+`Arc`, `Atom`, `Beacon`, `Blocks`, `Bloom`, `BouncingDots`, `Braid`, `Cascade`, `Chevrons`, `Cipher`, `Circuit`, `CircularDots`, `Clasp`, `Classic`, `ClassicV2`, `Clock`, `Comet`, `Compass`, `Counterturn`, `Crossing`, `Diamond`, `Drizzle`, `Dual`, `Echo`, `Eclipse`, `Fill`, `Flare`, `Flip`, `Gather`, `Gleam`, `Glint`, `Glyph`, `Halo`, `Halves`, `Hexad`, `Hourglass`, `Jam`, `Knot`, `Leap`, `Lenticular`, `LinearDots`, `Lissajous`, `Loading`, `Lockstep`, `Loom`, `Loop`, `Meter`, `Morph`, `Offset`, `Orbit`, `Phases`, `Pinwheel`, `Pivot`, `Portal`, `Pulse`, `Quilt`, `Radar`, `Ribbon`, `Ring`, `Ripple`, `Scan`, `Slalom`, `Slide`, `Snake`, `Spiral`, `Split`, `Stencil`, `Steps`, `Sweep`, `Swirl`, `Tide`, `Trace`, `Turn`, `Umbra`, `Vault`, `Vortex`, `Wave`.
 
 Docs and live previews are available at [loading.dev](https://loading.dev).
 

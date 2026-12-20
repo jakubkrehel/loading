@@ -18,6 +18,7 @@ import { Clock } from "./clock";
 import { Comet } from "./comet";
 import { Compass } from "./compass";
 import { Counterturn } from "./counterturn";
+import { Crossing } from "./crossing";
 import { Diamond } from "./diamond";
 import { Drizzle } from "./drizzle";
 import { Dual } from "./dual";
@@ -26,10 +27,11 @@ import { Eclipse } from "./eclipse";
 import { Fill } from "./fill";
 import { Flare } from "./flare";
 import { Flip } from "./flip";
-import { Fold } from "./fold";
 import { Gather } from "./gather";
+import { Gleam } from "./gleam";
 import { Glint } from "./glint";
 import { Glyph } from "./glyph";
+import { Halo } from "./halo";
 import { Halves } from "./halves";
 import { Hexad } from "./hexad";
 import { Hourglass } from "./hourglass";
@@ -59,15 +61,14 @@ import { Ribbon } from "./ribbon";
 import { Ring } from "./ring";
 import { Ripple } from "./ripple";
 import { Scan } from "./scan";
-import { Shutter } from "./shutter";
 import { Slalom } from "./slalom";
 import { Slide } from "./slide";
 import { Snake } from "./snake";
 import { Spiral } from "./spiral";
 import { Split } from "./split";
-import { Stack } from "./stack";
 import { Stencil } from "./stencil";
 import { Steps } from "./steps";
+import { Sweep } from "./sweep";
 import { Swirl } from "./swirl";
 import { Tide } from "./tide";
 import { Trace } from "./trace";
@@ -77,7 +78,6 @@ import { Umbra } from "./umbra";
 import { Vault } from "./vault";
 import { Vortex } from "./vortex";
 import { Wave } from "./wave";
-import { Zipper } from "./zipper";
 
 export const SPINNERS = {
   arc: Arc,
@@ -99,6 +99,7 @@ export const SPINNERS = {
   comet: Comet,
   compass: Compass,
   counterturn: Counterturn,
+  crossing: Crossing,
   diamond: Diamond,
   drizzle: Drizzle,
   dual: Dual,
@@ -107,10 +108,11 @@ export const SPINNERS = {
   fill: Fill,
   flare: Flare,
   flip: Flip,
-  fold: Fold,
   gather: Gather,
+  gleam: Gleam,
   glint: Glint,
   glyph: Glyph,
+  halo: Halo,
   halves: Halves,
   hexad: Hexad,
   hourglass: Hourglass,
@@ -139,15 +141,14 @@ export const SPINNERS = {
   ring: Ring,
   ripple: Ripple,
   scan: Scan,
-  shutter: Shutter,
   slalom: Slalom,
   slide: Slide,
   snake: Snake,
   spiral: Spiral,
   split: Split,
-  stack: Stack,
   stencil: Stencil,
   steps: Steps,
+  sweep: Sweep,
   swirl: Swirl,
   tide: Tide,
   trace: Trace,
@@ -156,5 +157,4 @@ export const SPINNERS = {
   vault: Vault,
   vortex: Vortex,
   wave: Wave,
-  zipper: Zipper,
 } satisfies Record<SpinnerName, ComponentType<SpinnerProps>>;
