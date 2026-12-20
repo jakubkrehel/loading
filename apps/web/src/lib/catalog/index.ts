@@ -322,12 +322,6 @@ const PIXELS = [
     speed: { max: 5900, min: 700 },
   }),
   entry({
-    description: "The loading.dev mark, its brightest block circling the ring.",
-    name: "Loading",
-    slug: "loading",
-    speed: { max: 2400, min: 300 },
-  }),
-  entry({
     description:
       "Four groups of three blocks stepping around their corners in sync.",
     isNew: true,
@@ -418,6 +412,12 @@ const RADIAL = [
     name: "Compass",
     slug: "compass",
     speed: { max: 1500, min: 200 },
+  }),
+  entry({
+    description: "The loading.dev mark, its brightest block circling the ring.",
+    name: "Loading",
+    slug: "loading",
+    speed: { max: 2400, min: 300 },
   }),
   entry({
     description: "A ring rippling outward from a dot.",
