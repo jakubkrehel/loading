@@ -10,7 +10,10 @@ export default function NavSections() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main" className="flex flex-col gap-5 px-4 text-content/50">
+    <nav
+      aria-label="Main"
+      className="flex flex-col gap-5 px-4 text-content-subtle/60 contrast-more:text-content"
+    >
       {NAV_GROUPS.map(({ items, label }) => (
         <div className="flex flex-col gap-0.5" key={label ?? "overview"}>
           {label && (
