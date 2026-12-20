@@ -1,5 +1,5 @@
 import { SpinnerFrame, step } from "./frame";
-import { animation, STEP_VAR, stagger } from "./motion";
+import { animation, beatDelay, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
 export type StepsRows = "double" | "single";
@@ -21,16 +21,15 @@ const SLOTS = SEGMENTS.length * 2;
 
 const css = `
 .ld2-steps-segment {
-  ${animation("steps", "ld2-steps-light", "linear")}
-  animation-delay: ${stagger("steps", SLOTS)};
+  ${animation("steps", "ld2-steps-light", "step-end")}
+  animation-delay: ${beatDelay(stagger("steps", SLOTS))};
 }
 
 @keyframes ld2-steps-light {
-  0%,
-  55% {
+  0% {
     opacity: 1;
   }
-  60%,
+  50%,
   100% {
     opacity: 0.15;
   }

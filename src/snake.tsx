@@ -16,22 +16,22 @@ ${rotationCss("snake")}
 
 @keyframes ld2-snake-stretch {
   0% {
-    stroke-dasharray: 1 100;
+    stroke-dasharray: 2 98;
     stroke-dashoffset: 0;
   }
   50% {
-    stroke-dasharray: 45 100;
-    stroke-dashoffset: -17;
+    stroke-dasharray: 72 28;
+    stroke-dashoffset: -27;
   }
   100% {
-    stroke-dasharray: 45 100;
-    stroke-dashoffset: -62;
+    stroke-dasharray: 2 98;
+    stroke-dashoffset: -100;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ld2-snake-dash {
-    stroke-dasharray: 18 100;
+    stroke-dasharray: 29 71;
   }
 }
 `;
@@ -50,6 +50,7 @@ export function Snake({ cap, easing, ...rest }: SnakeProps) {
             className="ld2-snake-dash"
             cx="12"
             cy="12"
+            pathLength={100}
             r={ARC.radius}
             stroke="currentColor"
             strokeLinecap={linecap(cap)}

@@ -1,135 +1,125 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import { after, test } from "node:test";
+import { test } from "node:test";
 import { SPINNERS } from "loading-dev";
-import { createElement as element } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-
-import * as masks from "../artwork/masks.ts";
-
-function browser(args, input) {
-  return execFileSync("agent-browser", ["--session", "loading", ...args], {
-    encoding: "utf8",
-    input,
-  });
-}
-
-function evaluate(script) {
-  return JSON.parse(browser(["eval", "--stdin"], script));
-}
-
-browser(["tab", "new", "about:blank"]);
-browser(["set", "media", "light"]);
-after(() => browser(["tab", "close"]));
-
-function render(children) {
-  const page = renderToStaticMarkup(
-    element(
-      "html",
-      null,
-      element(
-        "head",
-        null,
-        element(
-          "style",
-          null,
-          "@layer theme, base, components, utilities; @layer utilities { .hidden {display:none} }"
-        )
-      ),
-      element("body", null, children)
-    )
-  );
-
-  evaluate(
-    `document.open();document.write(${JSON.stringify(page)});document.close();true`
-  );
-}
-
-function checkInlineLoaders() {
-  render(
-    Object.entries(SPINNERS).map(([name, Spinner]) =>
-      element(
-        "p",
-        { key: name, id: name },
-        element(Spinner, { size: 24, playState: "paused" }),
-        element(Spinner, { className: "hidden" })
-      )
-    )
-  );
-  return evaluate(`Array.from(document.querySelectorAll("p")).filter(p => {
-    const [visible, hidden] = p.children;
-    if (!visible || !hidden) return true;
-    const rect = visible.getBoundingClientRect();
-    const animations = visible.getAnimations({subtree:true});
-    return rect.width !== 24 || rect.height !== 24 ||
-      !animations.length || animations.some(a => a.playState !== "paused") ||
-      hidden.getClientRects().length || hidden.getAnimations({subtree:true}).length;
-  }).map(p => p.id)`);
-}
-
-const failures = checkInlineLoaders();
+import "./browser/grids.mjs";
+import "./browser/pixels.mjs";
+import {
+  measure,
+  measureBlocks,
+  opacityFrames,
+  reducedMotion,
+} from "./browser/fixture.mjs";
 
 test("all loaders stay inline in a paragraph and respect layered utilities", () => {
+  const failures = measure(() =>
+    Array.from(document.querySelectorAll("p"))
+      .filter((p) => {
+        const [visible, hidden] = p.children;
+        if (!visible || !hidden) {
+          return true;
+        }
+        const rect = visible.getBoundingClientRect();
+        const animations = visible.getAnimations({ subtree: true });
+        return (
+          rect.width !== 24 ||
+          rect.height !== 24 ||
+          !animations.length ||
+          animations.some((a) => a.playState !== "paused") ||
+          hidden.getClientRects().length ||
+          hidden.getAnimations({ subtree: true }).length
+        );
+      })
+      .map((p) => p.id)
+  );
   assert.deepEqual(failures, []);
 });
 
-const frameCounts = Object.fromEntries(
-  Object.entries(masks).map(([name, mask]) => [name, mask.count])
-);
-const misplacedFrames =
-  evaluate(`Object.entries(${JSON.stringify(frameCounts)}).flatMap(([name, count]) => {
-  const spinner = document.getElementById(name).firstElementChild;
-  const [animation] = spinner.getAnimations({subtree: true});
-  const { duration } = animation.effect.getTiming();
-  const sprite = animation.effect.target;
-  const style = getComputedStyle(sprite);
-  const failures = [];
-  for (let frame = 0; frame < count; frame++) {
-    animation.currentTime = duration * (frame + 0.5) / count;
-    const y = parseFloat(style.maskPosition.split(" ")[1]);
-    const height = parseFloat(style.maskSize.split(" ")[1]) / 100;
-    const actual = y * (height - 1) / 100;
-    if (!(Math.abs(actual - frame) < 0.001)) failures.push({ name, frame, actual });
-  }
-  return failures;
-})`);
-test("each pixel spinner advances exactly one mask frame per step", () => {
-  assert.deepEqual(misplacedFrames, []);
+test("fading trails reach peak brightness on each beat", () => {
+  const latePeaks = measure(() =>
+    Array.from(document.querySelectorAll("p")).flatMap((p) => {
+      const animations = p.firstElementChild.getAnimations({ subtree: true });
+      if (!animations[0]?.animationName.endsWith("-fade")) {
+        return [];
+      }
+      return animations.flatMap((a) => {
+        const cell = a.effect.target;
+        const step = Number(cell.style.getPropertyValue("--ld-step"));
+        a.currentTime =
+          (a.effect.getTiming().duration * step) / animations.length;
+        return Number(getComputedStyle(cell).opacity) > 0.999
+          ? []
+          : [{ name: p.id, step }];
+      });
+    })
+  );
+  assert.deepEqual(latePeaks, []);
 });
 
-browser(["set", "media", "light", "reduced-motion"]);
-const reduced = evaluate(`({
-  total: document.querySelectorAll("p > span:not(.hidden)").length,
-  animations: document.getAnimations().length
-})`);
+if (process.env.AGENT_BROWSER_ARGS?.includes("--force-high-contrast")) {
+  test("Chrome applied the requested high-contrast palette", () => {
+    assert.ok(measure(() => matchMedia("(forced-colors: active)").matches));
+  });
+}
+
+test("Steps spends the same time filling and clearing the row", () => {
+  const steps = opacityFrames("steps", 16);
+  const dim = Math.min(...steps[0]);
+  const counts = steps.map(
+    (frame) => frame.filter((level) => level > dim).length
+  );
+  assert.deepEqual(
+    counts,
+    [1, 2, 3, 4, 3, 2, 1, 0].flatMap((n) => [n, n])
+  );
+});
+
+test("Bouncing dots peak a third of a full bounce apart", () => {
+  const bounces = measure((spinner) => {
+    const { animations: dots } = spinner("bouncing-dots");
+    const { duration } = dots[0].effect.getTiming();
+    return dots.map((dot, i) => {
+      dot.currentTime = duration * (1 + (2 * i) / dots.length);
+      return dot.effect.target.getBoundingClientRect().top;
+    });
+  });
+  assert.ok(Math.max(...bounces) - Math.min(...bounces) < 0.01);
+});
+
+test("Snake closes its loop at the same position with both stroke caps", () => {
+  const snakeSeams = measure(() => {
+    const dash = document.querySelector("#snake .ld2-snake-dash");
+    const [stretch] = dash.getAnimations();
+    const { duration } = stretch.effect.getTiming();
+    const points = Array.from({ length: 100 }, (_, i) =>
+      dash.getPointAtLength((dash.getTotalLength() * (i + 0.5)) / 100)
+    );
+    const stroke = (phase) => {
+      stretch.currentTime = duration * phase;
+      return points.map((point) => dash.isPointInStroke(point));
+    };
+    return ["round", "butt"].filter((cap) => {
+      dash.style.strokeLinecap = cap;
+      const start = stroke(0);
+      return (
+        !start.includes(true) || start.join(",") !== stroke(0.99999).join(",")
+      );
+    });
+  });
+  assert.deepEqual(snakeSeams, []);
+});
+
 test("reduced motion stops all loaders", () => {
+  const reduced = reducedMotion(() => ({
+    total: document.querySelectorAll("p > span:not(.hidden)").length,
+    animations: document.getAnimations().length,
+  }));
   assert.equal(reduced.total, Object.keys(SPINNERS).length);
   assert.equal(reduced.animations, 0);
 });
 
-browser(["set", "media", "light"]);
 for (const legacyFirst of [true, false]) {
-  const legacy = element(
-    "style",
-    { href: "ld-blocks", precedence: "loading-dev", key: "old" },
-    ".ld-blocks { display:grid; width:24px; height:24px } .ld-blocks-cell { height: 24px }"
-  );
-  const current = element(SPINNERS.blocks, { key: "new", size: 24 });
-  const original = element(
-    "div",
-    { key: "original", className: "ld-blocks" },
-    element("div", { className: "ld-blocks-cell" })
-  );
-  render(
-    legacyFirst ? [legacy, original, current] : [current, legacy, original]
-  );
-  const originalHeight = evaluate(
-    'document.querySelector(".ld-blocks-cell").offsetHeight'
-  );
-  const heights = evaluate(
-    `Array.from(document.querySelectorAll("body > span > span > span"), cell => cell.offsetHeight)`
-  );
   test(`Blocks coexists with the original stylesheet loaded ${legacyFirst ? "first" : "last"}`, () => {
+    const { originalHeight, heights } = measureBlocks(legacyFirst);
     assert.equal(originalHeight, 24);
     assert.equal(heights.length, 9);
     assert.ok(heights.every((height) => height > 0 && height < 8));

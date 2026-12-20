@@ -180,7 +180,89 @@ const DOTS = [
   }),
 ];
 
-const GRIDS = [
+const GRID = [
+  entry({
+    description:
+      "A bright square circling an empty center with a fading trail.",
+    isNew: true,
+    name: "Circuit",
+    slug: "circuit",
+    speed: { max: 2400, min: 300 },
+  }),
+  entry({
+    description: "An inner and outer trail circling in opposite directions.",
+    isNew: true,
+    name: "Counterturn",
+    slug: "counterturn",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description: "Two highlights chasing each other around a diamond.",
+    isNew: true,
+    name: "Diamond",
+    slug: "diamond",
+    speed: { max: 2000, min: 200 },
+  }),
+  entry({
+    description: "Staggered trails falling down five columns.",
+    isNew: true,
+    name: "Drizzle",
+    slug: "drizzle",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "A light spreading from the center through two square rings.",
+    isNew: true,
+    name: "Echo",
+    slug: "echo",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "Four rays spreading into a plus sign, then an X.",
+    isNew: true,
+    name: "Flare",
+    slug: "flare",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description: "Alternating rows of light passing in opposite directions.",
+    isNew: true,
+    name: "Loom",
+    slug: "loom",
+    speed: { max: 2400, min: 300 },
+  }),
+  entry({
+    description:
+      "Five columns of squares rising and falling to different heights.",
+    isNew: true,
+    name: "Meter",
+    slug: "meter",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description: "A chevron of light sweeping across five columns.",
+    isNew: true,
+    name: "Ribbon",
+    slug: "ribbon",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "A short trail weaving back and forth through four rows.",
+    isNew: true,
+    name: "Slalom",
+    slug: "slalom",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "A beam of light sweeping around a fixed center.",
+    isNew: true,
+    name: "Sweep",
+    slug: "sweep",
+    speed: { max: 3000, min: 400 },
+  }),
+];
+
+const PIXELS = [
   entry({
     description: "A beam sweeping clockwise across a five-by-five grid.",
     isNew: true,
@@ -195,38 +277,6 @@ const GRIDS = [
     slug: "bloom",
     speed: { max: 4600, min: 600 },
   }),
-  entry({
-    description: "Two mirrored trails crossing at the center of a grid.",
-    isNew: true,
-    name: "Knot",
-    slug: "knot",
-    speed: { max: 5400, min: 700 },
-  }),
-  entry({
-    description:
-      "Four groups of three blocks stepping around their corners in sync.",
-    isNew: true,
-    name: "Lockstep",
-    slug: "lockstep",
-    speed: { max: 5200, min: 600 },
-  }),
-  entry({
-    description: "Two curved blades spinning around a fixed center pixel.",
-    isNew: true,
-    name: "Pinwheel",
-    slug: "pinwheel",
-    speed: { max: 4800, min: 600 },
-  }),
-  entry({
-    description: "A diamond-shaped wave spreading from the center of a grid.",
-    isNew: true,
-    name: "Tide",
-    slug: "tide",
-    speed: { max: 3500, min: 400 },
-  }),
-];
-
-const PIXELS = [
   entry({
     description:
       "Four pixel symbols switching in place on a five-by-five grid.",
@@ -251,6 +301,13 @@ const PIXELS = [
     speed: { max: 6400, min: 800 },
   }),
   entry({
+    description: "Two mirrored trails crossing at the center of a grid.",
+    isNew: true,
+    name: "Knot",
+    slug: "knot",
+    speed: { max: 5400, min: 700 },
+  }),
+  entry({
     description: "Parallel bands bending as they turn inside a disc.",
     isNew: true,
     name: "Lenticular",
@@ -265,16 +322,25 @@ const PIXELS = [
     speed: { max: 5900, min: 700 },
   }),
   entry({
-    description: "The loading.dev mark, its brightest block circling the ring.",
-    name: "Loading",
-    slug: "loading",
-    speed: { max: 2400, min: 300 },
+    description:
+      "Four groups of three blocks stepping around their corners in sync.",
+    isNew: true,
+    name: "Lockstep",
+    slug: "lockstep",
+    speed: { max: 5200, min: 600 },
   }),
   entry({
     description: "A dithered gradient turning inside a diamond.",
     isNew: true,
     name: "Offset",
     slug: "offset",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "Two curved blades spinning around a fixed center pixel.",
+    isNew: true,
+    name: "Pinwheel",
+    slug: "pinwheel",
     speed: { max: 4800, min: 600 },
   }),
   entry({
@@ -290,6 +356,13 @@ const PIXELS = [
     name: "Stencil",
     slug: "stencil",
     speed: { max: 4300, min: 500 },
+  }),
+  entry({
+    description: "A diamond-shaped wave spreading from the center of a grid.",
+    isNew: true,
+    name: "Tide",
+    slug: "tide",
+    speed: { max: 3500, min: 400 },
   }),
   entry({
     description: "A dithered shadow passing over a disc.",
@@ -339,6 +412,12 @@ const RADIAL = [
     name: "Compass",
     slug: "compass",
     speed: { max: 1500, min: 200 },
+  }),
+  entry({
+    description: "The loading.dev mark, its brightest block circling the ring.",
+    name: "Loading",
+    slug: "loading",
+    speed: { max: 2400, min: 300 },
   }),
   entry({
     description: "A ring rippling outward from a dot.",
@@ -482,7 +561,7 @@ const SHAPES = [
 export const SPINNER_GROUPS = [
   { items: RINGS, label: "Rings & Arcs" },
   { items: DOTS, label: "Dots" },
-  { items: GRIDS, label: "Grids" },
+  { items: GRID, label: "Grid" },
   { items: PIXELS, label: "Pixels" },
   { items: RADIAL, label: "Radial" },
   { items: SHAPES, label: "Shapes" },

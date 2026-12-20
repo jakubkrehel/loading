@@ -39,25 +39,21 @@ export const bloom = matrix(
     const radius = 2.15 + petals * 0.93;
     return Math.exp(-(((r - radius) / 0.98) ** 2));
   },
-  0.055,
+  0,
   7
 );
 
-export const cipher = matrix(
-  4,
-  (x, y, t) => {
-    const u = Math.abs(x);
-    const v = Math.abs(y);
-    const marks = [
-      u === v || u + v === 3,
-      u + v === 2 || u + v === 0,
-      u === 0 || v === 0 || u + v === 4,
-      (u === 2 && v !== 0) || (v === 2 && u !== 0),
-    ];
-    return Number(marks[Math.floor(4 * t)]);
-  },
-  0.065
-);
+export const cipher = matrix(4, (x, y, t) => {
+  const u = Math.abs(x);
+  const v = Math.abs(y);
+  const marks = [
+    u === v || u + v === 3,
+    u + v === 2 || u + v === 0,
+    u === 0 || v === 0 || u + v === 4,
+    (u === 2 && v !== 0) || (v === 2 && u !== 0),
+  ];
+  return Number(marks[Math.floor(4 * t)]);
+});
 
 export const glyph = pixels(48, (x, y, t) => {
   const col = Math.round(x / GLYPH_PITCH);
@@ -80,26 +76,22 @@ export const glyph = pixels(48, (x, y, t) => {
   );
 });
 
-export const hourglass = matrix(
-  12,
-  (x, y, t) => {
-    const u = Math.abs(x);
-    const v = Math.abs(y);
-    if (u > v) {
-      return 0;
-    }
-    const time = 2 * wrap(t);
-    const row = time < 1 ? y : -y;
-    const flow = wrap(time);
-    if (row === 0) {
-      return 0.25 + 0.75 * wave(2 * time);
-    }
-    const order = v === 1 ? 0.15 * u : 0.32 + 0.15 * u;
-    const pour = ease((flow - order) / 0.36);
-    return row < 0 ? 1 - pour : pour;
-  },
-  0.07
-);
+export const hourglass = matrix(12, (x, y, t) => {
+  const u = Math.abs(x);
+  const v = Math.abs(y);
+  if (u > v) {
+    return null;
+  }
+  const time = 2 * wrap(t);
+  const row = time < 1 ? y : -y;
+  const flow = wrap(time);
+  if (row === 0) {
+    return 0.25 + 0.75 * wave(2 * time);
+  }
+  const order = v === 1 ? 0.15 * u : 0.32 + 0.15 * u;
+  const pour = ease((flow - order) / 0.36);
+  return row < 0 ? 1 - pour : pour;
+});
 
 export const knot = matrix(16, (x, y, t) => {
   const dx = Math.abs(x) - Math.abs(1.84 * cos(t));
@@ -185,7 +177,7 @@ export const stencil = pixels(48, (x, y, t) => {
 });
 
 export const tide = matrix(8, (x, y, t) =>
-  trail(t + 0.25 - (Math.abs(x) + Math.abs(y)) / 4.5, 0.23, 0.5)
+  trail(t - (Math.abs(x) + Math.abs(y)) / 8, 1 / 8, 3 / 8)
 );
 
 export const umbra = pixels(36, (x, y, t, b) => {
@@ -194,14 +186,15 @@ export const umbra = pixels(36, (x, y, t, b) => {
   return r < 10.1 ? Number((shade - 2) / 10 > b) : 0;
 });
 
-export const vault = pixels(35, (x, y, t) => {
+export const vault = pixels(24, (x, y, t) => {
   const row = Math.abs(y);
   const distance = Math.max(row, (Math.sqrt(3) * Math.abs(x) + row) / 2);
   const ring = Math.min(VAULT.ringCount, Math.round(distance / VAULT.spacing));
   if (Math.abs(distance - ring * VAULT.spacing) >= 0.5) {
     return 0;
   }
-  return 0.17 + 0.83 * trail(t - ring / 5, 0.2, 0.48);
+  const phase = ring / (VAULT.ringCount + 1);
+  return 0.17 + 0.83 * trail(t - phase, 0.25, 0.5);
 });
 
 export const vortex = pixels(40, (x, y, t, b) => {

@@ -14,16 +14,22 @@ export { type Cap, type CapProps, DEFAULT_CAP } from "./cap";
 export { Cascade, type CascadeProps } from "./cascade";
 export { Chevrons } from "./chevrons";
 export { Cipher } from "./cipher";
+export { Circuit } from "./circuit";
 export { CircularDots } from "./circular-dots";
 export { Classic } from "./classic";
 export { ClassicV2 } from "./classic-v2";
 export { Clock, type ClockProps } from "./clock";
 export { Comet, type CometProps } from "./comet";
 export { Compass } from "./compass";
+export { Counterturn } from "./counterturn";
+export { Diamond } from "./diamond";
+export { Drizzle } from "./drizzle";
 export { Dual, type DualProps } from "./dual";
 export { DEFAULT_EASING, type Easing, type EasingProps } from "./easing";
+export { Echo } from "./echo";
 export { Eclipse } from "./eclipse";
 export { Fill } from "./fill";
+export { Flare } from "./flare";
 export { Flip } from "./flip";
 export { Gather } from "./gather";
 export { Glyph } from "./glyph";
@@ -38,7 +44,9 @@ export { LinearDots } from "./linear-dots";
 export { Lissajous } from "./lissajous";
 export { Loading } from "./loading";
 export { Lockstep } from "./lockstep";
+export { Loom } from "./loom";
 export { Loop, type LoopProps } from "./loop";
+export { Meter } from "./meter";
 export { Morph } from "./morph";
 export {
   DURATION_VAR,
@@ -53,6 +61,7 @@ export { Pinwheel } from "./pinwheel";
 export { Portal } from "./portal";
 export { Pulse } from "./pulse";
 export { Radar, type RadarProps } from "./radar";
+export { Ribbon } from "./ribbon";
 export { Ring, type RingProps } from "./ring";
 export {
   DEFAULT_RIPPLE_DIRECTION,
@@ -61,6 +70,7 @@ export {
   type RippleProps,
 } from "./ripple";
 export { Scan } from "./scan";
+export { Slalom } from "./slalom";
 export { Slide } from "./slide";
 export { Snake, type SnakeProps } from "./snake";
 export { SPINNERS } from "./spinners";
@@ -72,6 +82,7 @@ export {
   type StepsProps,
   type StepsRows,
 } from "./steps";
+export { Sweep } from "./sweep";
 export { Swirl } from "./swirl";
 export { Tide } from "./tide";
 export { Trace, type TraceProps } from "./trace";

@@ -19,12 +19,13 @@ import {
   SLIDE,
   SPLIT,
   SQUARE,
+  squareGrid,
   VAULT,
 } from "loading-dev/geometry";
 import type { ReactNode } from "react";
 import type { SpinnerOptions } from "@/lib/catalog";
 
-export const CARD_PREVIEW_SIZE = 48;
+export const CARD_PREVIEW_SIZE = 40;
 const CARD_PREVIEW_RADIUS = CARD_PREVIEW_SIZE / 2;
 const CARD_GRID_STEP = 8;
 const CARD_GRID_RADIUS = 168;
@@ -217,6 +218,14 @@ function matrixGuide(count: 5 | 7) {
   return lattice(count, (24 * pitch) / side);
 }
 
+function squareGuide(count: number) {
+  const { pitch, side } = squareGrid(count);
+  return ({ size }: GuideProps) =>
+    lattice(count, (24 * Math.round((size * pitch) / side)) / size);
+}
+
+const fourSquares = squareGuide(4);
+const fiveSquares = squareGuide(5);
 const five = matrixGuide(5);
 const blockSize = (24 * (1 - (BLOCKS.side - 1) * BLOCKS.gap)) / BLOCKS.side;
 const blockCenters = Array.from(
@@ -291,6 +300,7 @@ const guides: Record<
     />
   )),
   cipher: five,
+  circuit: fourSquares,
   "circular-dots": orbit(9.75),
   classic: (
     <>
@@ -312,12 +322,16 @@ const guides: Record<
       {orbit(12)}
     </>
   ),
+  counterturn: fourSquares,
+  diamond: fiveSquares,
+  drizzle: fiveSquares,
   dual: (
     <>
       {orbit(ARC.radius)}
       {orbit(DUAL_INNER_RADIUS)}
     </>
   ),
+  echo: fiveSquares,
   eclipse: (
     <>
       <circle cx="-7.2" r="4.8" />
@@ -331,6 +345,7 @@ const guides: Record<
       <circle r="11.5" />
     </>
   ),
+  flare: fiveSquares,
   flip: (
     <>
       {square(SQUARE.flipRadius)}
@@ -370,6 +385,7 @@ const guides: Record<
   ),
   loading: radial(4, <path d="M0 -9.6L6.4 -6.4 9.6 0" />),
   lockstep: lattice(4, (24 * LOCKSTEP_PITCH) / PIXEL_SIDE),
+  loom: fourSquares,
   loop: (
     <>
       <path d={LOOP_PATH} transform="translate(-12 -12)" />
@@ -382,6 +398,7 @@ const guides: Record<
       )}
     </>
   ),
+  meter: fiveSquares,
   morph: (
     <>
       {square(SQUARE.morphRadius)}
@@ -405,9 +422,11 @@ const guides: Record<
     </>
   ),
   radar: face,
+  ribbon: fiveSquares,
   ring: arc,
   ripple: [4, 8, 12].map(orbit),
   scan: <path d="M-4.5 -5.5v11h9v-11Z" />,
+  slalom: fourSquares,
   slide: radial(
     4,
     <>
@@ -438,6 +457,7 @@ const guides: Record<
     ) : (
       stepRow
     ),
+  sweep: fiveSquares,
   swirl: radial(4, <path d="M-8.25 -8.25h16.5" />),
   tide: five,
   trace: radial(

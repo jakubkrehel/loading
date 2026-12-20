@@ -9,15 +9,21 @@ import { Braid } from "./braid";
 import { Cascade } from "./cascade";
 import { Chevrons } from "./chevrons";
 import { Cipher } from "./cipher";
+import { Circuit } from "./circuit";
 import { CircularDots } from "./circular-dots";
 import { Classic } from "./classic";
 import { ClassicV2 } from "./classic-v2";
 import { Clock } from "./clock";
 import { Comet } from "./comet";
 import { Compass } from "./compass";
+import { Counterturn } from "./counterturn";
+import { Diamond } from "./diamond";
+import { Drizzle } from "./drizzle";
 import { Dual } from "./dual";
+import { Echo } from "./echo";
 import { Eclipse } from "./eclipse";
 import { Fill } from "./fill";
+import { Flare } from "./flare";
 import { Flip } from "./flip";
 import { Gather } from "./gather";
 import { Glyph } from "./glyph";
@@ -32,7 +38,9 @@ import { LinearDots } from "./linear-dots";
 import { Lissajous } from "./lissajous";
 import { Loading } from "./loading";
 import { Lockstep } from "./lockstep";
+import { Loom } from "./loom";
 import { Loop } from "./loop";
+import { Meter } from "./meter";
 import { Morph } from "./morph";
 import type { SpinnerName } from "./motion";
 import { Offset } from "./offset";
@@ -42,14 +50,17 @@ import { Pinwheel } from "./pinwheel";
 import { Portal } from "./portal";
 import { Pulse } from "./pulse";
 import { Radar } from "./radar";
+import { Ribbon } from "./ribbon";
 import { Ring } from "./ring";
 import { Ripple } from "./ripple";
 import { Scan } from "./scan";
+import { Slalom } from "./slalom";
 import { Slide } from "./slide";
 import { Snake } from "./snake";
 import { Split } from "./split";
 import { Stencil } from "./stencil";
 import { Steps } from "./steps";
+import { Sweep } from "./sweep";
 import { Swirl } from "./swirl";
 import { Tide } from "./tide";
 import { Trace } from "./trace";
@@ -70,15 +81,21 @@ export const SPINNERS = {
   cascade: Cascade,
   chevrons: Chevrons,
   cipher: Cipher,
+  circuit: Circuit,
   "circular-dots": CircularDots,
   classic: Classic,
   "classic-v2": ClassicV2,
   clock: Clock,
   comet: Comet,
   compass: Compass,
+  counterturn: Counterturn,
+  diamond: Diamond,
+  drizzle: Drizzle,
   dual: Dual,
+  echo: Echo,
   eclipse: Eclipse,
   fill: Fill,
+  flare: Flare,
   flip: Flip,
   gather: Gather,
   glyph: Glyph,
@@ -93,7 +110,9 @@ export const SPINNERS = {
   lissajous: Lissajous,
   loading: Loading,
   lockstep: Lockstep,
+  loom: Loom,
   loop: Loop,
+  meter: Meter,
   morph: Morph,
   offset: Offset,
   orbit: Orbit,
@@ -102,14 +121,17 @@ export const SPINNERS = {
   portal: Portal,
   pulse: Pulse,
   radar: Radar,
+  ribbon: Ribbon,
   ring: Ring,
   ripple: Ripple,
   scan: Scan,
+  slalom: Slalom,
   slide: Slide,
   snake: Snake,
   split: Split,
   stencil: Stencil,
   steps: Steps,
+  sweep: Sweep,
   swirl: Swirl,
   tide: Tide,
   trace: Trace,

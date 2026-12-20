@@ -21,15 +21,21 @@ export const SPINNER_MOTION = {
   cascade: 1500,
   chevrons: 1000,
   cipher: 3000,
+  circuit: 1200,
   "circular-dots": 800,
   classic: 1200,
   "classic-v2": 800,
   clock: 1200,
   comet: 700,
   compass: 500,
+  counterturn: 2000,
+  diamond: 1000,
+  drizzle: 1500,
   dual: 1000,
+  echo: 1500,
   eclipse: 1200,
   fill: 1600,
+  flare: 2000,
   flip: 1200,
   gather: 1600,
   glyph: 3200,
@@ -44,7 +50,9 @@ export const SPINNER_MOTION = {
   lissajous: 2950,
   loading: 1000,
   lockstep: 2600,
+  loom: 1200,
   loop: 1600,
+  meter: 2000,
   morph: 1200,
   offset: 2400,
   orbit: 750,
@@ -53,14 +61,17 @@ export const SPINNER_MOTION = {
   portal: 2300,
   pulse: 1200,
   radar: 1500,
+  ribbon: 1500,
   ring: 800,
   ripple: 1200,
   scan: 1800,
+  slalom: 2400,
   slide: 2400,
   snake: 1400,
   split: 1400,
   stencil: 2150,
   steps: 1600,
+  sweep: 1500,
   swirl: 1200,
   tide: 1750,
   trace: 1200,
@@ -78,6 +89,12 @@ export function duration(name: SpinnerName): string {
 
 export function stagger(name: SpinnerName, count: number): string {
   return `calc(${duration(name)} * (var(${STEP_VAR}) - ${count}) / ${count})`;
+}
+
+const BEAT_ROUNDING_TOLERANCE = "0.01ms";
+
+export function beatDelay(delay = "0ms") {
+  return `calc(${delay} - ${BEAT_ROUNDING_TOLERANCE})`;
 }
 
 export const PLAY_STATE = `var(${PLAY_STATE_VAR}, running)`;
