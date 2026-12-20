@@ -217,11 +217,11 @@ const gridWeights = evaluate(`[40, 48].map(size =>
     return { width, pitch: width + parseFloat(getComputedStyle(grid).columnGap) };
   })
 )`);
-test("Diamond and Meter balance cell weight without moving the grid", () => {
+test("Meter uses the standard grid squares and Diamond keeps the same spacing between centers", () => {
   for (const [diamond, drizzle, meter] of gridWeights) {
-    assert.ok(diamond.width > drizzle.width && drizzle.width > meter.width);
+    assert.deepEqual(meter, drizzle);
+    assert.ok(diamond.width > drizzle.width);
     assert.equal(diamond.pitch, drizzle.pitch);
-    assert.equal(meter.pitch, drizzle.pitch);
   }
 });
 
