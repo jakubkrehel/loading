@@ -5,6 +5,7 @@ export function squareGridCss(name: SpinnerName, count: number) {
   const { pitch, side, tile } = squareGrid(count);
   const spacing = `calc(${SIZE} * ${pitch} / ${side})`;
   const width = `calc(var(--ld-pitch) * ${tile} / ${pitch})`;
+  const remaining = `calc(var(--ld-grid-size) - var(--ld-pitch) * ${count - 1})`;
   const tracks = `repeat(${count}, var(--ld-tile))`;
   return `
 .ld2-${name}-drawing {
@@ -17,13 +18,21 @@ export function squareGridCss(name: SpinnerName, count: number) {
   gap: calc(var(--ld-pitch) - var(--ld-tile));
 }
 @supports (width: round(nearest, 1px, 1px)) {
+  .ld2-${name} {
+    --ld-grid-size: ${SIZE};
+  }
   .ld2-${name}-drawing {
-    --ld-pitch: round(nearest, ${spacing}, 1px);
-    --ld-tile: round(nearest, ${width}, 1px);
+    --ld-grid-unit: min(1px, calc(${SIZE} / ${count * 2 - 1}));
+    --ld-pitch: round(nearest, ${spacing}, var(--ld-grid-unit));
+    --ld-tile: min(
+      round(nearest, ${width}, var(--ld-grid-unit)),
+      round(down, ${remaining}, var(--ld-grid-unit))
+    );
   }
 }
 .ld2-${name}-drawing > * {
   background: currentColor;
+  forced-color-adjust: preserve-parent-color;
 }
 `;
 }
