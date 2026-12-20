@@ -1,5 +1,5 @@
 import { SpinnerFrame, step } from "./frame";
-import { animation, stepDelay } from "./motion";
+import { animation, beatDelay, stagger } from "./motion";
 import { squareGridCss } from "./squares";
 import type { SpinnerProps } from "./types";
 
@@ -12,7 +12,7 @@ const css =
 .ld2-meter-level-${start} {
   opacity: ${(50 - start) / 50};
   ${animation("meter", `ld2-meter-rise-${start}`, "step-end")}
-  animation-delay: ${stepDelay("meter", COLUMN_BEATS.length)};
+  animation-delay: ${beatDelay(stagger("meter", COLUMN_BEATS.length))};
 }
 
 @keyframes ld2-meter-rise-${start} {

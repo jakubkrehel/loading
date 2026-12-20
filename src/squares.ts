@@ -1,16 +1,21 @@
 import { squareGrid } from "./geometry";
 import {
   animation,
+  beatDelay,
   SIZE,
   type SpinnerName,
   STEP_VAR,
-  stepDelay,
+  stagger,
 } from "./motion";
 
-export function squareGridCss(name: SpinnerName, count: number) {
+export function squareGridCss(
+  name: SpinnerName,
+  count: number,
+  tileWidth?: number
+) {
   const { pitch, side, tile } = squareGrid(count);
   const spacing = `calc(${SIZE} * ${pitch} / ${side})`;
-  const width = `calc(var(--ld-pitch) * ${name === "diamond" ? 11 : tile} / ${pitch})`;
+  const width = `calc(var(--ld-pitch) * ${tileWidth ?? tile} / ${pitch})`;
   const remaining = `calc(var(--ld-grid-size) - var(--ld-pitch) * ${count - 1})`;
   const tracks = `repeat(${count}, var(--ld-tile))`;
   return `
@@ -44,44 +49,25 @@ export function squareGridCss(name: SpinnerName, count: number) {
 }
 
 type SquareBeat = number | "fixed" | null;
-type SquareRows = readonly (readonly SquareBeat[])[];
 
-interface Trail {
+export interface SquareArtwork {
+  beats: number;
   clearBeforeRepeat?: boolean;
   dim: number;
   length: number;
+  rows: readonly (readonly SquareBeat[])[];
+  tile?: number;
 }
 
 export function squarePattern(
   name: SpinnerName,
-  rows: SquareRows,
-  { clearBeforeRepeat = false, dim, length }: Trail
+  { beats, clearBeforeRepeat, dim, length, rows, tile }: SquareArtwork
 ) {
-  if (rows.some((row) => row.length !== rows.length)) {
-    throw new RangeError(`${name} needs a square grid`);
-  }
-  const phases = new Set(
-    rows.flat().filter((beat) => typeof beat === "number")
-  );
-  const beats = phases.size;
-  if (beats < 2) {
-    throw new RangeError(`${name} needs at least two beats`);
-  }
-  for (let i = 0; i < beats; i++) {
-    if (!phases.has(i)) {
-      throw new RangeError(`${name} is missing beat ${i}`);
-    }
-  }
-
-  if (!Number.isInteger(length) || length < 1 || length >= beats) {
-    throw new RangeError(`${name} needs a trail of 1 to ${beats - 1} beats`);
-  }
-
   const cycleBeats = clearBeforeRepeat ? beats + length : beats;
-  const css = `${squareGridCss(name, rows.length)}
+  const css = `${squareGridCss(name, rows.length, tile)}
 .ld2-${name}-cell {
   ${animation(name, `ld2-${name}-pulse`, `steps(${length})`)}
-  animation-delay: ${stepDelay(name, cycleBeats)};
+  animation-delay: ${beatDelay(stagger(name, cycleBeats))};
 }
 
 @keyframes ld2-${name}-pulse {

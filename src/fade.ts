@@ -1,4 +1,4 @@
-import { animation, type SpinnerName, stepDelay } from "./motion";
+import { animation, beatDelay, type SpinnerName, stagger } from "./motion";
 
 export function fadeCss(
   name: SpinnerName,
@@ -9,7 +9,7 @@ export function fadeCss(
   return `
 .ld2-${name}-${element} {
   ${animation(name, `ld2-${name}-fade`, "linear")}
-  animation-delay: ${stepDelay(name, count)};
+  animation-delay: ${beatDelay(stagger(name, count))};
 }
 
 @keyframes ld2-${name}-fade {

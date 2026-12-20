@@ -1,27 +1,25 @@
 import { expect, test } from "vitest";
-import { squarePattern } from "../src/squares";
+import * as patterns from "../artwork/squares";
+import { squareGrid } from "../src/geometry";
 
-const trail = { dim: 0.1, length: 1 };
-
-test("square patterns reject rows that do not fit the grid", () => {
-  const rows = [[0, 1], [1]];
-  expect(() => squarePattern("drizzle", rows, trail)).toThrow("square grid");
-});
-
-test("a missing beat cannot leave a frame without a highlight", () => {
-  const rows = [
-    [0, 1],
-    [3, 0],
-  ];
-  expect(() => squarePattern("drizzle", rows, trail)).toThrow("missing beat 2");
-});
-
-test("a trail must finish before the pattern repeats", () => {
-  const rows = [
-    [0, 1],
-    [1, 0],
-  ];
-  expect(() => squarePattern("drizzle", rows, { ...trail, length: 2 })).toThrow(
-    "trail"
-  );
-});
+test.each(Object.entries(patterns))(
+  "%s has a complete square animation",
+  (_name, pattern) => {
+    const { beats, dim, length, rows, tile } = pattern;
+    const grid = squareGrid(rows.length);
+    for (const row of rows) {
+      expect(row).toHaveLength(rows.length);
+    }
+    expect(tile ?? grid.tile).toBeGreaterThan(0);
+    expect(tile ?? grid.tile).toBeLessThan(grid.pitch);
+    const phases = rows.flat().filter((beat) => typeof beat === "number");
+    expect(new Set(phases)).toEqual(
+      new Set(Array.from({ length: beats }, (_, i) => i))
+    );
+    expect(Number.isInteger(length)).toBe(true);
+    expect(length).toBeGreaterThanOrEqual(1);
+    expect(length).toBeLessThan(beats);
+    expect(dim).toBeGreaterThanOrEqual(0);
+    expect(dim).toBeLessThan(1);
+  }
+);

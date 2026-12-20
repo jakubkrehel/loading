@@ -91,10 +91,10 @@ export function stagger(name: SpinnerName, count: number): string {
   return `calc(${duration(name)} * (var(${STEP_VAR}) - ${count}) / ${count})`;
 }
 
-export const STEP_BOUNDARY_EPSILON = "0.01ms";
+const BEAT_ROUNDING_TOLERANCE = "0.01ms";
 
-export function stepDelay(name: SpinnerName, count: number) {
-  return `calc(${stagger(name, count)} - ${STEP_BOUNDARY_EPSILON})`;
+export function beatDelay(delay = "0ms") {
+  return `calc(${delay} - ${BEAT_ROUNDING_TOLERANCE})`;
 }
 
 export const PLAY_STATE = `var(${PLAY_STATE_VAR}, running)`;

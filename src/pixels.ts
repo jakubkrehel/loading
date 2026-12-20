@@ -1,10 +1,5 @@
 import type { matrixGrid } from "./geometry";
-import {
-  animation,
-  SIZE,
-  type SpinnerName,
-  STEP_BOUNDARY_EPSILON,
-} from "./motion";
+import { animation, beatDelay, SIZE, type SpinnerName } from "./motion";
 
 type MatrixGrid = ReturnType<typeof matrixGrid>;
 
@@ -21,10 +16,14 @@ function matrixTexture({ cells, pitch, side }: MatrixGrid) {
     const start = `var(--ld-pad) + ${i} * var(--ld-track)`;
     return `transparent calc(${start}), black 0 calc(${start} + var(--ld-dot)), transparent 0`;
   });
-  return `--ld-block: max(1px, round(nearest, ${SIZE} * ${pitch} / ${side}, var(--ld-unit)));
+  return `--ld-block: clamp(
+      var(--ld-unit),
+      round(nearest, ${SIZE} * ${pitch} / ${side}, var(--ld-unit)),
+      round(down, (var(--ld-limit) + var(--ld-unit)) / ${cells}, var(--ld-unit))
+    );
     --ld-edge: calc(var(--ld-block) * ${cells});
     --ld-pixel: round(nearest, var(--ld-block) / ${pitch}, var(--ld-unit));
-    --ld-compact: calc((var(--ld-block) - max(var(--ld-unit), var(--ld-pixel))) / ${dots});
+    --ld-compact: calc((var(--ld-block) - var(--ld-pixel)) / ${dots});
     --ld-texture: calc(3 * var(--ld-unit));
     --ld-track: calc(
       min(var(--ld-compact), var(--ld-texture)) +
@@ -90,7 +89,7 @@ export function pixelCss(
   image-rendering: pixelated;
   mask: url("data:image/png;base64,${data}") 0 0 / var(--ld-frame) calc(var(--ld-frame) * ${count}) no-repeat;
   ${animation(name, `ld2-${name}-advance`, `steps(${count}, jump-none)`)}
-  animation-delay: -${STEP_BOUNDARY_EPSILON};
+  animation-delay: ${beatDelay()};
 }
 @keyframes ld2-${name}-advance {
   to { mask-position: 0 calc(${1 - count} * var(--ld-frame)); }
