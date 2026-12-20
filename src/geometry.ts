@@ -46,6 +46,12 @@ export function matrixGrid(cells: 5 | 7) {
   return { cells, pitch, side: cells * pitch - 1 };
 }
 
+export function squareGrid(count: number) {
+  const tile = 8;
+  const pitch = 15;
+  return { pitch, side: (count - 1) * pitch + tile, tile };
+}
+
 const arcDiameter = ARC.radius * 2 + ARC.stroke;
 const squareSide = (SQUARE.side * 24) / 100;
 const spansOn24UnitGrid: Record<
@@ -62,17 +68,26 @@ const spansOn24UnitGrid: Record<
   cascade: [CASCADE.radii[0] * 2 + CASCADE.stroke, 22],
   chevrons: [19, 20],
   cipher: [24, 19],
+  circuit: [24, 19],
   "circular-dots": [24, 20],
+  clasp: [24, 19],
   classic: [22.6, 20],
   "classic-v2": [24, 20],
   clock: [24, 20],
   comet: [24, 20],
   compass: [24, 21],
+  counterturn: [24, 20],
+  diamond: [24, 20],
+  drizzle: [24, 20],
   dual: [arcDiameter, 21],
+  echo: [24, 20],
   eclipse: [24, 22],
   fill: [23, 19],
+  flare: [24, 20],
   flip: [squareSide, 16],
+  fold: [24, 19],
   gather: [26, 18],
+  glint: [24, 20],
   glyph: [24, 21],
   halves: [21, 21],
   hexad: [22, 21],
@@ -85,30 +100,41 @@ const spansOn24UnitGrid: Record<
   lissajous: [24, 21],
   loading: [24, 21],
   lockstep: [24, 21],
+  loom: [24, 20],
   loop: [21.5, 22],
+  meter: [24, 20],
   morph: [squareSide, 15],
   offset: [24, 21],
   orbit: [24 * (1 - (2 * ORBIT.inset) / 100), 21],
   phases: [20, 17],
   pinwheel: [24, 19],
+  pivot: [24, 19],
   portal: [24, 21],
   pulse: [24, 22],
+  quilt: [24, 20],
   radar: [24, 19],
+  ribbon: [24, 20],
   ring: [arcDiameter, 20],
   ripple: [24, 22],
   scan: [20, 19],
+  shutter: [24, 20],
+  slalom: [24, 20],
   slide: [(24 * (2 * SLIDE.dot + SLIDE.gap)) / 100, 18],
   snake: [arcDiameter, 21],
+  spiral: [24, 19],
   split: [2 * (SPLIT.offset + SPLIT.radius * SPLIT.scale), 22],
+  stack: [24, 19],
   stencil: [24, 21],
   steps: [22, 22],
   swirl: [21, 18],
   tide: [24, 19],
   trace: [24, 18],
+  turn: [24, 19],
   umbra: [24, 20],
   vault: [24, 21],
   vortex: [24, 20],
   wave: [24, 18],
+  zipper: [24, 20],
 };
 
 export function opticalScale(name: SpinnerName) {

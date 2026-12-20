@@ -226,6 +226,156 @@ const GRIDS = [
   }),
 ];
 
+const SQUARE_GRIDS = [
+  entry({
+    description:
+      "A bright square circling an empty center with a fading trail.",
+    isNew: true,
+    name: "Circuit",
+    slug: "circuit",
+    speed: { max: 2400, min: 300 },
+  }),
+  entry({
+    description: "Two trails splitting at the top and meeting at the bottom.",
+    isNew: true,
+    name: "Clasp",
+    slug: "clasp",
+    speed: { max: 2800, min: 400 },
+  }),
+  entry({
+    description: "An inner and outer trail circling in opposite directions.",
+    isNew: true,
+    name: "Counterturn",
+    slug: "counterturn",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description: "Two highlights chasing each other around a diamond.",
+    isNew: true,
+    name: "Diamond",
+    slug: "diamond",
+    speed: { max: 2000, min: 200 },
+  }),
+  entry({
+    description: "Staggered trails falling down five columns.",
+    isNew: true,
+    name: "Drizzle",
+    slug: "drizzle",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "A light spreading from the center through two square rings.",
+    isNew: true,
+    name: "Echo",
+    slug: "echo",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "Four rays spreading into a plus sign, then an X.",
+    isNew: true,
+    name: "Flare",
+    slug: "flare",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description:
+      "Two opposite corners folding in as the other two spread apart.",
+    isNew: true,
+    name: "Fold",
+    slug: "fold",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description: "Scattered squares flaring up in turn.",
+    isNew: true,
+    name: "Glint",
+    slug: "glint",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "Alternating rows of light passing in opposite directions.",
+    isNew: true,
+    name: "Loom",
+    slug: "loom",
+    speed: { max: 2400, min: 300 },
+  }),
+  entry({
+    description:
+      "Five columns of squares rising and falling to different heights.",
+    isNew: true,
+    name: "Meter",
+    slug: "meter",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description: "A line of three squares turning around a fixed center.",
+    isNew: true,
+    name: "Pivot",
+    slug: "pivot",
+    speed: { max: 2800, min: 400 },
+  }),
+  entry({
+    description:
+      "A checkerboard switching from one set of squares to the other.",
+    isNew: true,
+    name: "Quilt",
+    slug: "quilt",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "A chevron of light sweeping across five columns.",
+    isNew: true,
+    name: "Ribbon",
+    slug: "ribbon",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "Four rows of squares sliding apart and back together.",
+    isNew: true,
+    name: "Shutter",
+    slug: "shutter",
+    speed: { max: 4000, min: 500 },
+  }),
+  entry({
+    description: "A short trail weaving back and forth through four rows.",
+    isNew: true,
+    name: "Slalom",
+    slug: "slalom",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description:
+      "Nine squares lighting up in a spiral, then going dark in the same order.",
+    isNew: true,
+    name: "Spiral",
+    slug: "spiral",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "Three rows of squares stacking up from the bottom.",
+    isNew: true,
+    name: "Stack",
+    slug: "stack",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description:
+      "Four squares stepping from the corners to the midpoints and back.",
+    isNew: true,
+    name: "Turn",
+    slug: "turn",
+    speed: { max: 3200, min: 400 },
+  }),
+  entry({
+    description:
+      "Interlocking rows lighting up from each side toward the center.",
+    isNew: true,
+    name: "Zipper",
+    slug: "zipper",
+    speed: { max: 3200, min: 400 },
+  }),
+];
+
 const PIXELS = [
   entry({
     description:
@@ -483,6 +633,7 @@ export const SPINNER_GROUPS = [
   { items: RINGS, label: "Rings & Arcs" },
   { items: DOTS, label: "Dots" },
   { items: GRIDS, label: "Grids" },
+  { items: SQUARE_GRIDS, label: "Square grids" },
   { items: PIXELS, label: "Pixels" },
   { items: RADIAL, label: "Radial" },
   { items: SHAPES, label: "Shapes" },

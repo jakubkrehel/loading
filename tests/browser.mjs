@@ -97,6 +97,69 @@ test("each pixel spinner advances exactly one mask frame per step", () => {
   assert.deepEqual(misplacedFrames, []);
 });
 
+const squareFailures = evaluate(`[
+  ["circuit", 8], ["loom", 16], ["echo", 25]
+].flatMap(([name, count]) => {
+  const spinner = document.getElementById(name).firstElementChild;
+  const cells = [...spinner.firstElementChild.children];
+  return [14, 16, 24, 48].filter(size => {
+    spinner.style.setProperty("--ld-size", size + "px");
+    const boxes = cells.map(cell => cell.getBoundingClientRect());
+    return cells.length !== count || cells.some((cell, i) => {
+      const { width, height, x, y } = boxes[i];
+      const style = getComputedStyle(cell);
+      return !width || width !== height || width !== boxes[0].width ||
+        cell.children.length || style.borderRadius !== "0px" ||
+        style.backgroundColor !== style.color || style.maskImage !== "none" ||
+        boxes.some((other, j) => i !== j &&
+          Math.max(Math.abs(x - other.x), Math.abs(y - other.y)) <= width);
+    });
+  }).map(size => ({ name, size }));
+})`);
+test("square grids keep solid, sharp, separated cells at small sizes", () => {
+  assert.deepEqual(squareFailures, []);
+});
+
+const circuit = evaluate(`(() => {
+  const grid = document.querySelector("#circuit .ld2-circuit-drawing");
+  const cells = [...grid.children];
+  const animations = grid.getAnimations({subtree: true});
+  const { duration } = animations[0].effect.getTiming();
+  return cells.map((_, i) => {
+    for (const a of animations) a.currentTime = duration * (i + 0.5) / cells.length;
+    const levels = cells.map(cell => Number(getComputedStyle(cell).opacity));
+    const peak = getComputedStyle(cells[levels.indexOf(Math.max(...levels))]);
+    return peak.gridRowStart + "/" + peak.gridColumnStart;
+  });
+})()`);
+test("Circuit lights all eight positions clockwise around an empty center", () => {
+  assert.deepEqual(circuit, [
+    "1/1",
+    "1/2",
+    "1/3",
+    "2/3",
+    "3/3",
+    "3/2",
+    "3/1",
+    "2/1",
+  ]);
+});
+
+const meter = evaluate(`(() => {
+  const grid = document.querySelector("#meter .ld2-meter-drawing");
+  const animations = grid.getAnimations({subtree: true});
+  const { duration } = animations[0].effect.getTiming();
+  for (let i = 0; i < 40; i++) {
+    for (const a of animations) a.currentTime = duration * i / 40;
+    const levels = Array.from(grid.children, cell => Number(getComputedStyle(cell).opacity));
+    if (levels.length !== 25 || levels.slice(0, -5).some((level, index) => level > levels[index + 5])) return i;
+  }
+  return null;
+})()`);
+test("Meter never lights a square above a gap", () => {
+  assert.equal(meter, null);
+});
+
 browser(["set", "media", "light", "reduced-motion"]);
 const reduced = evaluate(`({
   total: document.querySelectorAll("p > span:not(.hidden)").length,

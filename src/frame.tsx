@@ -10,6 +10,7 @@ import {
   STEP_VAR,
 } from "./motion";
 import { type PixelMask, pixelCss } from "./pixels";
+import { squareGridCss } from "./squares";
 import type { SpinnerProps } from "./types";
 
 export function SpinnerFrame({
@@ -102,6 +103,42 @@ export function PixelSpinner({
     <SpinnerFrame css={pixelCss(name, mask)} name={name} props={props}>
       <span className={`ld2-${name}-drawing`}>
         <span />
+      </span>
+    </SpinnerFrame>
+  );
+}
+
+type SquareBeat = number | "fixed" | null;
+
+export function SquareSpinner({
+  css,
+  name,
+  props,
+  rows,
+}: {
+  css: string;
+  name: SpinnerName;
+  props: SpinnerProps;
+  rows: readonly (readonly SquareBeat[])[];
+}) {
+  const grid = squareGridCss(name, rows.length);
+  return (
+    <SpinnerFrame css={grid + css} name={name} props={props}>
+      <span className={`ld2-${name}-drawing`}>
+        {rows.map((row, y) =>
+          row.map((beat, x) =>
+            beat === null ? null : (
+              <span
+                className={beat === "fixed" ? undefined : `ld2-${name}-cell`}
+                key={`${x}-${y}`}
+                style={{
+                  gridArea: `${y + 1} / ${x + 1}`,
+                  ...(beat === "fixed" ? null : step(beat)),
+                }}
+              />
+            )
+          )
+        )}
       </span>
     </SpinnerFrame>
   );

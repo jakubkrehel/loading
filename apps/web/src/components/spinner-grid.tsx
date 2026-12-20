@@ -19,6 +19,7 @@ import {
   SLIDE,
   SPLIT,
   SQUARE,
+  squareGrid,
   VAULT,
 } from "loading-dev/geometry";
 import type { ReactNode } from "react";
@@ -217,6 +218,15 @@ function matrixGuide(count: 5 | 7) {
   return lattice(count, (24 * pitch) / side);
 }
 
+function squareGuide(count: number) {
+  const { pitch, side } = squareGrid(count);
+  return ({ size }: GuideProps) =>
+    lattice(count, (24 * Math.round((size * pitch) / side)) / size);
+}
+
+const threeSquares = squareGuide(3);
+const fourSquares = squareGuide(4);
+const fiveSquares = squareGuide(5);
 const five = matrixGuide(5);
 const blockSize = (24 * (1 - (BLOCKS.side - 1) * BLOCKS.gap)) / BLOCKS.side;
 const blockCenters = Array.from(
@@ -291,7 +301,9 @@ const guides: Record<
     />
   )),
   cipher: five,
+  circuit: threeSquares,
   "circular-dots": orbit(9.75),
+  clasp: threeSquares,
   classic: (
     <>
       <circle r="5.53" />
@@ -312,12 +324,16 @@ const guides: Record<
       {orbit(12)}
     </>
   ),
+  counterturn: fourSquares,
+  diamond: fiveSquares,
+  drizzle: fiveSquares,
   dual: (
     <>
       {orbit(ARC.radius)}
       {orbit(DUAL_INNER_RADIUS)}
     </>
   ),
+  echo: fiveSquares,
   eclipse: (
     <>
       <circle cx="-7.2" r="4.8" />
@@ -331,12 +347,14 @@ const guides: Record<
       <circle r="11.5" />
     </>
   ),
+  flare: fiveSquares,
   flip: (
     <>
       {square(SQUARE.flipRadius)}
       <path d="M-11 0h22M0 -11v22" />
     </>
   ),
+  fold: threeSquares,
   gather: radial(
     4,
     <>
@@ -344,6 +362,7 @@ const guides: Record<
       <path d="M0 0L7.44 7.44" />
     </>
   ),
+  glint: fourSquares,
   glyph: lattice(5, (24 * GLYPH_PITCH) / PIXEL_SIDE),
   halves: (
     <>
@@ -370,6 +389,7 @@ const guides: Record<
   ),
   loading: radial(4, <path d="M0 -9.6L6.4 -6.4 9.6 0" />),
   lockstep: lattice(4, (24 * LOCKSTEP_PITCH) / PIXEL_SIDE),
+  loom: fourSquares,
   loop: (
     <>
       <path d={LOOP_PATH} transform="translate(-12 -12)" />
@@ -382,6 +402,7 @@ const guides: Record<
       )}
     </>
   ),
+  meter: fiveSquares,
   morph: (
     <>
       {square(SQUARE.morphRadius)}
@@ -397,6 +418,7 @@ const guides: Record<
   ),
   phases: orbit(10),
   pinwheel: five,
+  pivot: threeSquares,
   portal: pixelDisc,
   pulse: (
     <>
@@ -404,10 +426,14 @@ const guides: Record<
       <circle r="6" />
     </>
   ),
+  quilt: fourSquares,
   radar: face,
+  ribbon: fiveSquares,
   ring: arc,
   ripple: [4, 8, 12].map(orbit),
   scan: <path d="M-4.5 -5.5v11h9v-11Z" />,
+  shutter: fourSquares,
+  slalom: fourSquares,
   slide: radial(
     4,
     <>
@@ -416,6 +442,7 @@ const guides: Record<
     </>
   ),
   snake: arc,
+  spiral: threeSquares,
   split: (
     <>
       <circle r={SPLIT.radius} />
@@ -423,6 +450,7 @@ const guides: Record<
       <circle cx={SPLIT.offset} r={SPLIT.radius * SPLIT.scale} />
     </>
   ),
+  stack: threeSquares,
   stencil: (
     <>
       <rect height="24" width="24" x="-12" y="-12" />
@@ -447,6 +475,7 @@ const guides: Record<
       {handles("M5.7 -10.5h2.65M10.5 -5.7v-2.65", [8.35, -10.5], [10.5, -8.35])}
     </>
   ),
+  turn: threeSquares,
   umbra: pixelDisc,
   vault: (
     <path
@@ -458,6 +487,7 @@ const guides: Record<
   wave: [-10.56, -5.28, 0, 5.28, 10.56].map((x) => (
     <path d="M0 -12v24" key={x} transform={`translate(${x} 0)`} />
   )),
+  zipper: fiveSquares,
 };
 
 export function SpinnerGuides(props: GuideProps) {
