@@ -25,7 +25,7 @@ import {
 import type { ReactNode } from "react";
 import type { SpinnerOptions } from "@/lib/catalog";
 
-export const CARD_PREVIEW_SIZE = 48;
+export const CARD_PREVIEW_SIZE = 40;
 const CARD_PREVIEW_RADIUS = CARD_PREVIEW_SIZE / 2;
 const CARD_GRID_STEP = 8;
 const CARD_GRID_RADIUS = 168;
