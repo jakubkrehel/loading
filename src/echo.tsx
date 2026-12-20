@@ -11,7 +11,7 @@ const pattern = squarePattern(
     [2, 1, 1, 1, 2],
     [2, 2, 2, 2, 2],
   ],
-  { dim: 0.12, length: 2 }
+  { clearBeforeRepeat: true, dim: 0.12, length: 2 }
 );
 
 export function Echo(props: SpinnerProps) {

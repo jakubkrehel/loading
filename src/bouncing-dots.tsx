@@ -19,7 +19,7 @@ const css = `
   background: currentColor;
   border-radius: 9999px;
   ${animation("bouncing-dots", "ld2-bouncing-dots-bounce", "ease-in-out alternate")}
-  animation-delay: ${stagger("bouncing-dots", DOTS.length)};
+  animation-delay: calc(2 * ${stagger("bouncing-dots", DOTS.length)});
 }
 
 @keyframes ld2-bouncing-dots-bounce {

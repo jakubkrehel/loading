@@ -1,4 +1,9 @@
-import { animation, SIZE, type SpinnerName } from "./motion";
+import {
+  animation,
+  SIZE,
+  type SpinnerName,
+  STEP_BOUNDARY_EPSILON,
+} from "./motion";
 
 export interface PixelMask {
   count: number;
@@ -37,6 +42,7 @@ export function pixelCss(name: SpinnerName, { count, side, data }: PixelMask) {
   image-rendering: pixelated;
   mask: url("data:image/png;base64,${data}") 0 0 / 100% ${count * 100}% no-repeat;
   ${animation(name, `ld2-${name}-advance`, `steps(${count}, jump-none)`)}
+  animation-delay: -${STEP_BOUNDARY_EPSILON};
 }
 @keyframes ld2-${name}-advance {
   to { mask-position: 0 100%; }

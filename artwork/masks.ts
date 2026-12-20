@@ -194,14 +194,15 @@ export const umbra = pixels(36, (x, y, t, b) => {
   return r < 10.1 ? Number((shade - 2) / 10 > b) : 0;
 });
 
-export const vault = pixels(35, (x, y, t) => {
+export const vault = pixels(24, (x, y, t) => {
   const row = Math.abs(y);
   const distance = Math.max(row, (Math.sqrt(3) * Math.abs(x) + row) / 2);
   const ring = Math.min(VAULT.ringCount, Math.round(distance / VAULT.spacing));
   if (Math.abs(distance - ring * VAULT.spacing) >= 0.5) {
     return 0;
   }
-  return 0.17 + 0.83 * trail(t - ring / 5, 0.2, 0.48);
+  const phase = ring / (VAULT.ringCount + 1);
+  return 0.17 + 0.83 * trail(t - phase, 0.25, 0.5);
 });
 
 export const vortex = pixels(40, (x, y, t, b) => {

@@ -1,5 +1,11 @@
 import { squareGrid } from "./geometry";
-import { animation, SIZE, type SpinnerName, STEP_VAR, stagger } from "./motion";
+import {
+  animation,
+  SIZE,
+  type SpinnerName,
+  STEP_VAR,
+  stepDelay,
+} from "./motion";
 
 export function squareGridCss(name: SpinnerName, count: number) {
   const { pitch, side, tile } = squareGrid(count);
@@ -37,19 +43,19 @@ export function squareGridCss(name: SpinnerName, count: number) {
 `;
 }
 
-const STEP_BOUNDARY_EPSILON = "0.01ms";
-
-export function squareStepDelay(name: SpinnerName, beats: number) {
-  return `calc(${stagger(name, beats)} - ${STEP_BOUNDARY_EPSILON})`;
-}
-
 type SquareBeat = number | "fixed" | null;
 type SquareRows = readonly (readonly SquareBeat[])[];
+
+interface Trail {
+  clearBeforeRepeat?: boolean;
+  dim: number;
+  length: number;
+}
 
 export function squarePattern(
   name: SpinnerName,
   rows: SquareRows,
-  { dim, length }: { dim: number; length: number }
+  { clearBeforeRepeat = false, dim, length }: Trail
 ) {
   if (rows.some((row) => row.length !== rows.length)) {
     throw new RangeError(`${name} needs a square grid`);
@@ -71,15 +77,16 @@ export function squarePattern(
     throw new RangeError(`${name} needs a trail of 1 to ${beats - 1} beats`);
   }
 
+  const cycleBeats = clearBeforeRepeat ? beats + length : beats;
   const css = `${squareGridCss(name, rows.length)}
 .ld2-${name}-cell {
   ${animation(name, `ld2-${name}-pulse`, `steps(${length})`)}
-  animation-delay: ${squareStepDelay(name, beats)};
+  animation-delay: ${stepDelay(name, cycleBeats)};
 }
 
 @keyframes ld2-${name}-pulse {
   from { opacity: 1; }
-  ${(length * 100) / beats}%, to { opacity: ${dim}; }
+  ${(length * 100) / cycleBeats}%, to { opacity: ${dim}; }
 }
 
 @media (prefers-reduced-motion: reduce) {

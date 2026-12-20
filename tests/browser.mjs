@@ -84,8 +84,9 @@ const misplacedFrames =
   const sprite = animation.effect.target;
   const style = getComputedStyle(sprite);
   const failures = [];
-  for (let frame = 0; frame < count; frame++) {
-    animation.currentTime = duration * (frame + 0.5) / count;
+  for (let step = 0; step < 2 * count; step++) {
+    const frame = Math.floor(step / 2);
+    animation.currentTime = duration * step / (2 * count);
     const y = parseFloat(style.maskPosition.split(" ")[1]);
     const height = parseFloat(style.maskSize.split(" ")[1]) / 100;
     const actual = y * (height - 1) / 100;
@@ -97,16 +98,31 @@ test("each pixel spinner advances exactly one mask frame per step", () => {
   assert.deepEqual(misplacedFrames, []);
 });
 
+const latePeaks =
+  evaluate(`Array.from(document.querySelectorAll("p")).flatMap(p => {
+  const animations = p.firstElementChild.getAnimations({subtree: true});
+  if (!animations[0]?.animationName.endsWith("-fade")) return [];
+  return animations.flatMap(a => {
+    const cell = a.effect.target;
+    const step = Number(cell.style.getPropertyValue("--ld-step"));
+    a.currentTime = a.effect.getTiming().duration * step / animations.length;
+    return Number(getComputedStyle(cell).opacity) > 0.999 ? [] : [{name: p.id, step}];
+  });
+})`);
+test("fading trails reach peak brightness on each beat", () => {
+  assert.deepEqual(latePeaks, []);
+});
+
 const squareGrids = {
   circuit: { side: 4, cells: 12, steps: 12 },
   counterturn: { side: 4, cells: 16, steps: 12 },
   diamond: { side: 5, cells: 8, steps: 4 },
   drizzle: { side: 5, cells: 25, steps: 10 },
-  echo: { side: 5, cells: 25, steps: 3 },
+  echo: { side: 5, cells: 25, steps: 5, litSteps: 3 },
   flare: { side: 5, cells: 17, steps: 4 },
   loom: { side: 4, cells: 16, steps: 4 },
   meter: { side: 5, cells: 25, steps: 10 },
-  ribbon: { side: 5, cells: 25, steps: 7 },
+  ribbon: { side: 5, cells: 25, steps: 9, litSteps: 7 },
   slalom: { side: 4, cells: 16, steps: 16 },
   sweep: { side: 5, cells: 25, steps: 16 },
 };
@@ -125,7 +141,7 @@ const squareFailures =
   const spinner = document.getElementById(name).firstElementChild;
   const grid = spinner.firstElementChild;
   const cells = [...grid.children];
-  return [2, 6, 7, 8, 9, 10.75, 13.75, 14, 16, 20, 24, 48, 96].filter(size => {
+  return [2, 6, 7, 8, 9, 10.75, 13.75, 14, 16, 20, 24, 40, 48, 96].filter(size => {
     spinner.style.setProperty("--ld-size", size + "px");
     const frame = spinner.getBoundingClientRect();
     const { gridTemplateColumns, gridTemplateRows } = getComputedStyle(grid);
@@ -148,7 +164,7 @@ test("square grids keep solid, separated cells in the foreground color", () => {
 });
 
 const stepFailures =
-  evaluate(`Object.entries(${JSON.stringify(squareGrids)}).flatMap(([name, { steps }]) => {
+  evaluate(`Object.entries(${JSON.stringify(squareGrids)}).flatMap(([name, { steps, litSteps = steps }]) => {
   const grid = document.querySelector("#" + name + " .ld2-" + name + "-drawing");
   const animations = grid.getAnimations({subtree: true});
   const { duration } = animations[0].effect.getTiming();
@@ -160,15 +176,98 @@ const stepFailures =
   for (let i = 0; i < steps; i++) {
     const start = sample(i);
     const frame = start.join();
-    if (!start.includes("1") || seen.has(frame) || frame !== sample(i + 0.99).join()) {
+    if (start.includes("1") !== (i < litSteps) || seen.has(frame) || frame !== sample(i + 0.99).join()) {
       return [{ name, beat: i }];
+    }
+    if (litSteps < steps && i === steps - 1 && new Set(start).size !== 1) {
+      return [{ name, beat: i, error: "trail still visible" }];
     }
     seen.add(frame);
   }
-  return [];
+  return sample(0).join() === sample(steps).join() ? [] : [{ name, beat: steps }];
 })`);
-test("each step holds a distinct frame with a fully lit square", () => {
+test("grid steps hold distinct frames and clear outgoing trails before restarting", () => {
   assert.deepEqual(stepFailures, []);
+});
+
+function opacityFrames(name, count) {
+  return evaluate(`(() => {
+    const drawing = document.querySelector("#${name} .ld2-${name}-drawing");
+    const animations = drawing.getAnimations({subtree: true});
+    const { duration } = animations[0].effect.getTiming();
+    return Array.from({length: ${count}}, (_, i) => {
+      for (const a of animations) a.currentTime = duration * i / ${count};
+      return Array.from(drawing.children, cell => Number(getComputedStyle(cell).opacity));
+    });
+  })()`);
+}
+
+const ribbon = opacityFrames("ribbon", squareGrids.ribbon.steps);
+test("Ribbon travels one column per beat until its trailing corners clear", () => {
+  const dim = Math.min(...ribbon[0]);
+  for (const [beat, frame] of ribbon.entries()) {
+    for (const [i, level] of frame.entries()) {
+      const x = i % 5;
+      const y = Math.floor(i / 5);
+      const distance = beat - x - Math.abs(y - 2);
+      assert.equal(level === 1, distance === 0);
+      assert.equal(level > dim, distance === 0 || distance === 1);
+    }
+  }
+});
+
+const drizzle = opacityFrames("drizzle", squareGrids.drizzle.steps);
+test("Drizzle balances the five falling drops across alternating beats", () => {
+  for (const frame of drizzle) {
+    const drops = frame.filter((level) => level === 1).length;
+    assert.ok(drops === 2 || drops === 3);
+  }
+});
+
+const steps = opacityFrames("steps", 16);
+test("Steps spends the same time filling and clearing the row", () => {
+  const dim = Math.min(...steps[0]);
+  const counts = steps.map(
+    (frame) => frame.filter((level) => level > dim).length
+  );
+  assert.deepEqual(
+    counts,
+    [1, 2, 3, 4, 3, 2, 1, 0].flatMap((n) => [n, n])
+  );
+});
+
+const bounces = evaluate(`(() => {
+  const drawing = document.querySelector("#bouncing-dots .ld2-bouncing-dots-drawing");
+  const dots = drawing.getAnimations({subtree: true});
+  const { duration } = dots[0].effect.getTiming();
+  return dots.map((dot, i) => {
+    dot.currentTime = duration * (1 + 2 * i / dots.length);
+    return dot.effect.target.getBoundingClientRect().top;
+  });
+})()`);
+test("Bouncing dots peak a third of a full bounce apart", () => {
+  assert.ok(Math.max(...bounces) - Math.min(...bounces) < 0.01);
+});
+
+const snakeSeams = evaluate(`(() => {
+  const dash = document.querySelector("#snake .ld2-snake-dash");
+  const [stretch] = dash.getAnimations();
+  const { duration } = stretch.effect.getTiming();
+  const points = Array.from({length: 100}, (_, i) =>
+    dash.getPointAtLength(dash.getTotalLength() * (i + 0.5) / 100)
+  );
+  const stroke = phase => {
+    stretch.currentTime = duration * phase;
+    return points.map(point => dash.isPointInStroke(point));
+  };
+  return ["round", "butt"].filter(cap => {
+    dash.style.strokeLinecap = cap;
+    const start = stroke(0);
+    return !start.includes(true) || start.join() !== stroke(0.99999).join();
+  });
+})()`);
+test("Snake closes its loop at the same position with both stroke caps", () => {
+  assert.deepEqual(snakeSeams, []);
 });
 
 const flare = evaluate(`(() => {

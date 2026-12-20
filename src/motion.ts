@@ -91,6 +91,12 @@ export function stagger(name: SpinnerName, count: number): string {
   return `calc(${duration(name)} * (var(${STEP_VAR}) - ${count}) / ${count})`;
 }
 
+export const STEP_BOUNDARY_EPSILON = "0.01ms";
+
+export function stepDelay(name: SpinnerName, count: number) {
+  return `calc(${stagger(name, count)} - ${STEP_BOUNDARY_EPSILON})`;
+}
+
 export const PLAY_STATE = `var(${PLAY_STATE_VAR}, running)`;
 
 export function animation(

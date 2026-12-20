@@ -34,16 +34,20 @@ function decode(mask: PixelMask) {
 }
 
 test.each(Object.entries(masks))(
-  "%s has one square of pixels per step",
+  "%s advances to a distinct square of pixels on every step",
   (name, mask) => {
     const { count, side, data } = mask;
     const { rows } = decode(mask);
     const frameSize = (side + 1) * side;
+    const frameAt = (i: number) =>
+      rows.subarray(i * frameSize, (i + 1) * frameSize);
     expect(rows).toHaveLength(count * frameSize);
     for (let i = 0; i < count; i++) {
-      expect(
-        rows.subarray(i * frameSize, (i + 1) * frameSize).some(Boolean)
-      ).toBe(true);
+      const frame = frameAt(i);
+      expect(frame.some(Boolean)).toBe(true);
+      expect(frame.equals(frameAt((i + 1) % count)), `frame ${i} repeats`).toBe(
+        false
+      );
     }
     const Spinner = SPINNERS[name as keyof typeof masks];
     const html = renderToStaticMarkup(<Spinner />);
@@ -82,15 +86,17 @@ test("Vault spaces the rings three pixels apart on all six sides", () => {
   }
 });
 
-test("Vault has one brightness peak per ring, including across the loop boundary", () => {
+test("Vault passes a single pulse evenly between rings across the loop boundary", () => {
   const { at } = decode(masks.vault);
-  for (const y of [0, 3, 6, 9]) {
-    const levels = Array.from({ length: masks.vault.count }, (_, frame) =>
-      at(0, y, frame)
-    );
+  const { count } = masks.vault;
+  const rings = [0, 3, 6, 9];
+  for (const [ring, y] of rings.entries()) {
+    const levels = Array.from({ length: count }, (_, frame) => at(0, y, frame));
+    const delay = (ring * count) / rings.length;
     const range = Math.max(...levels) - Math.min(...levels);
     let totalChange = 0;
     for (const [i, level] of levels.entries()) {
+      expect(level).toBe(at(0, 0, (i - delay + count) % count));
       const next = levels[(i + 1) % levels.length];
       totalChange += Math.abs(next - level);
     }
