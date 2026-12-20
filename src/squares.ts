@@ -43,31 +43,56 @@ export function squareStepDelay(name: SpinnerName, beats: number) {
   return `calc(${stagger(name, beats)} - ${STEP_BOUNDARY_EPSILON})`;
 }
 
-export function squareTrailCss(
-  name: SpinnerName,
-  beats: number,
-  { dim, length }: { dim: number; length: number }
-) {
-  return squareCss(
-    name,
-    beats,
-    `
+type SquareBeat = number | "fixed" | null;
+type SquareRows = readonly (readonly SquareBeat[])[];
+type SquareMotion = { dim: number; length: number } | { keyframes: string };
+
+function squareMotion(name: SpinnerName, beats: number, motion: SquareMotion) {
+  if ("keyframes" in motion) {
+    return {
+      delay: stagger(name, beats),
+      keyframes: motion.keyframes,
+      timing: "ease-in-out",
+    };
+  }
+
+  const { dim, length } = motion;
+  if (!Number.isInteger(length) || length < 1 || length >= beats) {
+    throw new RangeError(`${name} needs a trail of 1 to ${beats - 1} beats`);
+  }
+  return {
+    delay: squareStepDelay(name, beats),
+    keyframes: `
   from { opacity: 1; }
   ${(length * 100) / beats}%, to { opacity: ${dim}; }
 `,
-    length
-  );
+    timing: `steps(${length})`,
+  };
 }
 
-export function squareCss(
+export function squarePattern(
   name: SpinnerName,
-  beats: number,
-  keyframes: string,
-  steps?: number
+  rows: SquareRows,
+  motion: SquareMotion
 ) {
-  const timing = steps ? `steps(${steps})` : "ease-in-out";
-  const delay = steps ? squareStepDelay(name, beats) : stagger(name, beats);
-  return `
+  if (rows.some((row) => row.length !== rows.length)) {
+    throw new RangeError(`${name} needs a square grid`);
+  }
+  const phases = new Set(
+    rows.flat().filter((beat) => typeof beat === "number")
+  );
+  const beats = phases.size;
+  if (beats < 2) {
+    throw new RangeError(`${name} needs at least two beats`);
+  }
+  for (let i = 0; i < beats; i++) {
+    if (!phases.has(i)) {
+      throw new RangeError(`${name} is missing beat ${i}`);
+    }
+  }
+
+  const { delay, keyframes, timing } = squareMotion(name, beats, motion);
+  const css = `${squareGridCss(name, rows.length)}
 .ld2-${name}-cell {
   ${animation(name, `ld2-${name}-pulse`, timing)}
   animation-delay: ${delay};
@@ -83,4 +108,7 @@ ${keyframes}
   }
 }
 `;
+  return { css, name, rows };
 }
+
+export type SquarePattern = ReturnType<typeof squarePattern>;

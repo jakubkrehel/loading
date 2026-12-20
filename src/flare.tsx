@@ -1,24 +1,24 @@
 import { SquareSpinner } from "./frame";
-import { squareCss } from "./squares";
+import { squarePattern } from "./squares";
 import type { SpinnerProps } from "./types";
 
-const ROWS = [
-  [3, null, 1, null, 3],
-  [null, 2, 0, 2, null],
-  [1, 0, "fixed", 0, 1],
-  [null, 2, 0, 2, null],
-  [3, null, 1, null, 3],
-] as const;
-
-const css = squareCss(
+const pattern = squarePattern(
   "flare",
-  4,
-  `
+  [
+    [3, null, 1, null, 3],
+    [null, 2, 0, 2, null],
+    [1, 0, "fixed", 0, 1],
+    [null, 2, 0, 2, null],
+    [3, null, 1, null, 3],
+  ],
+  {
+    keyframes: `
   0%, 100% { opacity: 1; }
   42%, 82% { opacity: 0.18; }
-`
+`,
+  }
 );
 
 export function Flare(props: SpinnerProps) {
-  return <SquareSpinner css={css} name="flare" props={props} rows={ROWS} />;
+  return <SquareSpinner pattern={pattern} props={props} />;
 }
