@@ -293,14 +293,6 @@ const SQUARE_GRIDS = [
     speed: { max: 4000, min: 500 },
   }),
   entry({
-    description:
-      "A checkerboard switching from one set of squares to the other.",
-    isNew: true,
-    name: "Quilt",
-    slug: "quilt",
-    speed: { max: 3000, min: 400 },
-  }),
-  entry({
     description: "A chevron of light sweeping across five columns.",
     isNew: true,
     name: "Ribbon",

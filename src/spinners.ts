@@ -50,7 +50,6 @@ import { Phases } from "./phases";
 import { Pinwheel } from "./pinwheel";
 import { Portal } from "./portal";
 import { Pulse } from "./pulse";
-import { Quilt } from "./quilt";
 import { Radar } from "./radar";
 import { Ribbon } from "./ribbon";
 import { Ring } from "./ring";
@@ -123,7 +122,6 @@ export const SPINNERS = {
   pinwheel: Pinwheel,
   portal: Portal,
   pulse: Pulse,
-  quilt: Quilt,
   radar: Radar,
   ribbon: Ribbon,
   ring: Ring,

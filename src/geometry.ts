@@ -108,7 +108,6 @@ const spansOn24UnitGrid: Record<
   pinwheel: [24, 19],
   portal: [24, 21],
   pulse: [24, 22],
-  quilt: [24, 20],
   radar: [24, 19],
   ribbon: [24, 20],
   ring: [arcDiameter, 20],

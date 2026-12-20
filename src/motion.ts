@@ -61,7 +61,6 @@ export const SPINNER_MOTION = {
   pinwheel: 2400,
   portal: 2300,
   pulse: 1200,
-  quilt: 1500,
   radar: 1500,
   ribbon: 1500,
   ring: 800,

@@ -61,7 +61,6 @@ export { Phases } from "./phases";
 export { Pinwheel } from "./pinwheel";
 export { Portal } from "./portal";
 export { Pulse } from "./pulse";
-export { Quilt } from "./quilt";
 export { Radar, type RadarProps } from "./radar";
 export { Ribbon } from "./ribbon";
 export { Ring, type RingProps } from "./ring";

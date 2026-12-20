@@ -422,7 +422,6 @@ const guides: Record<
       <circle r="6" />
     </>
   ),
-  quilt: fourSquares,
   radar: face,
   ribbon: fiveSquares,
   ring: arc,

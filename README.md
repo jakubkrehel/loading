@@ -33,7 +33,7 @@ The spinners respect reduced motion out of the box and require React 19 or later
 
 Current list of indicators:
 
-`Arc`, `Atom`, `Beacon`, `Blocks`, `Bloom`, `BouncingDots`, `Braid`, `Cascade`, `Chevrons`, `Cipher`, `Circuit`, `CircularDots`, `Classic`, `ClassicV2`, `Clock`, `Comet`, `Compass`, `Counterturn`, `Diamond`, `Drizzle`, `Dual`, `Echo`, `Eclipse`, `Fill`, `Flare`, `Flip`, `Gather`, `Glint`, `Glyph`, `Halves`, `Hexad`, `Hourglass`, `Jam`, `Knot`, `Leap`, `Lenticular`, `LinearDots`, `Lissajous`, `Loading`, `Lockstep`, `Loom`, `Loop`, `Meter`, `Morph`, `Offset`, `Orbit`, `Phases`, `Pinwheel`, `Portal`, `Pulse`, `Quilt`, `Radar`, `Ribbon`, `Ring`, `Ripple`, `Scan`, `Slalom`, `Slide`, `Snake`, `Split`, `Stencil`, `Steps`, `Sweep`, `Swirl`, `Tide`, `Trace`, `Umbra`, `Vault`, `Vortex`, `Wave`.
+`Arc`, `Atom`, `Beacon`, `Blocks`, `Bloom`, `BouncingDots`, `Braid`, `Cascade`, `Chevrons`, `Cipher`, `Circuit`, `CircularDots`, `Classic`, `ClassicV2`, `Clock`, `Comet`, `Compass`, `Counterturn`, `Diamond`, `Drizzle`, `Dual`, `Echo`, `Eclipse`, `Fill`, `Flare`, `Flip`, `Gather`, `Glint`, `Glyph`, `Halves`, `Hexad`, `Hourglass`, `Jam`, `Knot`, `Leap`, `Lenticular`, `LinearDots`, `Lissajous`, `Loading`, `Lockstep`, `Loom`, `Loop`, `Meter`, `Morph`, `Offset`, `Orbit`, `Phases`, `Pinwheel`, `Portal`, `Pulse`, `Radar`, `Ribbon`, `Ring`, `Ripple`, `Scan`, `Slalom`, `Slide`, `Snake`, `Split`, `Stencil`, `Steps`, `Sweep`, `Swirl`, `Tide`, `Trace`, `Umbra`, `Vault`, `Vortex`, `Wave`.
 
 Docs and live previews are available at [loading.dev](https://loading.dev).
 
