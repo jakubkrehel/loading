@@ -11,7 +11,6 @@ import { Chevrons } from "./chevrons";
 import { Cipher } from "./cipher";
 import { Circuit } from "./circuit";
 import { CircularDots } from "./circular-dots";
-import { Clasp } from "./clasp";
 import { Classic } from "./classic";
 import { ClassicV2 } from "./classic-v2";
 import { Clock } from "./clock";
@@ -49,7 +48,6 @@ import { Offset } from "./offset";
 import { Orbit } from "./orbit";
 import { Phases } from "./phases";
 import { Pinwheel } from "./pinwheel";
-import { Pivot } from "./pivot";
 import { Portal } from "./portal";
 import { Pulse } from "./pulse";
 import { Quilt } from "./quilt";
@@ -61,7 +59,6 @@ import { Scan } from "./scan";
 import { Slalom } from "./slalom";
 import { Slide } from "./slide";
 import { Snake } from "./snake";
-import { Spiral } from "./spiral";
 import { Split } from "./split";
 import { Stencil } from "./stencil";
 import { Steps } from "./steps";
@@ -69,7 +66,6 @@ import { Sweep } from "./sweep";
 import { Swirl } from "./swirl";
 import { Tide } from "./tide";
 import { Trace } from "./trace";
-import { Turn } from "./turn";
 import type { SpinnerProps } from "./types";
 import { Umbra } from "./umbra";
 import { Vault } from "./vault";
@@ -89,7 +85,6 @@ export const SPINNERS = {
   cipher: Cipher,
   circuit: Circuit,
   "circular-dots": CircularDots,
-  clasp: Clasp,
   classic: Classic,
   "classic-v2": ClassicV2,
   clock: Clock,
@@ -126,7 +121,6 @@ export const SPINNERS = {
   orbit: Orbit,
   phases: Phases,
   pinwheel: Pinwheel,
-  pivot: Pivot,
   portal: Portal,
   pulse: Pulse,
   quilt: Quilt,
@@ -138,7 +132,6 @@ export const SPINNERS = {
   slalom: Slalom,
   slide: Slide,
   snake: Snake,
-  spiral: Spiral,
   split: Split,
   stencil: Stencil,
   steps: Steps,
@@ -146,7 +139,6 @@ export const SPINNERS = {
   swirl: Swirl,
   tide: Tide,
   trace: Trace,
-  turn: Turn,
   umbra: Umbra,
   vault: Vault,
   vortex: Vortex,

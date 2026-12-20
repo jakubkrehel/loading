@@ -98,8 +98,7 @@ test("each pixel spinner advances exactly one mask frame per step", () => {
 });
 
 const squareFailures = evaluate(`[
-  ["circuit", 4, 12], ["clasp", 4, 12], ["pivot", 4, 16], ["spiral", 4, 16],
-  ["turn", 4, 4], ["loom", 4, 16], ["echo", 5, 25]
+  ["circuit", 4, 12], ["loom", 4, 16], ["echo", 5, 25]
 ].flatMap(([name, side, count]) => {
   const spinner = document.getElementById(name).firstElementChild;
   const grid = spinner.firstElementChild;
@@ -150,28 +149,6 @@ test("Circuit lights all twelve positions clockwise around an empty center", () 
     "4/1",
     "3/1",
     "2/1",
-  ]);
-});
-
-const pivot = evaluate(`(() => {
-  const grid = document.querySelector("#pivot .ld2-pivot-drawing");
-  const animations = grid.getAnimations({subtree: true});
-  const { duration } = animations[0].effect.getTiming();
-  return Array.from({length: 6}, (_, i) => {
-    for (const a of animations) a.currentTime = duration * i / 6;
-    return [...grid.children].flatMap((cell, index) =>
-      Number(getComputedStyle(cell).opacity) > 0.9 ? [index] : []
-    );
-  });
-})()`);
-test("Pivot keeps four squares aligned through the center at each step", () => {
-  assert.deepEqual(pivot, [
-    [0, 5, 10, 15],
-    [1, 5, 10, 14],
-    [2, 6, 9, 13],
-    [3, 6, 9, 12],
-    [6, 7, 8, 9],
-    [4, 5, 10, 11],
   ]);
 });
 

@@ -236,13 +236,6 @@ const SQUARE_GRIDS = [
     speed: { max: 2400, min: 300 },
   }),
   entry({
-    description: "Two trails splitting at the top and meeting at the bottom.",
-    isNew: true,
-    name: "Clasp",
-    slug: "clasp",
-    speed: { max: 2800, min: 400 },
-  }),
-  entry({
     description: "An inner and outer trail circling in opposite directions.",
     isNew: true,
     name: "Counterturn",
@@ -301,14 +294,6 @@ const SQUARE_GRIDS = [
   }),
   entry({
     description:
-      "A line of four squares turning through the center of the grid.",
-    isNew: true,
-    name: "Pivot",
-    slug: "pivot",
-    speed: { max: 2800, min: 400 },
-  }),
-  entry({
-    description:
       "A checkerboard switching from one set of squares to the other.",
     isNew: true,
     name: "Quilt",
@@ -330,26 +315,11 @@ const SQUARE_GRIDS = [
     speed: { max: 4800, min: 600 },
   }),
   entry({
-    description:
-      "Sixteen squares lighting up in a spiral, then going dark in the same order.",
-    isNew: true,
-    name: "Spiral",
-    slug: "spiral",
-    speed: { max: 4800, min: 600 },
-  }),
-  entry({
     description: "A beam of light sweeping around a fixed center.",
     isNew: true,
     name: "Sweep",
     slug: "sweep",
     speed: { max: 3000, min: 400 },
-  }),
-  entry({
-    description: "Four squares stepping clockwise along the edges of a grid.",
-    isNew: true,
-    name: "Turn",
-    slug: "turn",
-    speed: { max: 3200, min: 400 },
   }),
 ];
 

@@ -302,7 +302,6 @@ const guides: Record<
   cipher: five,
   circuit: fourSquares,
   "circular-dots": orbit(9.75),
-  clasp: fourSquares,
   classic: (
     <>
       <circle r="5.53" />
@@ -416,7 +415,6 @@ const guides: Record<
   ),
   phases: orbit(10),
   pinwheel: five,
-  pivot: fourSquares,
   portal: pixelDisc,
   pulse: (
     <>
@@ -439,7 +437,6 @@ const guides: Record<
     </>
   ),
   snake: arc,
-  spiral: fourSquares,
   split: (
     <>
       <circle r={SPLIT.radius} />
@@ -472,7 +469,6 @@ const guides: Record<
       {handles("M5.7 -10.5h2.65M10.5 -5.7v-2.65", [8.35, -10.5], [10.5, -8.35])}
     </>
   ),
-  turn: fourSquares,
   umbra: pixelDisc,
   vault: (
     <path
