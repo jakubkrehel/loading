@@ -31,11 +31,33 @@ The library exposes `playState` and you can customize any indicator with your ow
 
 The spinners respect reduced motion out of the box and require React 19 or later.
 
-Current list of indicators:
-
-`Arc`, `Atom`, `Beacon`, `Blocks`, `Bloom`, `BouncingDots`, `Braid`, `Cascade`, `Chevrons`, `Cipher`, `Circuit`, `CircularDots`, `Classic`, `ClassicV2`, `Clock`, `Comet`, `Compass`, `Counterturn`, `Diamond`, `Drizzle`, `Dual`, `Echo`, `Eclipse`, `Fill`, `Flare`, `Flip`, `Gather`, `Glyph`, `Halves`, `Hexad`, `Hourglass`, `Jam`, `Knot`, `Leap`, `Lenticular`, `LinearDots`, `Lissajous`, `Loading`, `Lockstep`, `Loom`, `Loop`, `Meter`, `Morph`, `Offset`, `Orbit`, `Phases`, `Pinwheel`, `Portal`, `Pulse`, `Radar`, `Ribbon`, `Ring`, `Ripple`, `Scan`, `Slalom`, `Slide`, `Snake`, `Split`, `Stencil`, `Steps`, `Sweep`, `Swirl`, `Tide`, `Trace`, `Umbra`, `Vault`, `Vortex`, `Wave`.
+## Indicators
 
 Docs and live previews are available at [loading.dev](https://loading.dev).
+
+### Rings & Arcs
+
+`Arc`, `Atom`, `Cascade`, `Comet`, `Dual`, `Orbit`, `Ring`, `Ripple`, `Snake`
+
+### Dots
+
+`BouncingDots`, `Braid`, `CircularDots`, `Eclipse`, `Hexad`, `Jam`, `Leap`, `LinearDots`, `Slide`, `Split`
+
+### Grid
+
+`Circuit`, `Counterturn`, `Diamond`, `Drizzle`, `Echo`, `Flare`, `Loom`, `Meter`, `Ribbon`, `Slalom`, `Sweep`
+
+### Pixels
+
+`Beacon`, `Bloom`, `Cipher`, `Glyph`, `Hourglass`, `Knot`, `Lenticular`, `Lissajous`, `Lockstep`, `Offset`, `Pinwheel`, `Portal`, `Stencil`, `Tide`, `Umbra`, `Vault`, `Vortex`
+
+### Radial
+
+`Classic`, `ClassicV2`, `Clock`, `Compass`, `Loading`, `Pulse`, `Radar`
+
+### Shapes
+
+`Blocks`, `Chevrons`, `Fill`, `Flip`, `Gather`, `Halves`, `Loop`, `Morph`, `Phases`, `Scan`, `Steps`, `Swirl`, `Trace`, `Wave`
 
 ## License
 
