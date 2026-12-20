@@ -180,53 +180,7 @@ const DOTS = [
   }),
 ];
 
-const GRIDS = [
-  entry({
-    description: "A beam sweeping clockwise across a five-by-five grid.",
-    isNew: true,
-    name: "Beacon",
-    slug: "beacon",
-    speed: { max: 3000, min: 400 },
-  }),
-  entry({
-    description: "Four petals turning around a hollow center.",
-    isNew: true,
-    name: "Bloom",
-    slug: "bloom",
-    speed: { max: 4600, min: 600 },
-  }),
-  entry({
-    description: "Two mirrored trails crossing at the center of a grid.",
-    isNew: true,
-    name: "Knot",
-    slug: "knot",
-    speed: { max: 5400, min: 700 },
-  }),
-  entry({
-    description:
-      "Four groups of three blocks stepping around their corners in sync.",
-    isNew: true,
-    name: "Lockstep",
-    slug: "lockstep",
-    speed: { max: 5200, min: 600 },
-  }),
-  entry({
-    description: "Two curved blades spinning around a fixed center pixel.",
-    isNew: true,
-    name: "Pinwheel",
-    slug: "pinwheel",
-    speed: { max: 4800, min: 600 },
-  }),
-  entry({
-    description: "A diamond-shaped wave spreading from the center of a grid.",
-    isNew: true,
-    name: "Tide",
-    slug: "tide",
-    speed: { max: 3500, min: 400 },
-  }),
-];
-
-const SQUARE_GRIDS = [
+const GRID = [
   entry({
     description:
       "A bright square circling an empty center with a fading trail.",
@@ -310,6 +264,20 @@ const SQUARE_GRIDS = [
 
 const PIXELS = [
   entry({
+    description: "A beam sweeping clockwise across a five-by-five grid.",
+    isNew: true,
+    name: "Beacon",
+    slug: "beacon",
+    speed: { max: 3000, min: 400 },
+  }),
+  entry({
+    description: "Four petals turning around a hollow center.",
+    isNew: true,
+    name: "Bloom",
+    slug: "bloom",
+    speed: { max: 4600, min: 600 },
+  }),
+  entry({
     description:
       "Four pixel symbols switching in place on a five-by-five grid.",
     isNew: true,
@@ -333,6 +301,13 @@ const PIXELS = [
     speed: { max: 6400, min: 800 },
   }),
   entry({
+    description: "Two mirrored trails crossing at the center of a grid.",
+    isNew: true,
+    name: "Knot",
+    slug: "knot",
+    speed: { max: 5400, min: 700 },
+  }),
+  entry({
     description: "Parallel bands bending as they turn inside a disc.",
     isNew: true,
     name: "Lenticular",
@@ -353,10 +328,25 @@ const PIXELS = [
     speed: { max: 2400, min: 300 },
   }),
   entry({
+    description:
+      "Four groups of three blocks stepping around their corners in sync.",
+    isNew: true,
+    name: "Lockstep",
+    slug: "lockstep",
+    speed: { max: 5200, min: 600 },
+  }),
+  entry({
     description: "A dithered gradient turning inside a diamond.",
     isNew: true,
     name: "Offset",
     slug: "offset",
+    speed: { max: 4800, min: 600 },
+  }),
+  entry({
+    description: "Two curved blades spinning around a fixed center pixel.",
+    isNew: true,
+    name: "Pinwheel",
+    slug: "pinwheel",
     speed: { max: 4800, min: 600 },
   }),
   entry({
@@ -372,6 +362,13 @@ const PIXELS = [
     name: "Stencil",
     slug: "stencil",
     speed: { max: 4300, min: 500 },
+  }),
+  entry({
+    description: "A diamond-shaped wave spreading from the center of a grid.",
+    isNew: true,
+    name: "Tide",
+    slug: "tide",
+    speed: { max: 3500, min: 400 },
   }),
   entry({
     description: "A dithered shadow passing over a disc.",
@@ -564,8 +561,7 @@ const SHAPES = [
 export const SPINNER_GROUPS = [
   { items: RINGS, label: "Rings & Arcs" },
   { items: DOTS, label: "Dots" },
-  { items: GRIDS, label: "Grids" },
-  { items: SQUARE_GRIDS, label: "Square grids" },
+  { items: GRID, label: "Grid" },
   { items: PIXELS, label: "Pixels" },
   { items: RADIAL, label: "Radial" },
   { items: SHAPES, label: "Shapes" },
