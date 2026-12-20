@@ -84,18 +84,51 @@ const misplacedFrames =
   const sprite = animation.effect.target;
   const style = getComputedStyle(sprite);
   const failures = [];
-  for (let step = 0; step < 2 * count; step++) {
-    const frame = Math.floor(step / 2);
-    animation.currentTime = duration * step / (2 * count);
-    const y = parseFloat(style.maskPosition.split(" ")[1]);
-    const height = parseFloat(style.maskSize.split(" ")[1]) / 100;
-    const actual = y * (height - 1) / 100;
-    if (!(Math.abs(actual - frame) < 0.001)) failures.push({ name, frame, actual });
+  for (const size of [16, 20, 24, 40, 48, 96]) {
+    spinner.style.setProperty("--ld-size", size + "px");
+    const height = sprite.getBoundingClientRect().height;
+    if (!height || height > size || parseFloat(style.maskSize.split(" ")[1]) !== count * 100) {
+      failures.push({ name, size, height });
+    }
+    for (let step = 0; step <= 2 * count; step++) {
+      const frame = Math.floor(step / 2) % count;
+      animation.currentTime = duration * step / (2 * count);
+      const y = parseFloat(style.maskPosition.split(" ")[1]);
+      if (!(Math.abs(y + frame * height) < 0.001)) failures.push({ name, size, frame, y });
+    }
   }
   return failures;
 })`);
 test("each pixel spinner advances exactly one mask frame per step", () => {
   assert.deepEqual(misplacedFrames, []);
+});
+
+const invisiblePixels =
+  evaluate(`Object.keys(${JSON.stringify(frameCounts)}).filter(name => {
+    const root = document.getElementById(name).firstElementChild;
+    const sprite = root.firstElementChild.firstElementChild;
+    return getComputedStyle(sprite).backgroundColor !== getComputedStyle(root).color;
+  })`);
+test("pixel masks use the foreground color in the active palette", () => {
+  assert.deepEqual(invisiblePixels, []);
+});
+
+const compactPixels = evaluate(`[16, 20, 24].map(size => {
+  const drawing = name => {
+    const root = document.getElementById(name).firstElementChild;
+    root.style.setProperty("--ld-size", size + "px");
+    return root.firstElementChild;
+  };
+  const beacon = drawing("beacon");
+  const pitch = parseFloat(getComputedStyle(beacon).maskSize);
+  const vaultWidth = drawing("vault").getBoundingClientRect().width;
+  return { columns: beacon.getBoundingClientRect().width / pitch, vaultWidth };
+})`);
+test("small pixel spinners fit all five Beacon columns and a center pixel for Vault", () => {
+  for (const { columns, vaultWidth } of compactPixels) {
+    assert.equal(columns, 5);
+    assert.equal(vaultWidth % 2, 1);
+  }
 });
 
 const latePeaks =

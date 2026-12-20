@@ -55,6 +55,35 @@ test.each(Object.entries(masks))(
   }
 );
 
+test("Hourglass keeps the space outside its two chambers empty", () => {
+  const { at } = decode(masks.hourglass);
+  for (let frame = 0; frame < masks.hourglass.count; frame++) {
+    for (let x = -2; x <= 2; x++) {
+      for (let y = -2; y <= 2; y++) {
+        expect(at(x, y, frame) > 0).toBe(Math.abs(x) <= Math.abs(y));
+      }
+    }
+  }
+});
+
+test("Tide reaches each ring in turn and clears the corners before restarting", () => {
+  const { at } = decode(masks.tide);
+  const { count } = masks.tide;
+  const wave = Array.from({ length: count }, (_, frame) => at(0, 0, frame));
+  expect(wave[0]).toBeGreaterThan(wave[1]);
+  expect(wave[1]).toBeGreaterThan(wave[2]);
+  expect(wave[2]).toBeGreaterThan(wave[3]);
+  expect(new Set(wave.slice(3)).size).toBe(1);
+  for (let x = -2; x <= 2; x++) {
+    for (let y = -2; y <= 2; y++) {
+      const delay = Math.abs(x) + Math.abs(y);
+      for (let frame = 0; frame < count; frame++) {
+        expect(at(x, y, frame)).toBe(wave[(frame + count - delay) % count]);
+      }
+    }
+  }
+});
+
 test("Portal keeps the same circular footprint throughout its loop", () => {
   const { at } = decode(masks.portal);
   const radius = (masks.portal.side - 1) / 2;

@@ -104,25 +104,17 @@ export function pixels(count: number, light: Light, side: number = PIXEL_SIDE) {
 
 export function matrix(
   count: number,
-  light: Light,
+  light: (x: number, y: number, time: number) => number | null,
   base = 0.1,
   cells: 5 | 7 = 5
 ) {
-  const { pitch, side } = matrixGrid(cells);
-  const center = (side - 1) / 2;
-  return pixels(
+  const mask = pixels(
     count,
-    (x, y, t, threshold) => {
-      const col = x + center;
-      const row = y + center;
-      if ((col + 1) % pitch === 0 || (row + 1) % pitch === 0) {
-        return 0;
-      }
-      const index = (i: number) => Math.floor(i / pitch) - (cells - 1) / 2;
-      const level =
-        base + (1 - base) * light(index(col), index(row), t, threshold);
-      return level >= 0.83 ? level : level * (0.72 + 0.9 * threshold);
+    (x, y, t) => {
+      const level = light(x, y, t);
+      return level === null ? 0 : base + (1 - base) * level;
     },
-    side
+    cells
   );
+  return { ...mask, grid: matrixGrid(cells) };
 }
