@@ -1,12 +1,6 @@
 import { squareGrid } from "./geometry";
 import { animation, SIZE, type SpinnerName, STEP_VAR, stagger } from "./motion";
 
-export const CLOCKWISE_CORNERS = [
-  [0, null, 1],
-  [null, null, null],
-  [3, null, 2],
-];
-
 export function squareGridCss(name: SpinnerName, count: number) {
   const { pitch, side, tile } = squareGrid(count);
   const spacing = `calc(${SIZE} * ${pitch} / ${side})`;

@@ -1,7 +1,13 @@
 import { SquareSpinner } from "./frame";
 import { animation, STEP_VAR } from "./motion";
-import { CLOCKWISE_CORNERS } from "./squares";
 import type { SpinnerProps } from "./types";
+
+const ROWS = [
+  [0, null, null, 1],
+  [null, null, null, null],
+  [null, null, null, null],
+  [3, null, null, 2],
+];
 
 const css = `
 .ld2-turn-cell {
@@ -10,9 +16,10 @@ const css = `
 }
 
 @keyframes ld2-turn-step {
-  0%, 6% { transform: translateX(0); }
-  44%, 56% { transform: translateX(var(--ld-pitch)); }
-  94%, 100% { transform: translateX(calc(2 * var(--ld-pitch))); }
+  0%, 4% { transform: translateX(0); }
+  29%, 37% { transform: translateX(var(--ld-pitch)); }
+  63%, 71% { transform: translateX(calc(2 * var(--ld-pitch))); }
+  96%, 100% { transform: translateX(calc(3 * var(--ld-pitch))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -23,12 +30,5 @@ const css = `
 `;
 
 export function Turn(props: SpinnerProps) {
-  return (
-    <SquareSpinner
-      css={css}
-      name="turn"
-      props={props}
-      rows={CLOCKWISE_CORNERS}
-    />
-  );
+  return <SquareSpinner css={css} name="turn" props={props} rows={ROWS} />;
 }

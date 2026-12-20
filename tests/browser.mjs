@@ -98,12 +98,16 @@ test("each pixel spinner advances exactly one mask frame per step", () => {
 });
 
 const squareFailures = evaluate(`[
-  ["circuit", 8], ["loom", 16], ["echo", 25]
-].flatMap(([name, count]) => {
+  ["circuit", 4, 12], ["clasp", 4, 12], ["pivot", 4, 16], ["spiral", 4, 16],
+  ["turn", 4, 4], ["loom", 4, 16], ["echo", 5, 25]
+].flatMap(([name, side, count]) => {
   const spinner = document.getElementById(name).firstElementChild;
-  const cells = [...spinner.firstElementChild.children];
+  const grid = spinner.firstElementChild;
+  const cells = [...grid.children];
   return [14, 16, 24, 48].filter(size => {
     spinner.style.setProperty("--ld-size", size + "px");
+    const { gridTemplateColumns, gridTemplateRows } = getComputedStyle(grid);
+    if (gridTemplateColumns !== gridTemplateRows || gridTemplateColumns.split(" ").length !== side) return true;
     const boxes = cells.map(cell => cell.getBoundingClientRect());
     return cells.length !== count || cells.some((cell, i) => {
       const { width, height, x, y } = boxes[i];
@@ -132,16 +136,42 @@ const circuit = evaluate(`(() => {
     return peak.gridRowStart + "/" + peak.gridColumnStart;
   });
 })()`);
-test("Circuit lights all eight positions clockwise around an empty center", () => {
+test("Circuit lights all twelve positions clockwise around an empty center", () => {
   assert.deepEqual(circuit, [
     "1/1",
     "1/2",
     "1/3",
-    "2/3",
-    "3/3",
-    "3/2",
+    "1/4",
+    "2/4",
+    "3/4",
+    "4/4",
+    "4/3",
+    "4/2",
+    "4/1",
     "3/1",
     "2/1",
+  ]);
+});
+
+const pivot = evaluate(`(() => {
+  const grid = document.querySelector("#pivot .ld2-pivot-drawing");
+  const animations = grid.getAnimations({subtree: true});
+  const { duration } = animations[0].effect.getTiming();
+  return Array.from({length: 6}, (_, i) => {
+    for (const a of animations) a.currentTime = duration * i / 6;
+    return [...grid.children].flatMap((cell, index) =>
+      Number(getComputedStyle(cell).opacity) > 0.9 ? [index] : []
+    );
+  });
+})()`);
+test("Pivot keeps four squares aligned through the center at each step", () => {
+  assert.deepEqual(pivot, [
+    [0, 5, 10, 15],
+    [1, 5, 10, 14],
+    [2, 6, 9, 13],
+    [3, 6, 9, 12],
+    [6, 7, 8, 9],
+    [4, 5, 10, 11],
   ]);
 });
 

@@ -224,7 +224,6 @@ function squareGuide(count: number) {
     lattice(count, (24 * Math.round((size * pitch) / side)) / size);
 }
 
-const threeSquares = squareGuide(3);
 const fourSquares = squareGuide(4);
 const fiveSquares = squareGuide(5);
 const five = matrixGuide(5);
@@ -301,9 +300,9 @@ const guides: Record<
     />
   )),
   cipher: five,
-  circuit: threeSquares,
+  circuit: fourSquares,
   "circular-dots": orbit(9.75),
-  clasp: threeSquares,
+  clasp: fourSquares,
   classic: (
     <>
       <circle r="5.53" />
@@ -417,7 +416,7 @@ const guides: Record<
   ),
   phases: orbit(10),
   pinwheel: five,
-  pivot: threeSquares,
+  pivot: fourSquares,
   portal: pixelDisc,
   pulse: (
     <>
@@ -440,7 +439,7 @@ const guides: Record<
     </>
   ),
   snake: arc,
-  spiral: threeSquares,
+  spiral: fourSquares,
   split: (
     <>
       <circle r={SPLIT.radius} />
@@ -473,7 +472,7 @@ const guides: Record<
       {handles("M5.7 -10.5h2.65M10.5 -5.7v-2.65", [8.35, -10.5], [10.5, -8.35])}
     </>
   ),
-  turn: threeSquares,
+  turn: fourSquares,
   umbra: pixelDisc,
   vault: (
     <path

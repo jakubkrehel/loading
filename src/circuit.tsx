@@ -3,14 +3,15 @@ import { squareCss } from "./squares";
 import type { SpinnerProps } from "./types";
 
 const ROWS = [
-  [0, 1, 2],
-  [7, null, 3],
-  [6, 5, 4],
+  [0, 1, 2, 3],
+  [11, null, null, 4],
+  [10, null, null, 5],
+  [9, 8, 7, 6],
 ];
 
 const css = squareCss(
   "circuit",
-  8,
+  12,
   `
   from { opacity: 1; }
   to { opacity: 0.14; }

@@ -300,7 +300,8 @@ const SQUARE_GRIDS = [
     speed: { max: 4000, min: 500 },
   }),
   entry({
-    description: "A line of three squares turning around a fixed center.",
+    description:
+      "A line of four squares turning through the center of the grid.",
     isNew: true,
     name: "Pivot",
     slug: "pivot",
@@ -330,7 +331,7 @@ const SQUARE_GRIDS = [
   }),
   entry({
     description:
-      "Nine squares lighting up in a spiral, then going dark in the same order.",
+      "Sixteen squares lighting up in a spiral, then going dark in the same order.",
     isNew: true,
     name: "Spiral",
     slug: "spiral",
@@ -344,8 +345,7 @@ const SQUARE_GRIDS = [
     speed: { max: 3000, min: 400 },
   }),
   entry({
-    description:
-      "Four squares stepping from the corners to the midpoints and back.",
+    description: "Four squares stepping clockwise along the edges of a grid.",
     isNew: true,
     name: "Turn",
     slug: "turn",
