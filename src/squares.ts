@@ -45,35 +45,11 @@ export function squareStepDelay(name: SpinnerName, beats: number) {
 
 type SquareBeat = number | "fixed" | null;
 type SquareRows = readonly (readonly SquareBeat[])[];
-type SquareMotion = { dim: number; length: number } | { keyframes: string };
-
-function squareMotion(name: SpinnerName, beats: number, motion: SquareMotion) {
-  if ("keyframes" in motion) {
-    return {
-      delay: stagger(name, beats),
-      keyframes: motion.keyframes,
-      timing: "ease-in-out",
-    };
-  }
-
-  const { dim, length } = motion;
-  if (!Number.isInteger(length) || length < 1 || length >= beats) {
-    throw new RangeError(`${name} needs a trail of 1 to ${beats - 1} beats`);
-  }
-  return {
-    delay: squareStepDelay(name, beats),
-    keyframes: `
-  from { opacity: 1; }
-  ${(length * 100) / beats}%, to { opacity: ${dim}; }
-`,
-    timing: `steps(${length})`,
-  };
-}
 
 export function squarePattern(
   name: SpinnerName,
   rows: SquareRows,
-  motion: SquareMotion
+  { dim, length }: { dim: number; length: number }
 ) {
   if (rows.some((row) => row.length !== rows.length)) {
     throw new RangeError(`${name} needs a square grid`);
@@ -91,15 +67,19 @@ export function squarePattern(
     }
   }
 
-  const { delay, keyframes, timing } = squareMotion(name, beats, motion);
+  if (!Number.isInteger(length) || length < 1 || length >= beats) {
+    throw new RangeError(`${name} needs a trail of 1 to ${beats - 1} beats`);
+  }
+
   const css = `${squareGridCss(name, rows.length)}
 .ld2-${name}-cell {
-  ${animation(name, `ld2-${name}-pulse`, timing)}
-  animation-delay: ${delay};
+  ${animation(name, `ld2-${name}-pulse`, `steps(${length})`)}
+  animation-delay: ${squareStepDelay(name, beats)};
 }
 
 @keyframes ld2-${name}-pulse {
-${keyframes}
+  from { opacity: 1; }
+  ${(length * 100) / beats}%, to { opacity: ${dim}; }
 }
 
 @media (prefers-reduced-motion: reduce) {

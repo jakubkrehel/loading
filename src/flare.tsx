@@ -11,12 +11,7 @@ const pattern = squarePattern(
     [null, 2, 0, 2, null],
     [3, null, 1, null, 3],
   ],
-  {
-    keyframes: `
-  0%, 100% { opacity: 1; }
-  42%, 82% { opacity: 0.18; }
-`,
-  }
+  { dim: 0.18, length: 2 }
 );
 
 export function Flare(props: SpinnerProps) {

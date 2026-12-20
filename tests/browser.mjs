@@ -103,7 +103,7 @@ const squareGrids = {
   diamond: { side: 5, cells: 8, steps: 4 },
   drizzle: { side: 5, cells: 25, steps: 10 },
   echo: { side: 5, cells: 25, steps: 3 },
-  flare: { side: 5, cells: 17 },
+  flare: { side: 5, cells: 17, steps: 4 },
   loom: { side: 4, cells: 16, steps: 4 },
   meter: { side: 5, cells: 25, steps: 10 },
   ribbon: { side: 5, cells: 25, steps: 7 },
@@ -149,7 +149,6 @@ test("square grids keep solid, separated cells in the foreground color", () => {
 
 const stepFailures =
   evaluate(`Object.entries(${JSON.stringify(squareGrids)}).flatMap(([name, { steps }]) => {
-  if (!steps) return [];
   const grid = document.querySelector("#" + name + " .ld2-" + name + "-drawing");
   const animations = grid.getAnimations({subtree: true});
   const { duration } = animations[0].effect.getTiming();
@@ -179,19 +178,25 @@ const flare = evaluate(`(() => {
   const side = center.getBoundingClientRect().width;
   const animations = grid.getAnimations({subtree: true});
   const { duration } = animations[0].effect.getTiming();
-  const levels = new Set();
-  for (let i = 0; i < 32; i++) {
-    for (const a of animations) a.currentTime = duration * i / 32;
-    if (getComputedStyle(center).opacity !== "1" || cells.some(cell => {
+  return Array.from({length: 4}, (_, i) => {
+    for (const a of animations) a.currentTime = duration * i / 4;
+    if (cells.some(cell => {
       const { width, height } = cell.getBoundingClientRect();
       return width !== side || height !== side;
-    })) return { frame: i };
-    levels.add(getComputedStyle(cells[0]).opacity);
-  }
-  return { fades: levels.size > 2 };
+    })) return "resized";
+    return cells.filter(cell => getComputedStyle(cell).opacity === "1").map(cell => {
+      const style = getComputedStyle(cell);
+      return style.gridRowStart + "/" + style.gridColumnStart;
+    });
+  });
 })()`);
-test("Flare fades with full-size squares and a steady center", () => {
-  assert.deepEqual(flare, { fades: true });
+test("Flare lights a plus then an X with full-size squares and a steady center", () => {
+  assert.deepEqual(flare, [
+    ["2/3", "3/2", "3/3", "3/4", "4/3"],
+    ["1/3", "3/1", "3/3", "3/5", "5/3"],
+    ["2/2", "2/4", "3/3", "4/2", "4/4"],
+    ["1/1", "1/5", "3/3", "5/1", "5/5"],
+  ]);
 });
 
 const circuit = evaluate(`(() => {
