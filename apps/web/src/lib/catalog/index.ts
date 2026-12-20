@@ -271,13 +271,6 @@ const SQUARE_GRIDS = [
     speed: { max: 4000, min: 500 },
   }),
   entry({
-    description: "Scattered squares flaring up in turn.",
-    isNew: true,
-    name: "Glint",
-    slug: "glint",
-    speed: { max: 4800, min: 600 },
-  }),
-  entry({
     description: "Alternating rows of light passing in opposite directions.",
     isNew: true,
     name: "Loom",

@@ -32,7 +32,6 @@ export { Fill } from "./fill";
 export { Flare } from "./flare";
 export { Flip } from "./flip";
 export { Gather } from "./gather";
-export { Glint } from "./glint";
 export { Glyph } from "./glyph";
 export { Halves } from "./halves";
 export { Hexad } from "./hexad";

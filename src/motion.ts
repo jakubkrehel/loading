@@ -38,7 +38,6 @@ export const SPINNER_MOTION = {
   flare: 2000,
   flip: 1200,
   gather: 1600,
-  glint: 2400,
   glyph: 3200,
   halves: 3200,
   hexad: 2400,

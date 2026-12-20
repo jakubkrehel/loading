@@ -359,7 +359,6 @@ const guides: Record<
       <path d="M0 0L7.44 7.44" />
     </>
   ),
-  glint: fourSquares,
   glyph: lattice(5, (24 * GLYPH_PITCH) / PIXEL_SIDE),
   halves: (
     <>

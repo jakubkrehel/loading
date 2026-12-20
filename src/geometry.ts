@@ -85,7 +85,6 @@ const spansOn24UnitGrid: Record<
   flare: [24, 20],
   flip: [squareSide, 16],
   gather: [26, 18],
-  glint: [24, 20],
   glyph: [24, 21],
   halves: [21, 21],
   hexad: [22, 21],

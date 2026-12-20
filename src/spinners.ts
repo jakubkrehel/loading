@@ -26,7 +26,6 @@ import { Fill } from "./fill";
 import { Flare } from "./flare";
 import { Flip } from "./flip";
 import { Gather } from "./gather";
-import { Glint } from "./glint";
 import { Glyph } from "./glyph";
 import { Halves } from "./halves";
 import { Hexad } from "./hexad";
@@ -99,7 +98,6 @@ export const SPINNERS = {
   flare: Flare,
   flip: Flip,
   gather: Gather,
-  glint: Glint,
   glyph: Glyph,
   halves: Halves,
   hexad: Hexad,
