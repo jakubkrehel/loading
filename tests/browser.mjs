@@ -97,21 +97,45 @@ test("each pixel spinner advances exactly one mask frame per step", () => {
   assert.deepEqual(misplacedFrames, []);
 });
 
-const squareFailures = evaluate(`[
-  ["circuit", 4, 12], ["loom", 4, 16], ["echo", 5, 25]
-].flatMap(([name, side, count]) => {
+const squareGrids = {
+  circuit: { side: 4, cells: 12, steps: 12 },
+  counterturn: { side: 4, cells: 16, steps: 12 },
+  diamond: { side: 5, cells: 8, steps: 4 },
+  drizzle: { side: 5, cells: 25, steps: 10 },
+  echo: { side: 5, cells: 25, steps: 3 },
+  flare: { side: 5, cells: 17 },
+  loom: { side: 4, cells: 16, steps: 4 },
+  meter: { side: 5, cells: 25, steps: 10 },
+  ribbon: { side: 5, cells: 25, steps: 7 },
+  slalom: { side: 4, cells: 16, steps: 16 },
+  sweep: { side: 5, cells: 25, steps: 16 },
+};
+
+if (process.env.AGENT_BROWSER_ARGS?.includes("--force-high-contrast")) {
+  const forcedColors = evaluate(
+    'matchMedia("(forced-colors: active)").matches'
+  );
+  test("Chrome applied the requested high-contrast palette", () => {
+    assert.ok(forcedColors);
+  });
+}
+
+const squareFailures =
+  evaluate(`Object.entries(${JSON.stringify(squareGrids)}).flatMap(([name, { side, cells: count }]) => {
   const spinner = document.getElementById(name).firstElementChild;
   const grid = spinner.firstElementChild;
   const cells = [...grid.children];
-  return [14, 16, 24, 48].filter(size => {
+  return [2, 6, 7, 8, 9, 10.75, 13.75, 14, 16, 20, 24, 48, 96].filter(size => {
     spinner.style.setProperty("--ld-size", size + "px");
+    const frame = spinner.getBoundingClientRect();
     const { gridTemplateColumns, gridTemplateRows } = getComputedStyle(grid);
     if (gridTemplateColumns !== gridTemplateRows || gridTemplateColumns.split(" ").length !== side) return true;
     const boxes = cells.map(cell => cell.getBoundingClientRect());
     return cells.length !== count || cells.some((cell, i) => {
-      const { width, height, x, y } = boxes[i];
+      const { width, height, x, y, right, bottom } = boxes[i];
       const style = getComputedStyle(cell);
       return !width || width !== height || width !== boxes[0].width ||
+        x < frame.left || y < frame.top || right > frame.right || bottom > frame.bottom ||
         cell.children.length || style.borderRadius !== "0px" ||
         style.backgroundColor !== style.color || style.maskImage !== "none" ||
         boxes.some((other, j) => i !== j &&
@@ -119,29 +143,55 @@ const squareFailures = evaluate(`[
     });
   }).map(size => ({ name, size }));
 })`);
-test("square grids keep solid, sharp, separated cells at small sizes", () => {
+test("square grids keep solid, separated cells in the foreground color", () => {
   assert.deepEqual(squareFailures, []);
 });
 
-const stepFailures = evaluate(`Object.entries({
-  circuit: 12, counterturn: 12, diamond: 4, drizzle: 10, echo: 3,
-  loom: 4, meter: 10, ribbon: 7, slalom: 16, sweep: 16
-}).flatMap(([name, count]) => {
+const stepFailures =
+  evaluate(`Object.entries(${JSON.stringify(squareGrids)}).flatMap(([name, { steps }]) => {
+  if (!steps) return [];
   const grid = document.querySelector("#" + name + " .ld2-" + name + "-drawing");
   const animations = grid.getAnimations({subtree: true});
   const { duration } = animations[0].effect.getTiming();
   const sample = frame => {
-    for (const a of animations) a.currentTime = duration * frame / count;
-    return Array.from(grid.children, cell => getComputedStyle(cell).opacity).join(",");
+    for (const a of animations) a.currentTime = duration * frame / steps;
+    return animations.map(a => getComputedStyle(a.effect.target).opacity);
   };
-  for (let i = 0; i < count; i++) {
+  const seen = new Set();
+  for (let i = 0; i < steps; i++) {
     const start = sample(i);
-    if (start !== sample(i + 0.99) || start === sample(i + 1)) return [name];
+    const frame = start.join();
+    if (!start.includes("1") || seen.has(frame) || frame !== sample(i + 0.99).join()) {
+      return [{ name, beat: i }];
+    }
+    seen.add(frame);
   }
   return [];
 })`);
-test("stepped square grids hold each frame until the next beat", () => {
+test("each step holds a distinct frame with a fully lit square", () => {
   assert.deepEqual(stepFailures, []);
+});
+
+const flare = evaluate(`(() => {
+  const grid = document.querySelector("#flare .ld2-flare-drawing");
+  const cells = [...grid.children];
+  const center = cells[8];
+  const side = center.getBoundingClientRect().width;
+  const animations = grid.getAnimations({subtree: true});
+  const { duration } = animations[0].effect.getTiming();
+  const levels = new Set();
+  for (let i = 0; i < 32; i++) {
+    for (const a of animations) a.currentTime = duration * i / 32;
+    if (getComputedStyle(center).opacity !== "1" || cells.some(cell => {
+      const { width, height } = cell.getBoundingClientRect();
+      return width !== side || height !== side;
+    })) return { frame: i };
+    levels.add(getComputedStyle(cells[0]).opacity);
+  }
+  return { fades: levels.size > 2 };
+})()`);
+test("Flare fades with full-size squares and a steady center", () => {
+  assert.deepEqual(flare, { fades: true });
 });
 
 const circuit = evaluate(`(() => {

@@ -29,6 +29,11 @@ jobs:
       - run: pnpm check
       - run: pnpm test
       - run: pnpm typecheck
+      - name: Test spinners in high-contrast Chrome
+        env:
+          AGENT_BROWSER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          AGENT_BROWSER_ARGS: --force-high-contrast
+        run: npm exec --yes --package=agent-browser@0.45.1 -- pnpm test:browser
       - name: Install consumer example
         working-directory: examples/consumer
         run: npm ci
