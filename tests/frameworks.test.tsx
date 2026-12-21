@@ -1,9 +1,49 @@
 import { describe, expect, it } from "vitest";
 import { drawing } from "../frameworks/drawings";
 import { component } from "../frameworks/templates";
+import { Arc } from "../src/arc";
 import { Phases } from "../src/phases";
+import { Radar } from "../src/radar";
 
 describe("native templates", () => {
+  it("rejects static drawings with dynamic options or SVG ids", () => {
+    expect(() => drawing("radar", Radar, "static")).toThrow(
+      "Missing easing binding"
+    );
+    expect(() => drawing("phases", Phases, "static")).toThrow("SVG id binding");
+  });
+
+  it("requires a binding for each declared option", () => {
+    expect(() =>
+      drawing("arc", Arc, ({ spin }) => <svg {...spin()} />)
+    ).toThrow("Missing cap binding");
+  });
+
+  it("rejects artwork missing a local SVG reference", () => {
+    expect(() =>
+      drawing("phases", Phases, ({ id }) => (
+        <svg>
+          <mask {...id} />
+        </svg>
+      ))
+    ).toThrow("SVG mask binding");
+  });
+
+  it("rejects bindings for undeclared options", () => {
+    expect(() =>
+      drawing("phases", Phases, ({ spin }) => <svg {...spin()} />)
+    ).toThrow("Unexpected easing binding");
+  });
+
+  it("rejects an unused attribute", () => {
+    expect(() =>
+      drawing("arc", Arc, ({ spin, stroke }) => {
+        spin();
+        return <svg {...stroke} />;
+      })
+    ).toThrow("Unused class binding");
+  });
+
   const sharedMask = drawing("phases", Phases, ({ id, mask }) => (
     <svg>
       <defs>

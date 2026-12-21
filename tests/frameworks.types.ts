@@ -5,6 +5,13 @@ import type { SPINNERS as VueSpinners } from "loading-dev/vue";
 import type { ComponentProps } from "svelte";
 import { expectTypeOf } from "vitest";
 import type { PublicProps } from "vue";
+import type { Bindings } from "../src/bindings";
+
+expectTypeOf<Record<never, never>>().not.toExtend<Bindings["stroke"]>();
+expectTypeOf<Record<never, never>>().not.toExtend<
+  ReturnType<Bindings["spin"]>
+>();
+expectTypeOf<{ "data-ld-fill": string }>().not.toExtend<Bindings["mask"]>();
 
 type Expected = {
   [S in SpinnerName]: Omit<

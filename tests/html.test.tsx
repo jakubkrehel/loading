@@ -6,7 +6,7 @@ import { Phases, artwork as phasesDrawing } from "../src/phases";
 import { Radar, artwork as radarDrawing } from "../src/radar";
 
 describe("standalone HTML", () => {
-  const arc = htmlArtwork(drawing("arc", Arc, arcDrawing), Arc);
+  const arc = htmlArtwork(drawing("arc", Arc, arcDrawing));
 
   it("copies the actual artwork and CSS with the selected controls", () => {
     const html = htmlExample(
@@ -55,8 +55,8 @@ describe("standalone HTML", () => {
   });
 
   it.each([
-    htmlArtwork(drawing("radar", Radar, radarDrawing), Radar),
-    htmlArtwork(drawing("phases", Phases, phasesDrawing), Phases),
+    htmlArtwork(drawing("radar", Radar, radarDrawing)),
+    htmlArtwork(drawing("phases", Phases, phasesDrawing)),
   ])("keeps each $slug SVG reference in its own tree", (artwork) => {
     const html = htmlExample(artwork, [{ size: 16 }, { size: 32 }]);
     const roots = [

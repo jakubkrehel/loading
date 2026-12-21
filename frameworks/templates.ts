@@ -1,8 +1,41 @@
+import type { SpinnerOptions } from "../src/options.ts";
 import type { Drawing } from "./drawings.ts";
 
 export type Framework = "astro" | "svelte" | "vue";
 
-function artwork({ markup, slots, doubleRow }: Drawing, framework: Framework) {
+function switchLayout(
+  framework: Framework,
+  prop: keyof SpinnerOptions,
+  variants: Drawing["variants"]
+) {
+  const [initial, ...alternatives] = variants;
+  let body = framework === "astro" ? `(${initial.markup})` : initial.markup;
+  for (const { markup, options } of alternatives) {
+    const test = `props.${prop} === '${options[prop]}'`;
+    switch (framework) {
+      case "astro":
+        body = `${test} ? (${markup}) : ${body}`;
+        break;
+      case "svelte":
+        body = `{#if ${test}}${markup}{:else}${body}{/if}`;
+        break;
+      case "vue":
+        body = `<template v-if="${test}">${markup}</template><template v-else>${body}</template>`;
+        break;
+      default:
+        throw new Error(`Unknown framework ${framework}`);
+    }
+  }
+  return framework === "astro" ? `{${body}}` : body;
+}
+
+function artwork(
+  { markup, slots, layout, variants }: Drawing,
+  framework: Framework
+) {
+  if (layout && "switchOn" in layout) {
+    return switchLayout(framework, layout.switchOn, variants);
+  }
   let body = markup;
   for (const { marker, attribute, expression } of slots) {
     const binding =
@@ -11,20 +44,13 @@ function artwork({ markup, slots, doubleRow }: Drawing, framework: Framework) {
         : `${attribute}={${expression}}`;
     body = body.replaceAll(marker, binding);
   }
-  if (!doubleRow) {
-    return body;
+  if (layout && framework === "vue") {
+    return body.replace(/^<([\w-]+)/, `<$1 :key="props.${layout.key}"`);
   }
-  const test = "props.rows === 'double'";
-  switch (framework) {
-    case "vue":
-      return `<template v-if="${test}">${doubleRow}</template><template v-else>${body}</template>`;
-    case "astro":
-      return `{${test} ? (${doubleRow}) : (${body})}`;
-    case "svelte":
-      return `{#if ${test}}${doubleRow}{:else}${body}{/if}`;
-    default:
-      throw new Error(`Unknown framework ${framework}`);
+  if (layout && framework === "svelte") {
+    return `{#key props.${layout.key}}${body}{/key}`;
   }
+  return body;
 }
 
 export function component(drawing: Drawing, framework: Framework) {
@@ -42,7 +68,7 @@ ${hasId ? 'import { useId } from "vue";\nconst uid = useId();' : ""}
 const props = defineProps(${JSON.stringify(props)});
 </script>
 <template>
-  <span aria-hidden="true" class="ld2-${slug}" :style="spinnerStyle(props)"${slug === "leap" ? ' :key="props.size"' : ""}>${body}</span>
+  <span aria-hidden="true" class="ld2-${slug}" :style="spinnerStyle(props)">${body}</span>
 </template>`;
   }
 
@@ -68,5 +94,5 @@ const style = $derived(spinnerStyle(props));
   style:color={style.color}
   style:--ld-duration={style["--ld-duration"]}
   style:--ld-play-state={style["--ld-play-state"]}
->${slug === "leap" ? `{#key props.size}${body}{/key}` : body}</span>`;
+>${body}</span>`;
 }

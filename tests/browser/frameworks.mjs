@@ -35,17 +35,10 @@ const react = renderToStaticMarkup(
 );
 
 function mismatches(_, expectedHTML) {
-  const expected = new DOMParser()
-    .parseFromString(expectedHTML, "text/html")
-    .querySelector("main");
-  const actual = document.querySelector("main").cloneNode(true);
-  if (actual.childElementCount !== expected.childElementCount) {
-    throw new Error("Missing or unexpected indicators");
-  }
-
-  for (const main of [expected, actual]) {
-    const ids = new Set();
-    for (const svg of main.querySelectorAll("svg")) {
+  function normalize(host, ids) {
+    const indicator = host.shadowRoot?.firstElementChild ?? host;
+    const root = indicator.cloneNode(true);
+    for (const svg of root.querySelectorAll("svg")) {
       const targets = new Map();
       for (const target of svg.querySelectorAll("[id]")) {
         const { id } = target;
@@ -69,20 +62,42 @@ function mismatches(_, expectedHTML) {
         }
       }
     }
-    for (const node of main.querySelectorAll("[style]")) {
+    for (const node of [root, ...root.querySelectorAll("[style]")]) {
       node.setAttribute("style", node.style.cssText);
     }
-    const comments = document.createTreeWalker(main, NodeFilter.SHOW_COMMENT);
-    const markers = [];
-    while (comments.nextNode()) {
-      markers.push(comments.currentNode);
+    const walker = document.createTreeWalker(root);
+    const ignored = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (
+        node.nodeType === Node.COMMENT_NODE ||
+        (node.nodeType === Node.TEXT_NODE && !node.textContent.trim())
+      ) {
+        ignored.push(node);
+      }
     }
-    for (const marker of markers) {
-      marker.remove();
+    for (const node of ignored) {
+      node.remove();
     }
+    return root;
   }
-  return Array.from(expected.children).flatMap((node, i) =>
-    node.isEqualNode(actual.children[i]) ? [] : [node.className]
+
+  function indicators(page) {
+    const ids = new Set();
+    return Array.from(page.querySelectorAll("main > :not(style)"), (host) =>
+      normalize(host, host.shadowRoot ? new Set() : ids)
+    );
+  }
+
+  const expected = indicators(
+    new DOMParser().parseFromString(expectedHTML, "text/html")
+  );
+  const actual = indicators(document);
+  if (actual.length !== expected.length) {
+    throw new Error("Missing or unexpected indicators");
+  }
+  return expected.flatMap((node, i) =>
+    node.isEqualNode(actual[i]) ? [] : [node.className]
   );
 }
 
@@ -114,6 +129,8 @@ async function hydrate(_, client) {
   const frame = () => new Promise(requestAnimationFrame);
   await frame();
   const arc = document.querySelector("section .ld2-arc");
+  const leap = document.querySelector("section .ld2-leap");
+  let drawing = leap.firstElementChild;
   const [first] = arc.getAnimations({ subtree: true });
   const states = [];
   for (let i = 0; i < 3; i++) {
@@ -121,12 +138,17 @@ async function hydrate(_, client) {
       document.querySelector("section button").click();
       await frame();
     }
+    if (!leap.isConnected || (i > 0 && leap.firstElementChild === drawing)) {
+      throw new Error("Resizing Leap must replace only its drawing");
+    }
+    drawing = leap.firstElementChild;
     const animations = arc.getAnimations({ subtree: true });
     states.push({
       cap: arc.querySelector("circle").getAttribute("stroke-linecap"),
       count: animations.length,
       duration: first.effect.getTiming().duration,
       same: animations[0] === first,
+      leapSize: leap.getBoundingClientRect().width,
       size: arc.getBoundingClientRect().width,
       state: first.playState,
       steps: document.querySelectorAll("section rect").length,
@@ -163,34 +185,11 @@ describe("spinner examples", () => {
   before(() => install(root));
   after(() => rmSync(root, { recursive: true, force: true }));
 
-  test("copied HTML includes its styles and scopes each SVG reference", async () => {
+  test("copied HTML matches React artwork, motion and scoped SVG references", async () => {
     const html = await standaloneHtml(root, cases);
     assert.doesNotMatch(html, /<script|<link|@import/i);
     checkMotion(html);
-    const broken = measure(
-      () => {
-        const failures = [];
-        for (const host of document.querySelectorAll("main > span")) {
-          const tree = host.shadowRoot ?? host;
-          for (const node of tree.querySelectorAll(
-            '[fill^="url(#"], [mask^="url(#"]'
-          )) {
-            const value =
-              node.getAttribute("mask") ?? node.getAttribute("fill");
-            const target = node
-              .getRootNode()
-              .getElementById(value.slice(5, -1));
-            if (!target || target.closest("svg") !== node.closest("svg")) {
-              failures.push(value);
-            }
-          }
-        }
-        return failures;
-      },
-      null,
-      html
-    );
-    assert.deepEqual(broken, []);
+    assert.deepEqual(measure(mismatches, react, html), []);
   });
 
   for (const framework of ["vue", "astro", "svelte"]) {
@@ -209,12 +208,13 @@ describe("spinner examples", () => {
       });
 
       if (framework !== "astro") {
-        test("hydrates in place and updates without restarting Arc", () => {
+        test("hydrates in place, keeps Arc running and restarts only Leap's drawing", () => {
           const running = {
             cap: "round",
             count: 2,
             duration: 800,
             same: true,
+            leapSize: 20,
             size: 20,
             state: "running",
             steps: 4,
@@ -224,6 +224,7 @@ describe("spinner examples", () => {
             count: 2,
             duration: 1200,
             same: true,
+            leapSize: 32,
             size: 32,
             state: "paused",
             steps: 8,

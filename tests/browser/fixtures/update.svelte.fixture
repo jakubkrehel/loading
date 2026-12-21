@@ -1,5 +1,5 @@
 <script>
-  import { Arc, Steps } from "loading-dev/svelte";
+  import { Arc, Leap, Steps } from "loading-dev/svelte";
 
   let paused = $state(false);
 </script>
@@ -13,5 +13,6 @@
     playState={paused ? "paused" : "running"}
     size={paused ? 32 : 20}
   />
+  <Leap size={paused ? 32 : 20} />
   <Steps rows={paused ? "double" : "single"} />
 </section>

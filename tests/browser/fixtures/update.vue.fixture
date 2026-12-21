@@ -1,5 +1,5 @@
 <script setup>
-import { Arc, Steps } from "loading-dev/vue";
+import { Arc, Leap, Steps } from "loading-dev/vue";
 import { ref } from "vue";
 
 const paused = ref(false);
@@ -15,6 +15,7 @@ const paused = ref(false);
       :play-state="paused ? 'paused' : 'running'"
       :size="paused ? 32 : 20"
     />
+    <Leap :size="paused ? 32 : 20" />
     <Steps :rows="paused ? 'double' : 'single'" />
   </section>
 </template>

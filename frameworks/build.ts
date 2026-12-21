@@ -1,22 +1,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { SPINNERS, type SpinnerName } from "../dist/index.js";
-import {
-  type Artwork,
-  type Drawing,
-  drawing,
-  htmlArtwork,
-} from "./drawings.ts";
+import { drawings } from "./definitions.ts";
+import { type Drawing, htmlArtwork } from "./drawings.ts";
 import { component, type Framework } from "./templates.ts";
 
 const dist = new URL("../dist/", import.meta.url);
-const drawings = await Promise.all(
-  (Object.keys(SPINNERS) as SpinnerName[]).map(async (slug) => {
-    const { artwork }: { artwork?: Artwork } = await import(
-      `../dist/${slug}.js`
-    );
-    return drawing(slug, SPINNERS[slug], artwork);
-  })
-);
 
 function write(path: string, source: string) {
   writeFileSync(new URL(path, dist), `${source.trim()}\n`);
@@ -90,6 +77,6 @@ build("vue");
 const showcase = new URL("../apps/web/build/", import.meta.url);
 mkdirSync(showcase, { recursive: true });
 const html = Object.fromEntries(
-  drawings.map((item) => [item.slug, htmlArtwork(item, SPINNERS[item.slug])])
+  drawings.map((item) => [item.slug, htmlArtwork(item)])
 );
 writeFileSync(new URL("html.json", showcase), JSON.stringify(html));

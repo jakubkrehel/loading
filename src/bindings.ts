@@ -4,17 +4,18 @@ import { spinClass } from "./easing";
 import type { SpinnerName } from "./motion";
 import type { Easing } from "./options";
 
-type TemplateMarker = Record<`data-ld-${string}`, string>;
-type Bound<T> = T | TemplateMarker;
-type Class = Bound<{ className: string }>;
+export type Marker<A extends string> = Record<`data-ld-${A}`, string>;
+type Class = { className: string } | Marker<"class">;
 
 interface Attributes {
-  block: (index: number) => Bound<{ style: CSSProperties }>;
-  fill: Bound<{ fill: string }>;
-  id: Bound<{ id: string }>;
-  mask: Bound<{ mask: string }>;
+  block: (index: number) => { style: CSSProperties } | Marker<"style">;
+  fill: { fill: string } | Marker<"fill">;
+  id: { id: string } | Marker<"id">;
+  mask: { mask: string } | Marker<"mask">;
   spin: (prefix?: string) => Class;
-  stroke: Bound<{ strokeLinecap: ReturnType<typeof linecap> }>;
+  stroke:
+    | { strokeLinecap: ReturnType<typeof linecap> }
+    | Marker<"stroke-linecap">;
   variant: (base: string, prop: "direction" | "origin" | "sweep") => Class;
 }
 
