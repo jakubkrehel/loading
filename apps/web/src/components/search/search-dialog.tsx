@@ -42,12 +42,12 @@ export default function SearchDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <DialogBackdrop className="fixed inset-0 z-50 bg-backdrop transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0" />
+      <DialogBackdrop className="fixed inset-0 z-50 bg-backdrop transition-opacity duration-200 ease-out data-ending-style:opacity-0 data-open:duration-150 data-starting-style:opacity-0" />
       <DialogPopup
         className={cn(
           "fixed top-[18%] left-1/2 z-50 w-[calc(100vw-2.5rem)] max-w-180 -translate-x-1/2",
           "overflow-clip rounded-2xl bg-modal outline-hidden",
-          "popup-transition shadow-custom"
+          "popup-transition shadow-custom data-open:duration-150"
         )}
         finalFocus={() => !navigating.current}
         initialFocus={inputRef}

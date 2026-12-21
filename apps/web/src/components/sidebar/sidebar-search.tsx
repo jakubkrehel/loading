@@ -8,10 +8,6 @@ import UnstyledButton from "@/components/ui/unstyled-button";
 import { useKeysPressed } from "@/lib/use-keys-pressed";
 import { cn } from "@/lib/utils";
 
-function preloadSearch() {
-  import("@/components/search/search-dialog");
-}
-
 const SHORTCUT_KEYS = ["meta", "k"] as const;
 
 function SearchShortcutHint({ enabled }: { enabled: boolean }) {
@@ -38,8 +34,6 @@ export default function SidebarSearch() {
         "border-transparent bg-surface pe-1.5 ps-2 shadow-custom hover-hover:hover:bg-background"
       )}
       onClick={openSearch}
-      onFocus={preloadSearch}
-      onPointerEnter={preloadSearch}
     >
       <MagnifyingGlassIcon
         aria-hidden="true"
