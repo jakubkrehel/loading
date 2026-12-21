@@ -1,7 +1,9 @@
 import { cipher } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("cipher", cipher);
+
 export function Cipher(props: SpinnerProps) {
-  return <PixelSpinner mask={cipher} name="cipher" props={props} />;
+  return renderSpinner(drawing, props);
 }

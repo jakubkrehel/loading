@@ -1,4 +1,4 @@
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { animation, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -28,9 +28,11 @@ const css = `
 }
 `;
 
-export function Hexad(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="hexad" props={props}>
+export const drawing = {
+  name: "hexad",
+  css,
+  artwork() {
+    return (
       <svg
         className="ld2-hexad-drawing"
         fill="currentColor"
@@ -49,6 +51,10 @@ export function Hexad(props: SpinnerProps) {
           </g>
         ))}
       </svg>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Hexad(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

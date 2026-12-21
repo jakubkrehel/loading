@@ -1,6 +1,6 @@
 import { type Bindings, variantClass } from "./bindings";
 import { blockStep, CELLS, SWEEPS } from "./block-layout";
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { BLOCKS } from "./geometry";
 import { animation, SIZE, stagger } from "./motion";
 import { type BlocksSweep, DEFAULT_BLOCKS_SWEEP } from "./options";
@@ -52,7 +52,7 @@ ${Object.entries(SWEEPS)
 }
 `;
 
-export function artwork({ variant, block }: Bindings<"variant" | "block">) {
+function artwork({ variant, block }: Bindings<"variant" | "block">) {
   return (
     <span className="ld2-blocks-drawing">
       {CELLS.map((_, index) => (
@@ -66,13 +66,11 @@ export function artwork({ variant, block }: Bindings<"variant" | "block">) {
   );
 }
 
+export const drawing = { name: "blocks", css, artwork } as const;
+
 export function Blocks({ sweep = DEFAULT_BLOCKS_SWEEP, ...rest }: BlocksProps) {
-  return (
-    <SpinnerFrame css={css} name="blocks" props={rest}>
-      {artwork({
-        variant: (base) => ({ className: variantClass(base, sweep) }),
-        block: (index) => ({ style: step(blockStep(index, sweep)) }),
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    variant: (base) => ({ className: variantClass(base, sweep) }),
+    block: (index) => ({ style: step(blockStep(index, sweep)) }),
+  });
 }

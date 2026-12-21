@@ -1,10 +1,10 @@
 import { loom } from "../artwork/squares";
-import { SquareSpinner } from "./frame";
+import { renderSpinner, squareDrawing } from "./frame";
 import { squarePattern } from "./squares";
 import type { SpinnerProps } from "./types";
 
-const pattern = squarePattern("loom", loom);
+export const drawing = squareDrawing(squarePattern("loom", loom));
 
 export function Loom(props: SpinnerProps) {
-  return <SquareSpinner pattern={pattern} props={props} />;
+  return renderSpinner(drawing, props);
 }

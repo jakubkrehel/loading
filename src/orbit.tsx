@@ -1,6 +1,6 @@
 import { type Bindings, rotation } from "./bindings";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { ORBIT } from "./geometry";
 import { SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -36,7 +36,7 @@ const css = `
 ${rotationCss("orbit")}
 `;
 
-export function artwork({ spin }: Bindings<"spin">) {
+function artwork({ spin }: Bindings<"spin">) {
   return (
     <span className="ld2-orbit-drawing">
       <span className="ld2-orbit-dot" />
@@ -45,10 +45,8 @@ export function artwork({ spin }: Bindings<"spin">) {
   );
 }
 
+export const drawing = { name: "orbit", css, artwork } as const;
+
 export function Orbit({ easing, ...rest }: OrbitProps) {
-  return (
-    <SpinnerFrame css={css} name="orbit" props={rest}>
-      {artwork({ spin: rotation("orbit", easing) })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, { spin: rotation(drawing.name, easing) });
 }

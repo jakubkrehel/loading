@@ -1,7 +1,9 @@
 import { tide } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("tide", tide);
+
 export function Tide(props: SpinnerProps) {
-  return <PixelSpinner mask={tide} name="tide" props={props} />;
+  return renderSpinner(drawing, props);
 }

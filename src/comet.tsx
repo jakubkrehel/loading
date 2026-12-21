@@ -1,6 +1,6 @@
 import { type Bindings, rotation } from "./bindings";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -40,7 +40,7 @@ const css = `
 ${rotationCss("comet")}
 `;
 
-export function artwork({ spin }: Bindings<"spin">) {
+function artwork({ spin }: Bindings<"spin">) {
   return (
     <span className="ld2-comet-drawing">
       <span {...spin()}>
@@ -51,10 +51,8 @@ export function artwork({ spin }: Bindings<"spin">) {
   );
 }
 
+export const drawing = { name: "comet", css, artwork } as const;
+
 export function Comet({ easing, ...rest }: CometProps) {
-  return (
-    <SpinnerFrame css={css} name="comet" props={rest}>
-      {artwork({ spin: rotation("comet", easing) })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, { spin: rotation(drawing.name, easing) });
 }

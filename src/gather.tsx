@@ -1,4 +1,4 @@
-import { cssVars, SpinnerFrame } from "./frame";
+import { cssVars, renderSpinner } from "./frame";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -59,9 +59,11 @@ const css = `
 }
 `;
 
-export function Gather(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="gather" props={props}>
+export const drawing = {
+  name: "gather",
+  css,
+  artwork() {
+    return (
       <span className="ld2-gather-drawing">
         <span className="ld2-gather-group">
           {BLOCKS.map(({ x, y }) => (
@@ -73,6 +75,10 @@ export function Gather(props: SpinnerProps) {
           ))}
         </span>
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Gather(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

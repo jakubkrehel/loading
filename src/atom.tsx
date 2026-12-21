@@ -1,6 +1,6 @@
 import { type Bindings, rotation } from "./bindings";
 import { type EasingProps, rotationCss } from "./easing";
-import { cssVars, SpinnerFrame, step } from "./frame";
+import { cssVars, renderSpinner, step } from "./frame";
 import { ATOM_ORBITS } from "./geometry";
 import { SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -60,7 +60,7 @@ ${rotationCss("atom")}
 }
 `;
 
-export function artwork({ spin }: Bindings<"spin">) {
+function artwork({ spin }: Bindings<"spin">) {
   return (
     <span className="ld2-atom-drawing">
       <span className="ld2-atom-shell" />
@@ -79,10 +79,8 @@ export function artwork({ spin }: Bindings<"spin">) {
   );
 }
 
+export const drawing = { name: "atom", css, artwork } as const;
+
 export function Atom({ easing, ...rest }: AtomProps) {
-  return (
-    <SpinnerFrame css={css} name="atom" props={rest}>
-      {artwork({ spin: rotation("atom", easing) })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, { spin: rotation(drawing.name, easing) });
 }

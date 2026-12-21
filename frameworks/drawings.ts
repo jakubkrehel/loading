@@ -1,23 +1,9 @@
-import { type ComponentType, createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Bindings, Marker } from "../src/bindings.ts";
+import type { SpinnerDrawing } from "../src/frame.tsx";
 import { type SpinnerName, STEP_VAR } from "../src/motion.ts";
 import { SPINNER_OPTIONS, type SpinnerOptions } from "../src/options.ts";
 import type { SpinnerProps } from "../src/types.ts";
-
-const FRAME = /^<style[^>]*>(.*?)<\/style><span[^>]*>(.*)<\/span>$/s;
-
-function render(
-  Spinner: ComponentType<SpinnerProps & SpinnerOptions>,
-  props: SpinnerOptions = {}
-) {
-  const html = renderToStaticMarkup(createElement(Spinner, props));
-  const result = FRAME.exec(html);
-  if (!result) {
-    throw new Error(`Unexpected frame for ${Spinner.name}`);
-  }
-  return { css: result[1], html: result[2] };
-}
 
 interface Slot {
   attribute: string;
@@ -26,11 +12,15 @@ interface Slot {
   prop?: keyof SpinnerOptions;
 }
 
-export type Artwork = (inputs: Bindings) => ReactNode;
-type Layout = { switchOn: keyof SpinnerOptions } | { key: "size" };
-export type Rendering = Artwork | Layout | "static";
+export interface Source
+  extends SpinnerDrawing<[Bindings & SpinnerProps & SpinnerOptions]> {
+  layout?: { switchOn: keyof SpinnerOptions } | { key: "size" };
+}
 
-function bindArtwork(slug: SpinnerName, artwork: Artwork) {
+function bindArtwork(
+  { name: slug, artwork, layout }: Source,
+  values: SpinnerOptions = {}
+) {
   const options = SPINNER_OPTIONS[slug] ?? [];
   const slots: Slot[] = [];
   const imports = new Set<string>();
@@ -46,7 +36,8 @@ function bindArtwork(slug: SpinnerName, artwork: Artwork) {
     return { [key]: value } as Marker<A>;
   }
 
-  const bindings: Bindings = {
+  const bindings: Bindings & SpinnerOptions = {
+    ...values,
     spin(prefix = "") {
       imports.add('import { spinClass } from "../easing.js";');
       const arg = prefix ? `, '${prefix}'` : "";
@@ -92,6 +83,9 @@ function bindArtwork(slug: SpinnerName, artwork: Artwork) {
   };
 
   const markup = renderToStaticMarkup(artwork(bindings));
+  if (layout && "switchOn" in layout && slots.length > 0) {
+    throw new Error(`Layout alternatives must be static for ${slug}`);
+  }
   for (const slot of slots) {
     if (slot.prop && !options.some(({ prop }) => prop === slot.prop)) {
       throw new Error(`Unexpected ${slot.prop} binding for ${slug}`);
@@ -100,23 +94,39 @@ function bindArtwork(slug: SpinnerName, artwork: Artwork) {
       throw new Error(`Unused ${slot.attribute} binding in ${slug}`);
     }
   }
-  return { markup, slots, imports };
+  const hasId = validateSvg(slug, markup, slots);
+  if (!markup.includes(`class="ld2-${slug}-drawing"`)) {
+    throw new Error(`Unexpected artwork for ${slug}`);
+  }
+  return { markup, slots, imports, hasId };
 }
 
-export function drawing(
-  slug: SpinnerName,
-  Spinner: ComponentType<SpinnerProps>,
-  rendering: Rendering
-) {
-  const { css, html } = render(Spinner);
+function validateSvg(slug: SpinnerName, markup: string, slots: Slot[]) {
+  if (/\s(?:id="|(?:mask|fill)="url\(#)/.test(markup)) {
+    throw new Error(`Unbound SVG reference for ${slug}`);
+  }
+  const ids = markup.match(/\sdata-ld-id="/g)?.length ?? 0;
+  if (ids > 1) {
+    throw new Error(`Multiple SVG ids for ${slug}`);
+  }
+  const referenced = slots.some(
+    ({ attribute }) => attribute === "fill" || attribute === "mask"
+  );
+  if ((ids === 1) !== referenced) {
+    throw new Error(`Unpaired SVG id and reference for ${slug}`);
+  }
+  return referenced;
+}
+
+export function drawing(slug: SpinnerName, name: string, source: Source) {
+  if (source.name !== slug) {
+    throw new Error(`Expected ${slug} drawing, received ${source.name}`);
+  }
+  const { css, layout } = source;
   const options = SPINNER_OPTIONS[slug] ?? [];
   const props = options.map(({ prop }) => prop);
-  const { markup, slots, imports } =
-    typeof rendering === "function"
-      ? bindArtwork(slug, rendering)
-      : { markup: html, slots: [], imports: new Set<string>() };
-  const layout = typeof rendering === "object" ? rendering : null;
-  const boundProps = new Set(slots.map((slot) => slot.prop));
+  const bound = bindArtwork(source);
+  const boundProps = new Set(bound.slots.map((slot) => slot.prop));
   const alternatives = [];
   if (layout && "switchOn" in layout) {
     const option = options.find(({ prop }) => prop === layout.switchOn);
@@ -125,8 +135,8 @@ export function drawing(
     }
     boundProps.add(option.prop);
     for (const value of option.values.slice(1)) {
-      const variant = render(Spinner, { [option.prop]: value });
-      alternatives.push({ markup: variant.html, value });
+      const variant = bindArtwork(source, { [option.prop]: value });
+      alternatives.push({ markup: variant.markup, value });
     }
   }
   for (const prop of props) {
@@ -134,31 +144,7 @@ export function drawing(
       throw new Error(`Missing ${prop} binding for ${slug}`);
     }
   }
-  const hasId = /\sid="/.test(html);
-  const attributes = new Set(slots.map((slot) => slot.attribute));
-  if (hasId !== attributes.has("id")) {
-    throw new Error(`Missing or unexpected SVG id binding for ${slug}`);
-  }
-  for (const reference of ["fill", "mask"]) {
-    if (html.includes(`${reference}="url(#`) !== attributes.has(reference)) {
-      throw new Error(
-        `Missing or unexpected SVG ${reference} binding for ${slug}`
-      );
-    }
-  }
-
-  return {
-    name: Spinner.name,
-    slug,
-    props,
-    css,
-    markup,
-    slots,
-    imports,
-    layout,
-    alternatives,
-    hasId,
-  };
+  return { name, slug, props, css, layout, alternatives, ...bound };
 }
 
 export type Drawing = ReturnType<typeof drawing>;

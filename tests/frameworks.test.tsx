@@ -1,57 +1,99 @@
 import { describe, expect, it } from "vitest";
-import { drawing } from "../frameworks/drawings";
+import { drawing, type Source } from "../frameworks/drawings";
 import { component } from "../frameworks/templates";
-import { Arc } from "../src/arc";
-import { Phases } from "../src/phases";
-import { Radar } from "../src/radar";
+import { drawing as arc } from "../src/arc";
+import { drawing as phases } from "../src/phases";
+import { drawing as ring } from "../src/ring";
 
 describe("native templates", () => {
-  it("rejects a layout switch without the matching option", () => {
-    expect(() => drawing("arc", Arc, { switchOn: "rows" })).toThrow(
-      "Missing rows option for arc"
+  function compileArc(artwork: Source["artwork"]) {
+    return drawing("arc", "Arc", { ...arc, artwork });
+  }
+
+  function compileMask(artwork: Source["artwork"]) {
+    return drawing("phases", "Phases", { ...phases, artwork });
+  }
+
+  it("rejects a drawing or artwork from a spinner with identical options", () => {
+    expect(() => drawing("arc", "Arc", ring)).toThrow("Expected arc drawing");
+    expect(() => compileArc(ring.artwork)).toThrow(
+      "Unexpected artwork for arc"
     );
   });
 
-  it("rejects static drawings with dynamic options or SVG ids", () => {
-    expect(() => drawing("radar", Radar, "static")).toThrow(
-      "Missing easing binding"
-    );
-    expect(() => drawing("phases", Phases, "static")).toThrow("SVG id binding");
+  it("rejects a layout switch without the matching option", () => {
+    expect(() =>
+      drawing("arc", "Arc", {
+        ...arc,
+        artwork: () => <svg className="ld2-arc-drawing" />,
+        layout: { switchOn: "rows" },
+      })
+    ).toThrow("Missing rows option for arc");
+  });
+
+  it("rejects layout branches that would drop dynamic bindings", () => {
+    expect(() =>
+      drawing("arc", "Arc", { ...arc, layout: { switchOn: "cap" } })
+    ).toThrow("Layout alternatives must be static");
   });
 
   it("requires a binding for each declared option", () => {
     expect(() =>
-      drawing("arc", Arc, ({ spin }) => <svg {...spin()} />)
+      compileArc(({ spin }) => (
+        <svg className="ld2-arc-drawing">
+          <circle {...spin()} />
+        </svg>
+      ))
     ).toThrow("Missing cap binding");
   });
 
-  it("rejects artwork missing a local SVG reference", () => {
-    expect(() =>
-      drawing("phases", Phases, ({ id }) => (
-        <svg>
-          <mask {...id} />
-        </svg>
-      ))
-    ).toThrow("SVG mask binding");
-  });
-
   it("rejects bindings for undeclared options", () => {
-    expect(() =>
-      drawing("phases", Phases, ({ spin }) => <svg {...spin()} />)
-    ).toThrow("Unexpected easing binding");
+    expect(() => compileMask(({ spin }) => <svg {...spin()} />)).toThrow(
+      "Unexpected easing binding"
+    );
   });
 
   it("rejects an unused attribute", () => {
     expect(() =>
-      drawing("arc", Arc, ({ spin, stroke }) => {
+      compileArc(({ spin, stroke }) => {
         spin();
         return <svg {...stroke} />;
       })
     ).toThrow("Unused class binding");
   });
 
-  const sharedMask = drawing("phases", Phases, ({ id, mask }) => (
-    <svg>
+  it("rejects an unbound SVG id or reference", () => {
+    expect(() => compileMask(() => <svg id="static" />)).toThrow("Unbound SVG");
+    expect(() => compileMask(() => <svg mask="url(#static)" />)).toThrow(
+      "Unbound SVG"
+    );
+  });
+
+  it("requires both sides of an SVG reference", () => {
+    expect(() => compileMask(({ id }) => <svg {...id} />)).toThrow(
+      "Unpaired SVG"
+    );
+    expect(() => compileMask(({ mask }) => <svg {...mask} />)).toThrow(
+      "Unpaired SVG"
+    );
+  });
+
+  it("rejects two definitions sharing one generated SVG id", () => {
+    expect(() =>
+      compileMask(({ id, mask }) => (
+        <svg>
+          <defs>
+            <mask {...id} />
+            <mask {...id} />
+          </defs>
+          <circle {...mask} />
+        </svg>
+      ))
+    ).toThrow("Multiple SVG ids");
+  });
+
+  const sharedMask = compileMask(({ id, mask }) => (
+    <svg className="ld2-phases-drawing">
       <defs>
         <mask {...id} />
       </defs>

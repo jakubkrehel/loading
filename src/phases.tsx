@@ -1,6 +1,6 @@
 import { useId } from "react";
 import type { Bindings } from "./bindings";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { animation, duration } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -36,7 +36,7 @@ const css = `
 }
 `;
 
-export function artwork({ id, mask }: Bindings<"id" | "mask">) {
+function artwork({ id, mask }: Bindings<"id" | "mask">) {
   return (
     <svg
       className="ld2-phases-drawing"
@@ -62,12 +62,13 @@ export function artwork({ id, mask }: Bindings<"id" | "mask">) {
   );
 }
 
+export const drawing = { name: "phases", css, artwork } as const;
+
 export function Phases(props: SpinnerProps) {
   const shade = useId();
 
-  return (
-    <SpinnerFrame css={css} name="phases" props={props}>
-      {artwork({ id: { id: shade }, mask: { mask: `url(#${shade})` } })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, props, {
+    id: { id: shade },
+    mask: { mask: `url(#${shade})` },
+  });
 }

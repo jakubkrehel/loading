@@ -1,4 +1,4 @@
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -31,9 +31,11 @@ const css = `
 }
 `;
 
-export function Fill(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="fill" props={props}>
+export const drawing = {
+  name: "fill",
+  css,
+  artwork() {
+    return (
       <svg
         className="ld2-fill-drawing"
         fill="none"
@@ -52,6 +54,10 @@ export function Fill(props: SpinnerProps) {
           transform="rotate(-90 12 12)"
         />
       </svg>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Fill(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

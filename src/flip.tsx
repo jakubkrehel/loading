@@ -1,4 +1,4 @@
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { SQUARE } from "./geometry";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -31,12 +31,18 @@ const css = `
 }
 `;
 
-export function Flip(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="flip" props={props}>
+export const drawing = {
+  name: "flip",
+  css,
+  artwork() {
+    return (
       <span className="ld2-flip-drawing">
         <span className="ld2-flip-face" />
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Flip(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

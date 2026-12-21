@@ -1,4 +1,4 @@
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { SQUARE } from "./geometry";
 import { animation, SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -30,12 +30,18 @@ const css = `
 }
 `;
 
-export function Morph(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="morph" props={props}>
+export const drawing = {
+  name: "morph",
+  css,
+  artwork() {
+    return (
       <span className="ld2-morph-drawing">
         <span className="ld2-morph-shape" />
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Morph(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

@@ -1,7 +1,7 @@
 import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface TraceProps extends SpinnerProps, EasingProps, CapProps {}
@@ -33,7 +33,7 @@ ${rotationCss(
 )}
 `;
 
-export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
+function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   return (
     <svg
       className="ld2-trace-drawing"
@@ -55,13 +55,11 @@ export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   );
 }
 
+export const drawing = { name: "trace", css, artwork } as const;
+
 export function Trace({ cap, easing, ...rest }: TraceProps) {
-  return (
-    <SpinnerFrame css={css} name="trace" props={rest}>
-      {artwork({
-        spin: rotation("trace", easing),
-        stroke: { strokeLinecap: linecap(cap) },
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

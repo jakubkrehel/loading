@@ -1,7 +1,7 @@
 import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { ARC, DUAL_INNER_RADIUS } from "./geometry";
 import type { SpinnerProps } from "./types";
 
@@ -21,7 +21,7 @@ ${rotationCss("dual")}
 }
 `;
 
-export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
+function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   return (
     <svg
       className="ld2-dual-drawing"
@@ -50,13 +50,11 @@ export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   );
 }
 
+export const drawing = { name: "dual", css, artwork } as const;
+
 export function Dual({ cap, easing, ...rest }: DualProps) {
-  return (
-    <SpinnerFrame css={css} name="dual" props={rest}>
-      {artwork({
-        spin: rotation("dual", easing),
-        stroke: { strokeLinecap: linecap(cap) },
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

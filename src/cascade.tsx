@@ -1,6 +1,6 @@
 import type { Bindings } from "./bindings";
 import { type CapProps, linecap } from "./cap";
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { CASCADE } from "./geometry";
 import { animation, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -23,7 +23,7 @@ const css = `
 }
 `;
 
-export function artwork({ stroke }: Bindings<"stroke">) {
+function artwork({ stroke }: Bindings<"stroke">) {
   return (
     <svg
       className="ld2-cascade-drawing"
@@ -50,10 +50,10 @@ export function artwork({ stroke }: Bindings<"stroke">) {
   );
 }
 
+export const drawing = { name: "cascade", css, artwork } as const;
+
 export function Cascade({ cap, ...rest }: CascadeProps) {
-  return (
-    <SpinnerFrame css={css} name="cascade" props={rest}>
-      {artwork({ stroke: { strokeLinecap: linecap(cap) } })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

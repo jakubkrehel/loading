@@ -1,7 +1,7 @@
 import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { ARC } from "./geometry";
 import type { SpinnerProps } from "./types";
 
@@ -17,7 +17,7 @@ const css = `
 ${rotationCss("arc")}
 `;
 
-export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
+function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   return (
     <span className="ld2-arc-drawing">
       <svg {...spin()} fill="none" role="presentation" viewBox="0 0 24 24">
@@ -35,13 +35,11 @@ export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   );
 }
 
+export const drawing = { name: "arc", css, artwork } as const;
+
 export function Arc({ cap, easing, ...rest }: ArcProps) {
-  return (
-    <SpinnerFrame css={css} name="arc" props={rest}>
-      {artwork({
-        spin: rotation("arc", easing),
-        stroke: { strokeLinecap: linecap(cap) },
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

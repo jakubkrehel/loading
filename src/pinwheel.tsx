@@ -1,7 +1,9 @@
 import { pinwheel } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("pinwheel", pinwheel);
+
 export function Pinwheel(props: SpinnerProps) {
-  return <PixelSpinner mask={pinwheel} name="pinwheel" props={props} />;
+  return renderSpinner(drawing, props);
 }

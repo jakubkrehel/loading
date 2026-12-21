@@ -1,5 +1,5 @@
 import { type Bindings, variantClass } from "./bindings";
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import { DEFAULT_RIPPLE_DIRECTION, type RippleDirection } from "./options";
 import type { SpinnerProps } from "./types";
@@ -48,7 +48,7 @@ const css = `
 }
 `;
 
-export function artwork({ variant }: Bindings<"variant">) {
+function artwork({ variant }: Bindings<"variant">) {
   return (
     <span className="ld2-ripple-drawing">
       {RINGS.map((index) => (
@@ -62,15 +62,13 @@ export function artwork({ variant }: Bindings<"variant">) {
   );
 }
 
+export const drawing = { name: "ripple", css, artwork } as const;
+
 export function Ripple({
   direction = DEFAULT_RIPPLE_DIRECTION,
   ...rest
 }: RippleProps) {
-  return (
-    <SpinnerFrame css={css} name="ripple" props={rest}>
-      {artwork({
-        variant: (base) => ({ className: variantClass(base, direction) }),
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    variant: (base) => ({ className: variantClass(base, direction) }),
+  });
 }

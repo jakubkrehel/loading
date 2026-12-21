@@ -1,5 +1,5 @@
 import { fadeCss } from "./fade";
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { CHEVRONS } from "./geometry";
 import type { SpinnerProps } from "./types";
 
@@ -7,9 +7,11 @@ const css = `
 ${fadeCss("chevrons", "chevron", CHEVRONS.length, { dim: 0.2, rest: 0.6 })}
 `;
 
-export function Chevrons(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="chevrons" props={props}>
+export const drawing = {
+  name: "chevrons",
+  css,
+  artwork() {
+    return (
       <svg
         className="ld2-chevrons-drawing"
         fill="none"
@@ -29,6 +31,10 @@ export function Chevrons(props: SpinnerProps) {
           />
         ))}
       </svg>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Chevrons(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

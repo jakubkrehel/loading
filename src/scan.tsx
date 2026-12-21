@@ -1,4 +1,4 @@
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -26,9 +26,11 @@ const css = `
 }
 `;
 
-export function Scan(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="scan" props={props}>
+export const drawing = {
+  name: "scan",
+  css,
+  artwork() {
+    return (
       <svg
         className="ld2-scan-drawing"
         fill="none"
@@ -55,6 +57,10 @@ export function Scan(props: SpinnerProps) {
           y2="6.5"
         />
       </svg>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Scan(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

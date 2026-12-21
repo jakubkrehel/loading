@@ -1,6 +1,6 @@
 import { type Bindings, rotation } from "./bindings";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface ClockProps extends SpinnerProps, EasingProps {}
@@ -9,7 +9,7 @@ const css = `
 ${rotationCss("clock")}
 `;
 
-export function artwork({ spin }: Bindings<"spin">) {
+function artwork({ spin }: Bindings<"spin">) {
   return (
     <svg
       className="ld2-clock-drawing"
@@ -27,10 +27,8 @@ export function artwork({ spin }: Bindings<"spin">) {
   );
 }
 
+export const drawing = { name: "clock", css, artwork } as const;
+
 export function Clock({ easing, ...rest }: ClockProps) {
-  return (
-    <SpinnerFrame css={css} name="clock" props={rest}>
-      {artwork({ spin: rotation("clock", easing) })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, { spin: rotation(drawing.name, easing) });
 }

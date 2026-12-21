@@ -1,7 +1,9 @@
 import { lenticular } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("lenticular", lenticular);
+
 export function Lenticular(props: SpinnerProps) {
-  return <PixelSpinner mask={lenticular} name="lenticular" props={props} />;
+  return renderSpinner(drawing, props);
 }

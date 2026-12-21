@@ -1,7 +1,7 @@
 import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { ARC } from "./geometry";
 import type { SpinnerProps } from "./types";
 
@@ -11,7 +11,7 @@ const css = `
 ${rotationCss("ring")}
 `;
 
-export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
+function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   return (
     <svg
       className="ld2-ring-drawing"
@@ -41,13 +41,11 @@ export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   );
 }
 
+export const drawing = { name: "ring", css, artwork } as const;
+
 export function Ring({ cap, easing, ...rest }: RingProps) {
-  return (
-    <SpinnerFrame css={css} name="ring" props={rest}>
-      {artwork({
-        spin: rotation("ring", easing),
-        stroke: { strokeLinecap: linecap(cap) },
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

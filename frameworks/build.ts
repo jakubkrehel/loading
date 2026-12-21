@@ -1,9 +1,23 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { drawings } from "./definitions.ts";
-import type { Drawing } from "./drawings.ts";
+import { frameCss } from "../dist/frame.js";
+import { SPINNERS, type SpinnerName } from "../dist/index.js";
+import { type Drawing, drawing } from "./drawings.ts";
 import { component, type Framework } from "./templates.ts";
 
 const dist = new URL("../dist/", import.meta.url);
+
+async function loadDrawing(slug: SpinnerName) {
+  const Spinner = SPINNERS[slug];
+  const source = await import(`../dist/${slug}.js`);
+  if (source[Spinner.name] !== Spinner || !source.drawing) {
+    throw new Error(`Missing component or drawing for ${slug}`);
+  }
+  return drawing(slug, Spinner.name, source.drawing);
+}
+
+const drawings = await Promise.all(
+  (Object.keys(SPINNERS) as SpinnerName[]).map(loadDrawing)
+);
 
 function write(path: string, source: string) {
   writeFileSync(new URL(path, dist), `${source.trim()}\n`);
@@ -68,7 +82,7 @@ ${signatures.join("\n")}
 
 mkdirSync(new URL("styles", dist), { recursive: true });
 for (const { slug, css } of drawings) {
-  write(`styles/${slug}.css`, css);
+  write(`styles/${slug}.css`, frameCss(slug, css));
 }
 build("astro");
 build("svelte");

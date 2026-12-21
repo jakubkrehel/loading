@@ -1,7 +1,7 @@
 import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { ARC } from "./geometry";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -37,7 +37,7 @@ ${rotationCss("snake")}
 }
 `;
 
-export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
+function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   return (
     <svg
       className="ld2-snake-drawing"
@@ -61,13 +61,11 @@ export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   );
 }
 
+export const drawing = { name: "snake", css, artwork } as const;
+
 export function Snake({ cap, easing, ...rest }: SnakeProps) {
-  return (
-    <SpinnerFrame css={css} name="snake" props={rest}>
-      {artwork({
-        spin: rotation("snake", easing),
-        stroke: { strokeLinecap: linecap(cap) },
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

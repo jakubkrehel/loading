@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { type Bindings, rotation } from "./bindings";
 import { type EasingProps, rotationCss } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
 export interface RadarProps extends SpinnerProps, EasingProps {}
@@ -10,7 +10,7 @@ const css = `
 ${rotationCss("radar")}
 `;
 
-export function artwork({ spin, id, fill }: Bindings<"spin" | "id" | "fill">) {
+function artwork({ spin, id, fill }: Bindings<"spin" | "id" | "fill">) {
   return (
     <svg
       className="ld2-radar-drawing"
@@ -42,16 +42,14 @@ export function artwork({ spin, id, fill }: Bindings<"spin" | "id" | "fill">) {
   );
 }
 
+export const drawing = { name: "radar", css, artwork } as const;
+
 export function Radar({ easing, ...rest }: RadarProps) {
   const beamGradient = useId();
 
-  return (
-    <SpinnerFrame css={css} name="radar" props={rest}>
-      {artwork({
-        spin: rotation("radar", easing),
-        id: { id: beamGradient },
-        fill: { fill: `url(#${beamGradient})` },
-      })}
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    id: { id: beamGradient },
+    fill: { fill: `url(#${beamGradient})` },
+  });
 }

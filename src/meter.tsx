@@ -1,4 +1,4 @@
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { animation, beatDelay, stagger } from "./motion";
 import { squareGridCss } from "./squares";
 import type { SpinnerProps } from "./types";
@@ -22,9 +22,11 @@ const css =
 `
   ).join("");
 
-export function Meter(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="meter" props={props}>
+export const drawing = {
+  name: "meter",
+  css,
+  artwork() {
+    return (
       <span className="ld2-meter-drawing">
         {LEVEL_STARTS.map((start) =>
           COLUMN_BEATS.map((beat) => (
@@ -39,6 +41,10 @@ export function Meter(props: SpinnerProps) {
           <span key={beat} />
         ))}
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Meter(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

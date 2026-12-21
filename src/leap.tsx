@@ -1,4 +1,4 @@
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { DOT } from "./geometry";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -52,16 +52,23 @@ const css = `
 }
 `;
 
-export function Leap(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="leap" props={props}>
-      <span className="ld2-leap-drawing" key={props.size}>
+export const drawing = {
+  name: "leap",
+  css,
+  layout: { key: "size" },
+  artwork({ size }: SpinnerProps) {
+    return (
+      <span className="ld2-leap-drawing" key={size}>
         {DOTS.map((index) => (
           <span className="ld2-leap-wrapper" key={index} style={step(index)}>
             <span className="ld2-leap-dot" />
           </span>
         ))}
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Leap(props: SpinnerProps) {
+  return renderSpinner(drawing, props, { size: props.size });
 }
