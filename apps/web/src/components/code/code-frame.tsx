@@ -63,6 +63,7 @@ export function CodeFrame({
             name: event.name,
             properties: { ...event.properties, format: framework },
           }}
+          key={text}
           text={text}
         />
       </figcaption>

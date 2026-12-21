@@ -104,6 +104,23 @@ test("the preview panel ends at the live snippet in every framework", async ({
   }
 });
 
+test("copy feedback resets when the displayed snippet changes", async ({
+  page,
+}) => {
+  await page.goto(arc);
+  const button = page.getByRole("figure").first().getByRole("button");
+  await select(page, "Svelte");
+  await button.click();
+  await expect(button).toHaveAccessibleName("Copied");
+
+  await select(page, "Vue");
+  expect(await button.getAttribute("aria-label")).toBe("Copy to clipboard");
+  expect(await copySnippet(page)).toContain('"loading-dev/vue"');
+
+  await page.getByText("Flat", { exact: true }).first().click();
+  expect(await button.getAttribute("aria-label")).toBe("Copy to clipboard");
+});
+
 test("switching cancels slow highlights and reuses loaded ones", async ({
   page,
 }) => {
