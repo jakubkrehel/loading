@@ -20,8 +20,6 @@ import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
 import { highlight } from "@/lib/highlight";
 
-const SNIPPET_HEIGHT_BY_OPTION_COUNT = ["min-h-51", "min-h-66", "min-h-71"];
-
 export const generateStaticParams = spinnerParams;
 
 export async function generateMetadata({
@@ -76,13 +74,7 @@ export default async function SpinnerPage({
           <CodePanel className="@container">
             <CustomizationProvider item={item}>
               <SpinnerPreview />
-              <div
-                className={
-                  SNIPPET_HEIGHT_BY_OPTION_COUNT[item.options?.length ?? 0]
-                }
-              >
-                <LiveSnippet />
-              </div>
+              <LiveSnippet />
             </CustomizationProvider>
           </CodePanel>
           <div className="flex flex-col [&>figure]:mt-6" id={PROSE_SECTION_ID}>

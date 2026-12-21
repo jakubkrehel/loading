@@ -88,6 +88,22 @@ test("switching formats updates every example to match the Markdown", async ({
   }
 });
 
+test("the preview panel ends at the live snippet in every framework", async ({
+  page,
+}) => {
+  await page.goto(arc);
+  const panel = page.locator("div:has(> #preview)");
+  for (const label of ["Svelte", "Vue", "Astro", "React"]) {
+    await select(page, label);
+    const gap = await panel.evaluate((element) => {
+      const bottom = (node: Element) => node.getBoundingClientRect().bottom;
+      const code = element.querySelector("pre");
+      return code && bottom(element) - bottom(code);
+    });
+    expect(gap, label).toBe(0);
+  }
+});
+
 test("switching cancels slow highlights and reuses loaded ones", async ({
   page,
 }) => {
