@@ -1,36 +1,16 @@
-import { SpinnerFrame, step } from "./frame";
+import { type Bindings, variantClass } from "./bindings";
+import { blockStep, CELLS, SWEEPS } from "./block-layout";
+import { renderSpinner, step } from "./frame";
 import { BLOCKS } from "./geometry";
 import { animation, SIZE, stagger } from "./motion";
+import { type BlocksSweep, DEFAULT_BLOCKS_SWEEP } from "./options";
 import type { SpinnerProps } from "./types";
-
-export type BlocksSweep = "columns" | "diagonal" | "rows";
-
-export const DEFAULT_BLOCKS_SWEEP: BlocksSweep = "diagonal";
 
 export interface BlocksProps extends SpinnerProps {
   sweep?: BlocksSweep;
 }
 
 const SIDE = BLOCKS.side;
-
-interface Cell {
-  col: number;
-  row: number;
-}
-
-const CELLS: Cell[] = Array.from({ length: SIDE * SIDE }, (_, index) => ({
-  col: index % SIDE,
-  row: Math.floor(index / SIDE),
-}));
-
-const SWEEPS: Record<
-  BlocksSweep,
-  { count: number; place: (cell: Cell) => number }
-> = {
-  columns: { count: SIDE, place: ({ col }) => col },
-  diagonal: { count: SIDE * 2 - 1, place: ({ col, row }) => row + col },
-  rows: { count: SIDE, place: ({ row }) => row },
-};
 
 const css = `
 .ld2-blocks-drawing {
@@ -72,19 +52,25 @@ ${Object.entries(SWEEPS)
 }
 `;
 
-export function Blocks({ sweep = DEFAULT_BLOCKS_SWEEP, ...rest }: BlocksProps) {
-  const { place } = SWEEPS[sweep];
+function artwork({ variant, block }: Bindings<"variant" | "block">) {
   return (
-    <SpinnerFrame css={css} name="blocks" props={rest}>
-      <span className="ld2-blocks-drawing">
-        {CELLS.map((cell) => (
-          <span
-            className={`ld2-blocks-cell ld2-blocks-cell-${sweep}`}
-            key={`${cell.col}-${cell.row}`}
-            style={step(place(cell))}
-          />
-        ))}
-      </span>
-    </SpinnerFrame>
+    <span className="ld2-blocks-drawing">
+      {CELLS.map((_, index) => (
+        <span
+          key={index}
+          {...variant("ld2-blocks-cell", "sweep")}
+          {...block(index)}
+        />
+      ))}
+    </span>
   );
+}
+
+export const drawing = { name: "blocks", css, artwork } as const;
+
+export function Blocks({ sweep = DEFAULT_BLOCKS_SWEEP, ...rest }: BlocksProps) {
+  return renderSpinner(drawing, rest, {
+    variant: (base) => ({ className: variantClass(base, sweep) }),
+    block: (index) => ({ style: step(blockStep(index, sweep)) }),
+  });
 }

@@ -1,6 +1,7 @@
+import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
-import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { type EasingProps, rotationCss } from "./easing";
+import { renderSpinner } from "./frame";
 import { ARC } from "./geometry";
 import type { SpinnerProps } from "./types";
 
@@ -10,34 +11,41 @@ const css = `
 ${rotationCss("ring")}
 `;
 
-export function Ring({ cap, easing, ...rest }: RingProps) {
+function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   return (
-    <SpinnerFrame css={css} name="ring" props={rest}>
-      <svg
-        className="ld2-ring-drawing"
-        fill="none"
-        role="presentation"
-        viewBox="0 0 24 24"
-      >
-        <circle
-          cx="12"
-          cy="12"
-          opacity="0.2"
-          r={ARC.radius}
-          stroke="currentColor"
-          strokeWidth={ARC.stroke}
-        />
-        <circle
-          className={spinClass("ring", easing)}
-          cx="12"
-          cy="12"
-          r={ARC.radius}
-          stroke="currentColor"
-          strokeDasharray="16 46.8"
-          strokeLinecap={linecap(cap)}
-          strokeWidth={ARC.stroke}
-        />
-      </svg>
-    </SpinnerFrame>
+    <svg
+      className="ld2-ring-drawing"
+      fill="none"
+      role="presentation"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        cx="12"
+        cy="12"
+        opacity="0.2"
+        r={ARC.radius}
+        stroke="currentColor"
+        strokeWidth={ARC.stroke}
+      />
+      <circle
+        {...spin()}
+        cx="12"
+        cy="12"
+        r={ARC.radius}
+        stroke="currentColor"
+        strokeDasharray="16 46.8"
+        {...stroke}
+        strokeWidth={ARC.stroke}
+      />
+    </svg>
   );
+}
+
+export const drawing = { name: "ring", css, artwork } as const;
+
+export function Ring({ cap, easing, ...rest }: RingProps) {
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

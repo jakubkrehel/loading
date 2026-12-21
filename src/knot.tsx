@@ -1,7 +1,9 @@
 import { knot } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("knot", knot);
+
 export function Knot(props: SpinnerProps) {
-  return <PixelSpinner mask={knot} name="knot" props={props} />;
+  return renderSpinner(drawing, props);
 }

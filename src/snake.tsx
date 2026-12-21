@@ -1,6 +1,7 @@
+import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
-import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { SpinnerFrame } from "./frame";
+import { type EasingProps, rotationCss } from "./easing";
+import { renderSpinner } from "./frame";
 import { ARC } from "./geometry";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -36,28 +37,35 @@ ${rotationCss("snake")}
 }
 `;
 
-export function Snake({ cap, easing, ...rest }: SnakeProps) {
+function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
   return (
-    <SpinnerFrame css={css} name="snake" props={rest}>
-      <svg
-        className="ld2-snake-drawing"
-        fill="none"
-        role="presentation"
-        viewBox="0 0 24 24"
-      >
-        <g className={spinClass("snake", easing)}>
-          <circle
-            className="ld2-snake-dash"
-            cx="12"
-            cy="12"
-            pathLength={100}
-            r={ARC.radius}
-            stroke="currentColor"
-            strokeLinecap={linecap(cap)}
-            strokeWidth={ARC.stroke}
-          />
-        </g>
-      </svg>
-    </SpinnerFrame>
+    <svg
+      className="ld2-snake-drawing"
+      fill="none"
+      role="presentation"
+      viewBox="0 0 24 24"
+    >
+      <g {...spin()}>
+        <circle
+          className="ld2-snake-dash"
+          cx="12"
+          cy="12"
+          pathLength={100}
+          r={ARC.radius}
+          stroke="currentColor"
+          {...stroke}
+          strokeWidth={ARC.stroke}
+        />
+      </g>
+    </svg>
   );
+}
+
+export const drawing = { name: "snake", css, artwork } as const;
+
+export function Snake({ cap, easing, ...rest }: SnakeProps) {
+  return renderSpinner(drawing, rest, {
+    spin: rotation(drawing.name, easing),
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

@@ -1,57 +1,51 @@
 import { slug as headingId } from "github-slugger";
-import { getSpinner } from "@/lib/catalog";
+import type { SpinnerItem } from "@/lib/catalog";
 import { documentParts, readContent } from "@/lib/content";
-import { initialCustomization, snippet } from "@/lib/customization";
-import { demoCode } from "@/lib/demos";
+import { examples } from "@/lib/demos";
+import { codeLanguage, type Framework } from "@/lib/frameworks";
 
 export interface DocumentHeading {
   id: string;
   label: string;
 }
 
-export interface SpinnerDocument {
-  headings: DocumentHeading[];
-  markdown: string;
+const HEADING = /^##\s+(.+?)\s*$/gm;
+const DEMO = /<Demo\s+name="([^"]+)"\s*\/>/g;
+
+function fence(code: string, framework: Framework): string {
+  return `\`\`\`${codeLanguage(framework)}\n${code}\n\`\`\``;
 }
 
-const TOKEN = /^##\s+(.+?)\s*$|<Demo\s+name="([^"]+)"\s*\/>/gm;
-
-function fence(code: string): string {
-  return `\`\`\`tsx\n${code}\n\`\`\``;
+async function sourceFor(item: SpinnerItem) {
+  return (await Promise.all(documentParts(item).map(readContent))).join("\n\n");
 }
 
-export async function getSpinnerDocument(
-  slug: string
-): Promise<SpinnerDocument | null> {
-  const item = getSpinner(slug);
-  if (!item) {
-    return null;
+export async function spinnerHeadings(item: SpinnerItem) {
+  const source = await sourceFor(item);
+  const headings: DocumentHeading[] = [];
+  for (const [, label] of source.matchAll(HEADING)) {
+    const id = headingId(label);
+    if (headings.some((heading) => heading.id === id)) {
+      throw new Error(`Duplicate heading ID "${id}" in spinner "${item.slug}"`);
+    }
+    headings.push({ id, label });
   }
 
-  const sources = await Promise.all(documentParts(item).map(readContent));
+  return headings;
+}
 
-  const headings: DocumentHeading[] = [];
-  const sections = sources.map((source) =>
-    source.replace(TOKEN, (match, label: string | undefined, demo: string) => {
-      if (label === undefined) {
-        return fence(demoCode(item, demo));
+export async function spinnerMarkdown(item: SpinnerItem, framework: Framework) {
+  const source = await sourceFor(item);
+  const { code } = examples(item, framework);
+  return [
+    `# ${item.name}`,
+    item.description,
+    fence(code.preview.text, framework),
+    source.replace(DEMO, (_, name: string) => {
+      if (!code[name]) {
+        throw new Error(`Missing demo "${name}" for ${item.slug}`);
       }
-      const id = headingId(label);
-      if (headings.some((heading) => heading.id === id)) {
-        throw new Error(`Duplicate heading ID "${id}" in spinner "${slug}"`);
-      }
-      headings.push({ id, label });
-      return match;
-    })
-  );
-
-  return {
-    headings,
-    markdown: [
-      `# ${item.name}`,
-      item.description,
-      fence(snippet(item, initialCustomization(item))),
-      ...sections,
-    ].join("\n\n"),
-  };
+      return fence(code[name].text, framework);
+    }),
+  ].join("\n\n");
 }

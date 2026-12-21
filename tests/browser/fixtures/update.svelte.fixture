@@ -1,0 +1,18 @@
+<script>
+  import { Arc, Leap, Steps } from "loading-dev/svelte";
+
+  let paused = $state(false);
+</script>
+
+<section>
+  <button onclick={() => (paused = !paused)}>Toggle</button>
+  <Arc
+    cap={paused ? "flat" : "round"}
+    duration={paused ? 1200 : 800}
+    easing="stacked"
+    playState={paused ? "paused" : "running"}
+    size={paused ? 32 : 20}
+  />
+  <Leap size={paused ? 32 : 20} />
+  <Steps rows={paused ? "double" : "single"} />
+</section>

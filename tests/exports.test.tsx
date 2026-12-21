@@ -1,7 +1,6 @@
 import { readFile } from "node:fs/promises";
-import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, expectTypeOf, it } from "vitest";
 import * as library from "../src";
 
 const {
@@ -11,6 +10,7 @@ const {
   DEFAULT_RIPPLE_DIRECTION,
   DEFAULT_STEPS_ROWS,
   DEFAULT_WAVE_ORIGIN,
+  SPINNER_OPTIONS,
   SPINNERS,
 } = library;
 
@@ -31,15 +31,34 @@ describe("public exports", () => {
   });
 
   it("covers every exported option default", () => {
+    expectTypeOf(OWN_PROP_DEFAULTS).toEqualTypeOf<
+      Required<library.SpinnerOptions>
+    >();
     const exported = Object.entries(library).filter(
       ([key]) => key.startsWith("DEFAULT_") && key !== "DEFAULT_SIZE"
     );
-    const tested = Object.values<unknown>(OWN_PROP_DEFAULTS);
+    const tested = Object.values(OWN_PROP_DEFAULTS);
 
     for (const [key, value] of exported) {
       expect(tested, `add ${key} to OWN_PROP_DEFAULTS`).toContain(value);
     }
     expect(tested).toHaveLength(exported.length);
+  });
+
+  it("offers each option once and uses the public default", () => {
+    const props = new Set<string>();
+    for (const name of Object.keys(SPINNERS) as library.SpinnerName[]) {
+      const options = SPINNER_OPTIONS[name] ?? [];
+      expect(new Set(options.map(({ prop }) => prop)).size).toBe(
+        options.length
+      );
+      for (const { prop, values } of options) {
+        props.add(prop);
+        expect(values[0]).toBe(OWN_PROP_DEFAULTS[prop]);
+        expect(new Set(values).size).toBe(values.length);
+      }
+    }
+    expect(props).toEqual(new Set(Object.keys(OWN_PROP_DEFAULTS)));
   });
 
   it("lists every spinner in the README", async () => {
@@ -55,9 +74,8 @@ describe("public exports", () => {
   it.each(Object.entries(SPINNERS))(
     "%s uses the exported defaults when its own props are omitted",
     (_name, Spinner) => {
-      const WithOwnProps = Spinner as ComponentType<typeof OWN_PROP_DEFAULTS>;
       expect(renderToStaticMarkup(<Spinner />)).toBe(
-        renderToStaticMarkup(<WithOwnProps {...OWN_PROP_DEFAULTS} />)
+        renderToStaticMarkup(<Spinner {...OWN_PROP_DEFAULTS} />)
       );
     }
   );

@@ -1,10 +1,10 @@
 import { drizzle } from "../artwork/squares";
-import { SquareSpinner } from "./frame";
+import { renderSpinner, squareDrawing } from "./frame";
 import { squarePattern } from "./squares";
 import type { SpinnerProps } from "./types";
 
-const pattern = squarePattern("drizzle", drizzle);
+export const drawing = squareDrawing(squarePattern("drizzle", drizzle));
 
 export function Drizzle(props: SpinnerProps) {
-  return <SquareSpinner pattern={pattern} props={props} />;
+  return renderSpinner(drawing, props);
 }

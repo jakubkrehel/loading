@@ -11,6 +11,11 @@ export default defineConfig({
   entry: ["src/*.ts", "src/*.tsx"],
   fixedExtension: false,
   format: ["esm"],
+  onSuccess() {
+    execFileSync(process.execPath, [file("frameworks/build.ts")], {
+      stdio: "inherit",
+    });
+  },
   plugins: [
     {
       name: "compile-pixel-masks",

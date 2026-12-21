@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import RootDocument from "@/app/root-document";
+import { FrameworkProvider } from "@/components/code/framework-provider";
 import SearchProvider from "@/components/search/search-provider";
 import MobileNav from "@/components/sidebar/mobile-nav";
 import Sidebar from "@/components/sidebar/sidebar";
@@ -75,16 +76,18 @@ export default function RootLayout({
           </a>
           <MobileNav />
           <Sidebar />
-          <div className="flex min-h-dvh gap-12 px-5 py-10 sm:px-6 md:py-20 md:ps-[calc(var(--sidebar-width)+1rem)]">
-            <main
-              className="mx-auto w-full max-w-160 focus-visible:outline-hidden"
-              id="content"
-              tabIndex={-1}
-            >
-              {children}
-            </main>
-            {aside}
-          </div>
+          <FrameworkProvider>
+            <div className="flex min-h-dvh gap-12 px-5 py-10 sm:px-6 md:py-20 md:ps-[calc(var(--sidebar-width)+1rem)]">
+              <main
+                className="mx-auto w-full max-w-160 focus-visible:outline-hidden"
+                id="content"
+                tabIndex={-1}
+              >
+                {children}
+              </main>
+              {aside}
+            </div>
+          </FrameworkProvider>
         </SearchProvider>
         <Analytics />
       </InterfereProvider>

@@ -1,6 +1,6 @@
 import { SPINNER_MOTION } from "loading-dev";
 import type { SpinnerItem, SpinnerOptions } from "@/lib/catalog";
-import { componentName, type ElementProps, snippetCode } from "@/lib/code";
+import type { ElementProps } from "./code";
 
 export const SIZES = [
   { label: "Small", value: 24 },
@@ -28,16 +28,14 @@ export function initialCustomization(item: SpinnerItem): Customization {
   };
 }
 
-function customizationProps(
+export function customizationProps(
   item: SpinnerItem,
   customization: Customization
 ): ElementProps {
   const options: SpinnerOptions = Object.fromEntries(
-    (item.options ?? []).flatMap(({ defaultValue, prop }) => {
+    (item.options ?? []).flatMap(({ prop, values }) => {
       const value = customization.options[prop];
-      return value === undefined || value === defaultValue
-        ? []
-        : [[prop, value]];
+      return value === undefined || value === values[0] ? [] : [[prop, value]];
     })
   );
 
@@ -49,15 +47,4 @@ function customizationProps(
       : { duration: customization.speedMs }),
     ...options,
   };
-}
-
-export function snippet(
-  item: SpinnerItem,
-  customization: Customization
-): string {
-  return snippetCode(
-    componentName(item.slug),
-    customizationProps(item, customization),
-    customization.opacity
-  );
 }

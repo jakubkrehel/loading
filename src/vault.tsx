@@ -1,7 +1,9 @@
 import { vault } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("vault", vault);
+
 export function Vault(props: SpinnerProps) {
-  return <PixelSpinner mask={vault} name="vault" props={props} />;
+  return renderSpinner(drawing, props);
 }

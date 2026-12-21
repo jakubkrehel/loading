@@ -1,5 +1,6 @@
 import { useId } from "react";
-import { SpinnerFrame } from "./frame";
+import type { Bindings } from "./bindings";
+import { renderSpinner } from "./frame";
 import { animation, duration } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -35,32 +36,39 @@ const css = `
 }
 `;
 
+function artwork({ id, mask }: Bindings<"id" | "mask">) {
+  return (
+    <svg
+      className="ld2-phases-drawing"
+      fill="currentColor"
+      role="presentation"
+      viewBox="0 0 24 24"
+    >
+      <defs>
+        <mask {...id}>
+          <circle cx="12" cy="12" fill="white" r={RADIUS} />
+          <circle
+            className="ld2-phases-shade"
+            cx="12"
+            cy="12"
+            fill="black"
+            r={RADIUS + BLEED}
+          />
+        </mask>
+      </defs>
+      <circle cx="12" cy="12" opacity="0.2" r={RADIUS} />
+      <circle cx="12" cy="12" {...mask} r={RADIUS} />
+    </svg>
+  );
+}
+
+export const drawing = { name: "phases", css, artwork } as const;
+
 export function Phases(props: SpinnerProps) {
   const shade = useId();
 
-  return (
-    <SpinnerFrame css={css} name="phases" props={props}>
-      <svg
-        className="ld2-phases-drawing"
-        fill="currentColor"
-        role="presentation"
-        viewBox="0 0 24 24"
-      >
-        <defs>
-          <mask id={shade}>
-            <circle cx="12" cy="12" fill="white" r={RADIUS} />
-            <circle
-              className="ld2-phases-shade"
-              cx="12"
-              cy="12"
-              fill="black"
-              r={RADIUS + BLEED}
-            />
-          </mask>
-        </defs>
-        <circle cx="12" cy="12" opacity="0.2" r={RADIUS} />
-        <circle cx="12" cy="12" mask={`url(#${shade})`} r={RADIUS} />
-      </svg>
-    </SpinnerFrame>
-  );
+  return renderSpinner(drawing, props, {
+    id: { id: shade },
+    mask: { mask: `url(#${shade})` },
+  });
 }

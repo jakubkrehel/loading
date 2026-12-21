@@ -1,9 +1,12 @@
 {
   "name": "loading-dev",
   "version": "0.5.0",
-  "description": "A lightweight library full of beautiful loading indicators for React.",
+  "description": "A lightweight library full of beautiful loading indicators for React, Vue, Astro and Svelte.",
   "keywords": [
     "react",
+    "vue",
+    "astro-component",
+    "svelte",
     "spinner",
     "loading",
     "loader",
@@ -14,16 +17,31 @@
     "url": "git+https://github.com/jakubkrehel/loading.git"
   },
   "license": "MIT",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "type": "module",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
+    "./astro": {
+      "types": "./dist/astro/index.d.ts",
+      "default": "./dist/astro/index.ts"
+    },
     "./geometry": {
       "types": "./dist/geometry.d.ts",
       "import": "./dist/geometry.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte/index.d.ts",
+      "svelte": "./dist/svelte/index.ts",
+      "default": "./dist/svelte/index.ts"
+    },
+    "./vue": {
+      "types": "./dist/vue/index.d.ts",
+      "default": "./dist/vue/index.ts"
     }
   },
   "main": "./dist/index.js",
@@ -36,7 +54,7 @@
     "build:web": "pnpm --filter web build",
     "check": "pnpm lint && biome check --error-on-warnings .",
     "dev": "pnpm run \"/^dev:/\"",
-    "dev:lib": "tsdown --watch src --watch artwork",
+    "dev:lib": "tsdown --watch src --watch artwork --watch frameworks",
     "dev:web": "pnpm --filter web dev",
     "fix": "oxlint --fix . && biome check --write .",
     "format": "biome format --write .",
@@ -45,26 +63,54 @@
     "test": "vitest run",
     "test:browser": "pnpm build && node --test tests/browser.mjs",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit && pnpm build && pnpm --filter web typecheck"
+    "test:web": "INTERFERE_ENVIRONMENT=preview pnpm build:web && playwright test",
+    "typecheck": "pnpm build && tsc --noEmit && pnpm --filter web typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@interfere/landmines": "0.4.0",
+    "@playwright/test": "1.66.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "astro": "^7.5.2",
     "outtrue": "1.1.1",
     "oxlint": "1.97.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "svelte": "5.62.0",
     "tsdown": "^0.23.7",
     "typescript": "^7.0.2",
     "ultracite": "8.3.2",
-    "vitest": "^5.1.2"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.48"
   },
   "peerDependencies": {
+    "astro": ">=5.0.0",
     "react": ">=19.0.0",
-    "react-dom": ">=19.0.0"
+    "react-dom": ">=19.0.0",
+    "svelte": ">=5.20.0",
+    "vue": ">=3.5.0"
+  },
+  "peerDependenciesMeta": {
+    "astro": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   },
   "packageManager": "pnpm@12.10.1"
 }

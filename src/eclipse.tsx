@@ -1,4 +1,4 @@
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { animation, STEP_VAR, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -55,14 +55,20 @@ const css = `
 }
 `;
 
-export function Eclipse(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="eclipse" props={props}>
+export const drawing = {
+  name: "eclipse",
+  css,
+  artwork() {
+    return (
       <span className="ld2-eclipse-drawing">
         {DOTS.map((index) => (
           <span className="ld2-eclipse-dot" key={index} style={step(index)} />
         ))}
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Eclipse(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

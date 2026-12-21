@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SPINNERS } from "loading-dev";
+import "./browser/frameworks.mjs";
 import "./browser/grids.mjs";
 import "./browser/pixels.mjs";
 import {

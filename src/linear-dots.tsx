@@ -1,4 +1,4 @@
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { DOT } from "./geometry";
 import { animation, SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -41,14 +41,20 @@ const css = `
 }
 `;
 
-export function LinearDots(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="linear-dots" props={props}>
+export const drawing = {
+  name: "linear-dots",
+  css,
+  artwork() {
+    return (
       <span className="ld2-linear-dots-drawing">
         {DOTS.map((dot) => (
           <span className="ld2-linear-dots-dot" key={dot} style={step(dot)} />
         ))}
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function LinearDots(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

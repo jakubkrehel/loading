@@ -1,34 +1,20 @@
 import type { CSSProperties, ReactNode } from "react";
 import { motionOffsetY, opticalScale } from "./geometry";
-import {
-  DEFAULT_SIZE,
-  DURATION_VAR,
-  PLAY_STATE_VAR,
-  SIZE,
-  SIZE_VAR,
-  type SpinnerName,
-  STEP_VAR,
-} from "./motion";
+import { SIZE, SIZE_VAR, type SpinnerName, STEP_VAR } from "./motion";
 import { type PixelMask, pixelCss } from "./pixels";
 import type { SquarePattern } from "./squares";
+import { spinnerStyle } from "./style";
 import type { SpinnerProps } from "./types";
 
-export function SpinnerFrame({
-  children,
-  css,
-  name,
-  props,
-}: {
-  children: ReactNode;
+export interface SpinnerDrawing<Args extends unknown[] = []> {
+  artwork: (...args: Args) => ReactNode;
   css: string;
   name: SpinnerName;
-  props: SpinnerProps;
-}) {
+}
+
+export function frameCss(name: SpinnerName, css: string) {
   const offset = motionOffsetY(name);
-  return (
-    <>
-      <style href={`ld2-${name}`} precedence="loading-dev">
-        {`
+  return `
 @layer base {
   :where(.ld2-${name}) { display: inline-flex; }
 }
@@ -57,9 +43,20 @@ ${css}
     animation: none;
   }
 }
-`}
+`;
+}
+
+export function renderSpinner<Args extends unknown[]>(
+  { artwork, name, css }: SpinnerDrawing<Args>,
+  props: SpinnerProps,
+  ...args: Args
+) {
+  return (
+    <>
+      <style href={`ld2-${name}`} precedence="loading-dev">
+        {frameCss(name, css)}
       </style>
-      <span {...spinnerRoot(name, props)}>{children}</span>
+      <span {...spinnerRoot(name, props)}>{artwork(...args)}</span>
     </>
   );
 }
@@ -74,66 +71,58 @@ export function step(index: number): CSSProperties {
   return cssVars({ [STEP_VAR]: index });
 }
 
-function spinnerRoot(
-  name: SpinnerName,
-  { className, color, duration, playState, size = DEFAULT_SIZE }: SpinnerProps
-) {
+function spinnerRoot(name: SpinnerName, props: SpinnerProps) {
   return {
     "aria-hidden": true,
-    className: [`ld2-${name}`, className].filter(Boolean).join(" "),
-    style: cssVars({
-      [SIZE_VAR]: `${size}px`,
-      ...(color === undefined ? null : { color }),
-      ...(duration === undefined ? null : { [DURATION_VAR]: `${duration}ms` }),
-      ...(playState === undefined ? null : { [PLAY_STATE_VAR]: playState }),
-    }),
+    className: [`ld2-${name}`, props.className].filter(Boolean).join(" "),
+    style: cssVars(spinnerStyle(props)),
   };
 }
 
-export function PixelSpinner({
-  mask,
-  name,
-  props,
-}: {
-  mask: PixelMask;
-  name: SpinnerName;
-  props: SpinnerProps;
-}) {
-  return (
-    <SpinnerFrame css={pixelCss(name, mask)} name={name} props={props}>
-      <span className={`ld2-${name}-drawing`}>
-        <span />
-      </span>
-    </SpinnerFrame>
-  );
+export function pixelDrawing(
+  name: SpinnerName,
+  mask: PixelMask
+): SpinnerDrawing {
+  return {
+    name,
+    css: pixelCss(name, mask),
+    artwork() {
+      return (
+        <span className={`ld2-${name}-drawing`}>
+          <span />
+        </span>
+      );
+    },
+  };
 }
 
-export function SquareSpinner({
-  pattern,
-  props,
-}: {
-  pattern: SquarePattern;
-  props: SpinnerProps;
-}) {
-  const { css, name, rows } = pattern;
-  return (
-    <SpinnerFrame css={css} name={name} props={props}>
-      <span className={`ld2-${name}-drawing`}>
-        {rows.map((row, y) =>
-          row.map((beat, x) =>
-            beat === null ? null : (
-              <span
-                className={beat === "fixed" ? undefined : `ld2-${name}-cell`}
-                key={`${x}-${y}`}
-                style={{
-                  gridArea: `${y + 1} / ${x + 1}`,
-                  ...(beat === "fixed" ? null : step(beat)),
-                }}
-              />
+export function squareDrawing({
+  css,
+  name,
+  rows,
+}: SquarePattern): SpinnerDrawing {
+  return {
+    name,
+    css,
+    artwork() {
+      return (
+        <span className={`ld2-${name}-drawing`}>
+          {rows.map((row, y) =>
+            row.map((beat, x) =>
+              beat === null ? null : (
+                <span
+                  className={beat === "fixed" ? undefined : `ld2-${name}-cell`}
+                  key={`${x}-${y}`}
+                  style={{
+                    gridArea: `${y + 1} / ${x + 1}`,
+                    ...(beat === "fixed" ? null : step(beat)),
+                  }}
+                />
+              )
             )
-          )
-        )}
-      </span>
-    </SpinnerFrame>
-  );
+          )}
+        </span>
+      );
+    },
+  };
 }

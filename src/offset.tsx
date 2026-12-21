@@ -1,7 +1,9 @@
 import { offset } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("offset", offset);
+
 export function Offset(props: SpinnerProps) {
-  return <PixelSpinner mask={offset} name="offset" props={props} />;
+  return renderSpinner(drawing, props);
 }

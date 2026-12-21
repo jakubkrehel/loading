@@ -1,4 +1,4 @@
-import { SpinnerFrame } from "./frame";
+import { renderSpinner } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -26,9 +26,11 @@ const css = `
 }
 `;
 
-export function Pulse(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="pulse" props={props}>
+export const drawing = {
+  name: "pulse",
+  css,
+  artwork() {
+    return (
       <svg
         className="ld2-pulse-drawing"
         fill="none"
@@ -44,6 +46,10 @@ export function Pulse(props: SpinnerProps) {
         />
         <circle cx="8" cy="8" fill="currentColor" r="4" />
       </svg>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Pulse(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

@@ -1,10 +1,7 @@
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { animation, beatDelay, STEP_VAR, stagger } from "./motion";
+import { DEFAULT_STEPS_ROWS, type StepsRows } from "./options";
 import type { SpinnerProps } from "./types";
-
-export type StepsRows = "double" | "single";
-
-export const DEFAULT_STEPS_ROWS: StepsRows = "single";
 
 export interface StepsProps extends SpinnerProps {
   rows?: StepsRows;
@@ -42,9 +39,12 @@ const css = `
 }
 `;
 
-export function Steps({ rows = DEFAULT_STEPS_ROWS, ...rest }: StepsProps) {
-  return (
-    <SpinnerFrame css={css} name="steps" props={rest}>
+export const drawing = {
+  name: "steps",
+  css,
+  layout: { switchOn: "rows" },
+  artwork({ rows = DEFAULT_STEPS_ROWS }: StepsProps) {
+    return (
       <svg
         className="ld2-steps-drawing"
         fill="currentColor"
@@ -66,6 +66,10 @@ export function Steps({ rows = DEFAULT_STEPS_ROWS, ...rest }: StepsProps) {
           ))
         )}
       </svg>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Steps({ rows, ...props }: StepsProps) {
+  return renderSpinner(drawing, props, { rows });
 }

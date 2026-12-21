@@ -1,4 +1,4 @@
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { DOT } from "./geometry";
 import { animation, SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -32,14 +32,20 @@ const css = `
 }
 `;
 
-export function BouncingDots(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="bouncing-dots" props={props}>
+export const drawing = {
+  name: "bouncing-dots",
+  css,
+  artwork() {
+    return (
       <span className="ld2-bouncing-dots-drawing">
         {DOTS.map((dot) => (
           <span className="ld2-bouncing-dots-dot" key={dot} style={step(dot)} />
         ))}
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function BouncingDots(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

@@ -1,10 +1,6 @@
-export type Cap = "flat" | "round";
+import { type Cap, DEFAULT_CAP } from "./options";
 
-export const DEFAULT_CAP: Cap = "round";
-
-export interface CapProps {
-  cap?: Cap;
-}
+export type { CapProps } from "./options";
 
 export function linecap(cap: Cap = DEFAULT_CAP): "butt" | "round" {
   return cap === "flat" ? "butt" : "round";

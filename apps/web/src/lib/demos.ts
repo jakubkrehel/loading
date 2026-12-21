@@ -1,41 +1,83 @@
 import { SPINNER_MOTION, type SpinnerName } from "loading-dev";
-import type { SpinnerItem } from "@/lib/catalog";
+import type { SpinnerItem } from "./catalog";
 import {
   componentName,
-  type ElementProps,
+  type Example,
   exampleCode,
+  opacityRule,
   pascalCase,
-} from "@/lib/code";
+  type Snippet,
+} from "./code";
+import {
+  type Customization,
+  customizationProps,
+  initialCustomization,
+} from "./customization";
+import type { Framework } from "./frameworks";
 
 const DEMO_SIZE = 32;
+const MUTED_CLASS = "loading-muted";
 
-const SHARED_DEMOS: Record<string, (slug: SpinnerName) => ElementProps[]> = {
-  "class-name": () => [{ className: "opacity-40", size: DEMO_SIZE }],
-  color: () => [{ color: "#f97316", size: DEMO_SIZE }],
-  duration: (slug) => [{ duration: SPINNER_MOTION[slug] * 2, size: DEMO_SIZE }],
-  "play-state": () => [{ playState: "paused", size: DEMO_SIZE }],
-  size: () => [{ size: 16 }, { size: 24 }, { size: 40 }],
+const SHARED_DEMOS: Record<string, (slug: SpinnerName) => Example> = {
+  "class-name": () => ({
+    elements: [{ className: MUTED_CLASS, size: DEMO_SIZE }],
+    css: opacityRule(MUTED_CLASS, 0.4),
+  }),
+  color: () => ({ elements: [{ color: "#f97316", size: DEMO_SIZE }] }),
+  duration: (slug) => ({
+    elements: [{ duration: SPINNER_MOTION[slug] * 2, size: DEMO_SIZE }],
+  }),
+  "play-state": () => ({
+    elements: [{ playState: "paused", size: DEMO_SIZE }],
+  }),
+  size: () => ({ elements: [{ size: 16 }, { size: 24 }, { size: 40 }] }),
 };
 
-export function demoElements(item: SpinnerItem, demo: string): ElementProps[] {
-  const shared = SHARED_DEMOS[demo];
+export function demo(item: SpinnerItem, name: string): Example {
+  const shared = SHARED_DEMOS[name];
   if (shared) {
     return shared(item.slug);
   }
-  const option = item.options?.find(({ prop }) => prop === demo);
+  const option = item.options?.find(({ prop }) => prop === name);
   if (!option) {
-    throw new Error(`Spinner "${item.slug}" has no demo named "${demo}"`);
+    throw new Error(`Spinner "${item.slug}" has no demo named "${name}"`);
   }
-  return option.values.map(({ value }) => ({
-    [option.prop]: value,
-    size: DEMO_SIZE,
-  }));
+  return {
+    elements: option.values.map((value) => ({
+      [option.prop]: value,
+      size: DEMO_SIZE,
+    })),
+  };
 }
 
-export function demoCode(
-  item: SpinnerItem,
-  demo: string,
-  elements = demoElements(item, demo)
-): string {
-  return exampleCode(componentName(item.slug), pascalCase(demo), elements);
+export function examples(item: SpinnerItem, framework: Framework) {
+  const component = componentName(item.slug);
+
+  function preview(customization: Customization) {
+    return exampleCode(
+      component,
+      {
+        elements: [customizationProps(item, customization)],
+        opacity: customization.opacity,
+      },
+      framework
+    );
+  }
+
+  const code: Record<string, Snippet> = {
+    preview: preview(initialCustomization(item)),
+  };
+  const names = [
+    ...Object.keys(SHARED_DEMOS),
+    ...(item.options ?? []).map(({ prop }) => prop),
+  ];
+  for (const name of names) {
+    code[name] = exampleCode(
+      component,
+      demo(item, name),
+      framework,
+      pascalCase(name)
+    );
+  }
+  return { code, preview };
 }

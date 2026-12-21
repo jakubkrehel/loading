@@ -1,7 +1,9 @@
 import { lissajous } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("lissajous", lissajous);
+
 export function Lissajous(props: SpinnerProps) {
-  return <PixelSpinner mask={lissajous} name="lissajous" props={props} />;
+  return renderSpinner(drawing, props);
 }

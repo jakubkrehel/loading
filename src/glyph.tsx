@@ -1,7 +1,9 @@
 import { glyph } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("glyph", glyph);
+
 export function Glyph(props: SpinnerProps) {
-  return <PixelSpinner mask={glyph} name="glyph" props={props} />;
+  return renderSpinner(drawing, props);
 }

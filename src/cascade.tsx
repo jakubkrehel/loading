@@ -1,5 +1,6 @@
+import type { Bindings } from "./bindings";
 import { type CapProps, linecap } from "./cap";
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { CASCADE } from "./geometry";
 import { animation, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -22,31 +23,37 @@ const css = `
 }
 `;
 
-export function Cascade({ cap, ...rest }: CascadeProps) {
+function artwork({ stroke }: Bindings<"stroke">) {
   return (
-    <SpinnerFrame css={css} name="cascade" props={rest}>
-      <svg
-        className="ld2-cascade-drawing"
-        fill="none"
-        role="presentation"
-        stroke="currentColor"
-        strokeLinecap={linecap(cap)}
-        strokeWidth={CASCADE.stroke}
-        viewBox="0 0 24 24"
-      >
-        {CASCADE.radii.map((r, index) => (
-          <circle
-            className="ld2-cascade-arc"
-            cx="12"
-            cy="12"
-            key={r}
-            pathLength={4}
-            r={r}
-            strokeDasharray="1 3"
-            style={step(index)}
-          />
-        ))}
-      </svg>
-    </SpinnerFrame>
+    <svg
+      className="ld2-cascade-drawing"
+      fill="none"
+      role="presentation"
+      stroke="currentColor"
+      {...stroke}
+      strokeWidth={CASCADE.stroke}
+      viewBox="0 0 24 24"
+    >
+      {CASCADE.radii.map((r, index) => (
+        <circle
+          className="ld2-cascade-arc"
+          cx="12"
+          cy="12"
+          key={r}
+          pathLength={4}
+          r={r}
+          strokeDasharray="1 3"
+          style={step(index)}
+        />
+      ))}
+    </svg>
   );
+}
+
+export const drawing = { name: "cascade", css, artwork } as const;
+
+export function Cascade({ cap, ...rest }: CascadeProps) {
+  return renderSpinner(drawing, rest, {
+    stroke: { strokeLinecap: linecap(cap) },
+  });
 }

@@ -1,10 +1,8 @@
-import { SpinnerFrame, step } from "./frame";
+import { type Bindings, variantClass } from "./bindings";
+import { renderSpinner, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
+import { DEFAULT_WAVE_ORIGIN, type WaveOrigin } from "./options";
 import type { SpinnerProps } from "./types";
-
-export type WaveOrigin = "bottom" | "center";
-
-export const DEFAULT_WAVE_ORIGIN: WaveOrigin = "center";
 
 export interface WaveProps extends SpinnerProps {
   origin?: WaveOrigin;
@@ -50,18 +48,24 @@ const css = `
 }
 `;
 
-export function Wave({ origin = DEFAULT_WAVE_ORIGIN, ...rest }: WaveProps) {
+function artwork({ variant }: Bindings<"variant">) {
   return (
-    <SpinnerFrame css={css} name="wave" props={rest}>
-      <span className="ld2-wave-drawing">
-        {BARS.map((index) => (
-          <span
-            className={`ld2-wave-bar ld2-wave-bar-${origin}`}
-            key={index}
-            style={step(index)}
-          />
-        ))}
-      </span>
-    </SpinnerFrame>
+    <span className="ld2-wave-drawing">
+      {BARS.map((index) => (
+        <span
+          {...variant("ld2-wave-bar", "origin")}
+          key={index}
+          style={step(index)}
+        />
+      ))}
+    </span>
   );
+}
+
+export const drawing = { name: "wave", css, artwork } as const;
+
+export function Wave({ origin = DEFAULT_WAVE_ORIGIN, ...rest }: WaveProps) {
+  return renderSpinner(drawing, rest, {
+    variant: (base) => ({ className: variantClass(base, origin) }),
+  });
 }

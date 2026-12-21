@@ -1,10 +1,10 @@
 import { counterturn } from "../artwork/squares";
-import { SquareSpinner } from "./frame";
+import { renderSpinner, squareDrawing } from "./frame";
 import { squarePattern } from "./squares";
 import type { SpinnerProps } from "./types";
 
-const pattern = squarePattern("counterturn", counterturn);
+export const drawing = squareDrawing(squarePattern("counterturn", counterturn));
 
 export function Counterturn(props: SpinnerProps) {
-  return <SquareSpinner pattern={pattern} props={props} />;
+  return renderSpinner(drawing, props);
 }

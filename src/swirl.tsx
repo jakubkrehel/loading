@@ -1,5 +1,5 @@
 import { fadeCss } from "./fade";
-import { SpinnerFrame, step } from "./frame";
+import { renderSpinner, step } from "./frame";
 import { SIZE } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -24,9 +24,11 @@ const css = `
 ${fadeCss("swirl", "cell", PLACES, { dim: 0.2, rest: 0.6 })}
 `;
 
-export function Swirl(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="swirl" props={props}>
+export const drawing = {
+  name: "swirl",
+  css,
+  artwork() {
+    return (
       <span className="ld2-swirl-drawing">
         {RING.map((place, index) =>
           place === null ? (
@@ -36,6 +38,10 @@ export function Swirl(props: SpinnerProps) {
           )
         )}
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Swirl(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

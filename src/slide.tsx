@@ -1,4 +1,4 @@
-import { cssVars, SpinnerFrame, step } from "./frame";
+import { cssVars, renderSpinner, step } from "./frame";
 import { SLIDE } from "./geometry";
 import { animation, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -61,9 +61,11 @@ const css = `
 }
 `;
 
-export function Slide(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="slide" props={props}>
+export const drawing = {
+  name: "slide",
+  css,
+  artwork() {
+    return (
       <span className="ld2-slide-drawing">
         {RESTS.map((rest, index) => (
           <span
@@ -73,6 +75,10 @@ export function Slide(props: SpinnerProps) {
           />
         ))}
       </span>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Slide(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

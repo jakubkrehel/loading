@@ -1,7 +1,9 @@
 import { vortex } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("vortex", vortex);
+
 export function Vortex(props: SpinnerProps) {
-  return <PixelSpinner mask={vortex} name="vortex" props={props} />;
+  return renderSpinner(drawing, props);
 }

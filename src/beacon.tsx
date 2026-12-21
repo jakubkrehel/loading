@@ -1,7 +1,9 @@
 import { beacon } from "../artwork/masks";
-import { PixelSpinner } from "./frame";
+import { pixelDrawing, renderSpinner } from "./frame";
 import type { SpinnerProps } from "./types";
 
+export const drawing = pixelDrawing("beacon", beacon);
+
 export function Beacon(props: SpinnerProps) {
-  return <PixelSpinner mask={beacon} name="beacon" props={props} />;
+  return renderSpinner(drawing, props);
 }

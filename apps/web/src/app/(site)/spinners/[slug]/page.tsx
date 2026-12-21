@@ -1,7 +1,7 @@
 import type { MDXContent } from "mdx/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HighlightedLines } from "@/components/code/code-block";
+import { ExamplesProvider } from "@/components/code/examples-provider";
 import CodePanel from "@/components/mdx/code-panel";
 import Demo from "@/components/mdx/demo";
 import LiveSnippet from "@/components/spinner-detail/live-snippet";
@@ -18,9 +18,7 @@ import {
 } from "@/lib/catalog";
 import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
-import { initialCustomization, snippet } from "@/lib/customization";
-
-const SNIPPET_HEIGHT_BY_OPTION_COUNT = ["min-h-51", "min-h-66", "min-h-71"];
+import { colors } from "@/lib/highlight";
 
 export const generateStaticParams = spinnerParams;
 
@@ -49,7 +47,6 @@ export default async function SpinnerPage({
     notFound();
   }
 
-  const initialCode = snippet(item, initialCustomization(item));
   const { next, previous } = getAdjacentSpinners(slug);
 
   const sections = await Promise.all(
@@ -72,27 +69,21 @@ export default async function SpinnerPage({
         eyebrow="Component/"
         title={item.name}
       />
-      <div className="flex flex-col">
-        <CodePanel className="@container">
-          <CustomizationProvider item={item} key={slug}>
-            <SpinnerPreview />
-            <div
-              className={
-                SNIPPET_HEIGHT_BY_OPTION_COUNT[item.options?.length ?? 0]
-              }
-            >
-              <LiveSnippet initialCode={initialCode}>
-                <HighlightedLines code={initialCode} />
-              </LiveSnippet>
-            </div>
-          </CustomizationProvider>
-        </CodePanel>
-        <div className="flex flex-col [&>figure]:mt-6" id={PROSE_SECTION_ID}>
-          {sections.map(({ Content, part }) => (
-            <Content components={components} key={part} />
-          ))}
+      <ExamplesProvider colors={colors} item={item} key={slug}>
+        <div className="flex flex-col">
+          <CodePanel className="@container">
+            <CustomizationProvider item={item}>
+              <SpinnerPreview />
+              <LiveSnippet />
+            </CustomizationProvider>
+          </CodePanel>
+          <div className="flex flex-col [&>figure]:mt-6" id={PROSE_SECTION_ID}>
+            {sections.map(({ Content, part }) => (
+              <Content components={components} key={part} />
+            ))}
+          </div>
         </div>
-      </div>
+      </ExamplesProvider>
       {(previous || next) && (
         <>
           <Separator />

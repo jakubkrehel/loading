@@ -1,19 +1,16 @@
 import { animation, type SpinnerName } from "./motion";
+import { DEFAULT_EASING, type Easing } from "./options";
 
-export type Easing = "linear" | "ease-in-out" | "stacked";
-
-export const DEFAULT_EASING: Easing = "linear";
-
-export interface EasingProps {
-  easing?: Easing;
-}
+export type { EasingProps } from "./options";
 
 export function spinClass(
   name: SpinnerName,
-  easing: Easing = DEFAULT_EASING
+  easing: Easing = DEFAULT_EASING,
+  prefix?: string
 ): string {
   const base = `ld2-${name}-spin`;
-  return easing === "linear" ? base : `${base} ${base}-${easing}`;
+  const spin = easing === "linear" ? base : `${base} ${base}-${easing}`;
+  return prefix ? `${prefix} ${spin}` : spin;
 }
 
 const ROTATE = `to {

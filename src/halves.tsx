@@ -1,4 +1,4 @@
-import { cssVars, SpinnerFrame } from "./frame";
+import { cssVars, renderSpinner } from "./frame";
 import { animation } from "./motion";
 import type { SpinnerProps } from "./types";
 
@@ -66,9 +66,11 @@ const css = `
 }
 `;
 
-export function Halves(props: SpinnerProps) {
-  return (
-    <SpinnerFrame css={css} name="halves" props={props}>
+export const drawing = {
+  name: "halves",
+  css,
+  artwork() {
+    return (
       <svg
         className="ld2-halves-drawing"
         fill="currentColor"
@@ -86,6 +88,10 @@ export function Halves(props: SpinnerProps) {
           ))}
         </g>
       </svg>
-    </SpinnerFrame>
-  );
+    );
+  },
+} as const;
+
+export function Halves(props: SpinnerProps) {
+  return renderSpinner(drawing, props);
 }

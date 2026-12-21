@@ -2,6 +2,7 @@
 
 import { ChevronDownIcon, CopyIcon } from "@radix-ui/react-icons";
 import { track } from "@vercel/analytics";
+import { useFramework } from "@/components/code/framework-provider";
 import { FIELD_BUTTON } from "@/components/ui/button-styles";
 import CopyAnnouncement from "@/components/ui/copy-announcement";
 import {
@@ -26,16 +27,31 @@ function assistantPrompt(markdownUrl: string) {
   );
 }
 
-export default function CopyPageButton({
-  markdown,
+export default function CopyPageButton({ slug }: { slug: string }) {
+  const { framework } = useFramework();
+  const markdownPath = markdownHref(slug, framework);
+  return (
+    <CopyPageMenu key={markdownPath} markdownPath={markdownPath} slug={slug} />
+  );
+}
+
+function CopyPageMenu({
+  markdownPath,
   slug,
 }: {
-  markdown: string;
+  markdownPath: string;
   slug: string;
 }) {
   const { announcement, copy, status } = useCopy("Page copied as Markdown");
-  const markdownPath = markdownHref(slug);
   const markdownUrl = `${DOMAIN}${markdownPath}`;
+
+  async function readMarkdown(signal: AbortSignal) {
+    const response = await fetch(markdownPath, { signal });
+    if (!response.ok) {
+      throw new Error(`Could not load ${markdownPath}`);
+    }
+    return response.text();
+  }
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -61,7 +77,7 @@ export default function CopyPageButton({
         <DropdownMenuContent align="start" className="w-(--anchor-width)">
           <DropdownMenuItem
             onClick={async () => {
-              if (await copy(markdown)) {
+              if (await copy(readMarkdown)) {
                 track("Page Exported", { spinner: slug, target: "clipboard" });
               }
             }}

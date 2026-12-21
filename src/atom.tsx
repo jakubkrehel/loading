@@ -1,5 +1,6 @@
-import { type EasingProps, rotationCss, spinClass } from "./easing";
-import { cssVars, SpinnerFrame, step } from "./frame";
+import { type Bindings, rotation } from "./bindings";
+import { type EasingProps, rotationCss } from "./easing";
+import { cssVars, renderSpinner, step } from "./frame";
 import { ATOM_ORBITS } from "./geometry";
 import { SIZE, stagger } from "./motion";
 import type { SpinnerProps } from "./types";
@@ -59,23 +60,27 @@ ${rotationCss("atom")}
 }
 `;
 
-export function Atom({ easing, ...rest }: AtomProps) {
+function artwork({ spin }: Bindings<"spin">) {
   return (
-    <SpinnerFrame css={css} name="atom" props={rest}>
-      <span className="ld2-atom-drawing">
-        <span className="ld2-atom-shell" />
-        {ORBITS.map((index) => (
-          <span
-            className="ld2-atom-orbit"
-            key={index}
-            style={cssVars({ "--ld-atom-tilt": `${index * TILT}deg` })}
-          >
-            <span className={spinClass("atom", easing)} style={step(index)}>
-              <span className="ld2-atom-ring" />
-            </span>
+    <span className="ld2-atom-drawing">
+      <span className="ld2-atom-shell" />
+      {ORBITS.map((index) => (
+        <span
+          className="ld2-atom-orbit"
+          key={index}
+          style={cssVars({ "--ld-atom-tilt": `${index * TILT}deg` })}
+        >
+          <span {...spin()} style={step(index)}>
+            <span className="ld2-atom-ring" />
           </span>
-        ))}
-      </span>
-    </SpinnerFrame>
+        </span>
+      ))}
+    </span>
   );
+}
+
+export const drawing = { name: "atom", css, artwork } as const;
+
+export function Atom({ easing, ...rest }: AtomProps) {
+  return renderSpinner(drawing, rest, { spin: rotation(drawing.name, easing) });
 }
