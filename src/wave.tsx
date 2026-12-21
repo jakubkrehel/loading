@@ -1,10 +1,7 @@
 import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
+import { DEFAULT_WAVE_ORIGIN, type WaveOrigin } from "./options";
 import type { SpinnerProps } from "./types";
-
-export type WaveOrigin = "bottom" | "center";
-
-export const DEFAULT_WAVE_ORIGIN: WaveOrigin = "center";
 
 export interface WaveProps extends SpinnerProps {
   origin?: WaveOrigin;

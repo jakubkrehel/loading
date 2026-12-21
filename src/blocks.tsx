@@ -1,11 +1,8 @@
 import { SpinnerFrame, step } from "./frame";
 import { BLOCKS } from "./geometry";
 import { animation, SIZE, stagger } from "./motion";
+import { type BlocksSweep, DEFAULT_BLOCKS_SWEEP } from "./options";
 import type { SpinnerProps } from "./types";
-
-export type BlocksSweep = "columns" | "diagonal" | "rows";
-
-export const DEFAULT_BLOCKS_SWEEP: BlocksSweep = "diagonal";
 
 export interface BlocksProps extends SpinnerProps {
   sweep?: BlocksSweep;

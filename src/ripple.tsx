@@ -1,10 +1,7 @@
 import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
+import { DEFAULT_RIPPLE_DIRECTION, type RippleDirection } from "./options";
 import type { SpinnerProps } from "./types";
-
-export type RippleDirection = "in" | "out";
-
-export const DEFAULT_RIPPLE_DIRECTION: RippleDirection = "out";
 
 export interface RippleProps extends SpinnerProps {
   direction?: RippleDirection;

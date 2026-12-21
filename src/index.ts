@@ -1,16 +1,10 @@
 export { Arc, type ArcProps } from "./arc";
 export { Atom, type AtomProps } from "./atom";
 export { Beacon } from "./beacon";
-export {
-  Blocks,
-  type BlocksProps,
-  type BlocksSweep,
-  DEFAULT_BLOCKS_SWEEP,
-} from "./blocks";
+export { Blocks, type BlocksProps } from "./blocks";
 export { Bloom } from "./bloom";
 export { BouncingDots } from "./bouncing-dots";
 export { Braid } from "./braid";
-export { type Cap, type CapProps, DEFAULT_CAP } from "./cap";
 export { Cascade, type CascadeProps } from "./cascade";
 export { Chevrons } from "./chevrons";
 export { Cipher } from "./cipher";
@@ -25,7 +19,6 @@ export { Counterturn } from "./counterturn";
 export { Diamond } from "./diamond";
 export { Drizzle } from "./drizzle";
 export { Dual, type DualProps } from "./dual";
-export { DEFAULT_EASING, type Easing, type EasingProps } from "./easing";
 export { Echo } from "./echo";
 export { Eclipse } from "./eclipse";
 export { Fill } from "./fill";
@@ -55,6 +48,7 @@ export {
   type SpinnerName,
 } from "./motion";
 export { Offset } from "./offset";
+export * from "./options";
 export { Orbit, type OrbitProps } from "./orbit";
 export { Phases } from "./phases";
 export { Pinwheel } from "./pinwheel";
@@ -63,12 +57,7 @@ export { Pulse } from "./pulse";
 export { Radar, type RadarProps } from "./radar";
 export { Ribbon } from "./ribbon";
 export { Ring, type RingProps } from "./ring";
-export {
-  DEFAULT_RIPPLE_DIRECTION,
-  Ripple,
-  type RippleDirection,
-  type RippleProps,
-} from "./ripple";
+export { Ripple, type RippleProps } from "./ripple";
 export { Scan } from "./scan";
 export { Slalom } from "./slalom";
 export { Slide } from "./slide";
@@ -76,12 +65,7 @@ export { Snake, type SnakeProps } from "./snake";
 export { SPINNERS } from "./spinners";
 export { Split } from "./split";
 export { Stencil } from "./stencil";
-export {
-  DEFAULT_STEPS_ROWS,
-  Steps,
-  type StepsProps,
-  type StepsRows,
-} from "./steps";
+export { Steps, type StepsProps } from "./steps";
 export { Sweep } from "./sweep";
 export { Swirl } from "./swirl";
 export { Tide } from "./tide";
@@ -90,9 +74,4 @@ export type { SpinnerProps } from "./types";
 export { Umbra } from "./umbra";
 export { Vault } from "./vault";
 export { Vortex } from "./vortex";
-export {
-  DEFAULT_WAVE_ORIGIN,
-  Wave,
-  type WaveOrigin,
-  type WaveProps,
-} from "./wave";
+export { Wave, type WaveProps } from "./wave";

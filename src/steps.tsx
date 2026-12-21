@@ -1,10 +1,7 @@
 import { SpinnerFrame, step } from "./frame";
 import { animation, beatDelay, STEP_VAR, stagger } from "./motion";
+import { DEFAULT_STEPS_ROWS, type StepsRows } from "./options";
 import type { SpinnerProps } from "./types";
-
-export type StepsRows = "double" | "single";
-
-export const DEFAULT_STEPS_ROWS: StepsRows = "single";
 
 export interface StepsProps extends SpinnerProps {
   rows?: StepsRows;

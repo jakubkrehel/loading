@@ -1,16 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { motionOffsetY, opticalScale } from "./geometry";
-import {
-  DEFAULT_SIZE,
-  DURATION_VAR,
-  PLAY_STATE_VAR,
-  SIZE,
-  SIZE_VAR,
-  type SpinnerName,
-  STEP_VAR,
-} from "./motion";
+import { SIZE, SIZE_VAR, type SpinnerName, STEP_VAR } from "./motion";
 import { type PixelMask, pixelCss } from "./pixels";
 import type { SquarePattern } from "./squares";
+import { spinnerStyle } from "./style";
 import type { SpinnerProps } from "./types";
 
 export function SpinnerFrame({
@@ -74,19 +67,11 @@ export function step(index: number): CSSProperties {
   return cssVars({ [STEP_VAR]: index });
 }
 
-function spinnerRoot(
-  name: SpinnerName,
-  { className, color, duration, playState, size = DEFAULT_SIZE }: SpinnerProps
-) {
+function spinnerRoot(name: SpinnerName, props: SpinnerProps) {
   return {
     "aria-hidden": true,
-    className: [`ld2-${name}`, className].filter(Boolean).join(" "),
-    style: cssVars({
-      [SIZE_VAR]: `${size}px`,
-      ...(color === undefined ? null : { color }),
-      ...(duration === undefined ? null : { [DURATION_VAR]: `${duration}ms` }),
-      ...(playState === undefined ? null : { [PLAY_STATE_VAR]: playState }),
-    }),
+    className: [`ld2-${name}`, props.className].filter(Boolean).join(" "),
+    style: cssVars(spinnerStyle(props)),
   };
 }
 
