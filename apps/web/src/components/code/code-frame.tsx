@@ -7,7 +7,7 @@ import { useFramework } from "./framework-provider";
 export function CodeFrameLine({ children }: { children: ReactNode }) {
   return (
     <span
-      className="@max-md:ps-4 @max-md:-indent-4 @max-md:text-balance @max-md:whitespace-pre-wrap @max-md:before:hidden"
+      className="ps-12 @max-md:ps-4 -indent-12 @max-md:-indent-4 text-balance whitespace-pre-wrap @max-md:before:hidden [&::before]:indent-0"
       data-line=""
     >
       {children}

@@ -104,6 +104,27 @@ test("the preview panel ends at the live snippet in every framework", async ({
   }
 });
 
+test("long snippets wrap beside the sidebar", async ({ page }) => {
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.goto(arc);
+  await select(page, "Svelte");
+  await page.getByText("Flat", { exact: true }).first().click();
+  await page.getByText("Stacked", { exact: true }).first().click();
+  await page.getByRole("slider", { name: "Speed" }).press("ArrowLeft");
+  const snippets = page.getByRole("figure").locator("pre");
+  const firstLine = snippets.first().locator("[data-line]").first();
+  expect(
+    await firstLine.evaluate(
+      (line) => getComputedStyle(line, "::before").content
+    )
+  ).toBe("counter(line)");
+  expect(
+    await snippets.evaluateAll((blocks) =>
+      blocks.every((block) => block.scrollWidth <= block.clientWidth)
+    )
+  ).toBe(true);
+});
+
 test("copy feedback resets when the displayed snippet changes", async ({
   page,
 }) => {
