@@ -1,73 +1,38 @@
-import { ATTRIBUTE, type Drawing } from "./drawings.ts";
+import type { Drawing } from "./drawings.ts";
 
 export type Framework = "astro" | "svelte" | "vue";
 
-const ID = / id="([^"]+)"/;
-const REFERENCE = / (fill|mask)="url\(#([^)]+)\)"/;
-
-function bindInstanceId(html: string, framework: Framework) {
-  const match = ID.exec(html);
-  if (!match) {
-    return html;
+function artwork({ markup, slots, doubleRow }: Drawing, framework: Framework) {
+  let body = markup;
+  for (const { marker, attribute, expression } of slots) {
+    const binding =
+      framework === "vue"
+        ? `:${attribute}="${expression}"`
+        : `${attribute}={${expression}}`;
+    body = body.replaceAll(marker, binding);
   }
-  if (REFERENCE.exec(html)?.[2] !== match[1]) {
-    throw new Error(`Unrecognized SVG reference in ${html}`);
+  if (!doubleRow) {
+    return body;
   }
-  const vue = framework === "vue";
-  return html
-    .replace(ID, vue ? ' :id="uid"' : " id={uid}")
-    .replace(
-      REFERENCE,
-      vue ? ` :$1="'url(#' + uid + ')'"` : ` $1={'url(#' + uid + ')'}`
-    );
-}
-
-function artwork({ bindings, html, variants }: Drawing, framework: Framework) {
-  const markup = html.replaceAll(ATTRIBUTE, (original, name, _, index) => {
-    const expression = bindings.get(index);
-    if (!expression) {
-      return original;
-    }
-    return framework === "vue"
-      ? ` :${name}="${expression}"`
-      : ` ${name}={${expression}}`;
-  });
-  if (variants.length === 0) {
-    return bindInstanceId(markup, framework);
+  const test = "props.rows === 'double'";
+  switch (framework) {
+    case "vue":
+      return `<template v-if="${test}">${doubleRow}</template><template v-else>${body}</template>`;
+    case "astro":
+      return `{${test} ? (${doubleRow}) : (${body})}`;
+    case "svelte":
+      return `{#if ${test}}${doubleRow}{:else}${body}{/if}`;
+    default:
+      throw new Error(`Unknown framework ${framework}`);
   }
-  const branches = [...variants, { condition: "", html: markup }];
-  const parts = branches.map(({ condition, html: branch }, index) => {
-    const body = bindInstanceId(branch, framework);
-    if (framework === "vue") {
-      const directive = index === 0 ? "v-if" : "v-else-if";
-      const test = condition ? `${directive}="${condition}"` : "v-else";
-      return `<template ${test}>${body}</template>`;
-    }
-    if (framework === "astro") {
-      return condition ? `${condition} ? (${body}) : ` : `(${body})`;
-    }
-    const test = condition ? `if ${condition}` : "";
-    return `{${index === 0 ? "#" : ":else "}${test}}${body}`;
-  });
-  const result = parts.join("");
-  if (framework === "astro") {
-    return `{${result}}`;
-  }
-  return framework === "svelte" ? `${result}{/if}` : result;
 }
 
 export function component(drawing: Drawing, framework: Framework) {
-  const { name, slug, options } = drawing;
-  const props = [
-    "size",
-    "color",
-    "duration",
-    "playState",
-    ...options.map(([key]) => key),
-  ];
+  const { name, slug, hasId } = drawing;
+  const props = ["size", "color", "duration", "playState", ...drawing.props];
   const imports = `import "../styles/${slug}.css";
-import { spinnerStyle } from "../style.js";`;
-  const hasId = ID.test(drawing.html);
+import { spinnerStyle } from "../style.js";
+${[...drawing.imports].join("\n")}`;
   const body = artwork(drawing, framework);
 
   if (framework === "vue") {

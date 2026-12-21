@@ -1,55 +1,42 @@
-import {
-  type CapProps,
-  DEFAULT_BLOCKS_SWEEP,
-  DEFAULT_CAP,
-  DEFAULT_EASING,
-  DEFAULT_RIPPLE_DIRECTION,
-  DEFAULT_STEPS_ROWS,
-  DEFAULT_WAVE_ORIGIN,
-  type EasingProps,
-  type SpinnerName,
-} from "loading-dev";
-import { entry, type OptionOf, type SpinnerItem } from "./entry";
+import { SPINNER_OPTIONS, type SpinnerName } from "loading-dev";
+import { type SpinnerItem, spinnerHref } from "./entry";
 
-export { markdownHref, type SpinnerItem, type SpinnerOptions } from "./entry";
+export type { SpinnerOptions } from "loading-dev";
+export { markdownHref, type SpinnerItem } from "./entry";
 
 export interface SpinnerParams {
   slug: string;
 }
 
-const EASING_OPTION: OptionOf<EasingProps> = {
-  defaultValue: DEFAULT_EASING,
-  label: "Easing",
-  prop: "easing",
-  values: [
-    { label: "Linear", value: "linear" },
-    { label: "Eased", value: "ease-in-out" },
-    { label: "Stacked", value: "stacked" },
-  ],
-};
+function label(value: string) {
+  return value === "ease-in-out"
+    ? "Eased"
+    : value.charAt(0).toUpperCase() + value.slice(1);
+}
 
-const CAP_OPTION: OptionOf<CapProps> = {
-  defaultValue: DEFAULT_CAP,
-  label: "Cap",
-  prop: "cap",
-  values: [
-    { label: "Round", value: "round" },
-    { label: "Flat", value: "flat" },
-  ],
-};
+function entry<S extends SpinnerName>(
+  definition: Omit<SpinnerItem, "href" | "options" | "slug"> & { slug: S }
+): SpinnerItem & { slug: S } {
+  const { slug } = definition;
+  const options = SPINNER_OPTIONS[slug]?.map(({ prop, values }) => ({
+    prop,
+    defaultValue: values[0],
+    label: label(prop),
+    values: values.map((value) => ({ value, label: label(value) })),
+  }));
+  return { ...definition, href: spinnerHref(slug), options };
+}
 
 const RINGS = [
   entry({
     description: "A single open stroke rotating in a circle.",
     name: "Arc",
-    options: [EASING_OPTION, CAP_OPTION],
     slug: "arc",
     speed: { max: 2000, min: 200 },
   }),
   entry({
     description: "Three rings tumbling inside a circle.",
     name: "Atom",
-    options: [EASING_OPTION],
     slug: "atom",
     speed: { max: 2400, min: 300 },
   }),
@@ -57,59 +44,42 @@ const RINGS = [
     description:
       "Three nested arcs fanning into a spiral and snapping back in line.",
     name: "Cascade",
-    options: [CAP_OPTION],
     slug: "cascade",
     speed: { max: 3000, min: 400 },
   }),
   entry({
     description: "A full ring fading into its tail.",
     name: "Comet",
-    options: [EASING_OPTION],
     slug: "comet",
     speed: { max: 2000, min: 200 },
   }),
   entry({
     description: "Two arcs turning in opposite directions.",
     name: "Dual",
-    options: [EASING_OPTION, CAP_OPTION],
     slug: "dual",
     speed: { max: 2000, min: 250 },
   }),
   entry({
     description: "A fading half-arc rotating around a dot.",
     name: "Orbit",
-    options: [EASING_OPTION],
     slug: "orbit",
     speed: { max: 2000, min: 200 },
   }),
   entry({
     description: "An arc rotating in a faint circle.",
     name: "Ring",
-    options: [EASING_OPTION, CAP_OPTION],
     slug: "ring",
     speed: { max: 2000, min: 200 },
   }),
   entry({
     description: "Three rings spreading out from the center.",
     name: "Ripple",
-    options: [
-      {
-        defaultValue: DEFAULT_RIPPLE_DIRECTION,
-        label: "Direction",
-        prop: "direction",
-        values: [
-          { label: "Out", value: "out" },
-          { label: "In", value: "in" },
-        ],
-      },
-    ],
     slug: "ripple",
     speed: { max: 2400, min: 400 },
   }),
   entry({
     description: "An arc stretching and shrinking as it circles.",
     name: "Snake",
-    options: [EASING_OPTION, CAP_OPTION],
     slug: "snake",
     speed: { max: 2800, min: 400 },
   }),
@@ -403,7 +373,6 @@ const RADIAL = [
   entry({
     description: "A clock hand sweeping around a faint face.",
     name: "Clock",
-    options: [EASING_OPTION],
     slug: "clock",
     speed: { max: 3000, min: 300 },
   }),
@@ -428,7 +397,6 @@ const RADIAL = [
   entry({
     description: "A fading beam sweeping around a faint dish.",
     name: "Radar",
-    options: [EASING_OPTION],
     slug: "radar",
     speed: { max: 3000, min: 300 },
   }),
@@ -438,18 +406,6 @@ const SHAPES = [
   entry({
     description: "Nine blocks shrinking and growing in a sweep across a grid.",
     name: "Blocks",
-    options: [
-      {
-        defaultValue: DEFAULT_BLOCKS_SWEEP,
-        label: "Sweep",
-        prop: "sweep",
-        values: [
-          { label: "Diagonal", value: "diagonal" },
-          { label: "Rows", value: "rows" },
-          { label: "Columns", value: "columns" },
-        ],
-      },
-    ],
     slug: "blocks",
     speed: { max: 2600, min: 400 },
   }),
@@ -487,7 +443,6 @@ const SHAPES = [
   entry({
     description: "A dash running along a figure-eight.",
     name: "Loop",
-    options: [EASING_OPTION, CAP_OPTION],
     slug: "loop",
     speed: { max: 3200, min: 400 },
   }),
@@ -512,17 +467,6 @@ const SHAPES = [
   entry({
     description: "Four segments lighting up in turn, then clearing in turn.",
     name: "Steps",
-    options: [
-      {
-        defaultValue: DEFAULT_STEPS_ROWS,
-        label: "Rows",
-        prop: "rows",
-        values: [
-          { label: "Single", value: "single" },
-          { label: "Double", value: "double" },
-        ],
-      },
-    ],
     slug: "steps",
     speed: { max: 3200, min: 500 },
   }),
@@ -535,24 +479,12 @@ const SHAPES = [
   entry({
     description: "A dash tracing the outline of a rounded square.",
     name: "Trace",
-    options: [EASING_OPTION, CAP_OPTION],
     slug: "trace",
     speed: { max: 2400, min: 300 },
   }),
   entry({
     description: "Five bars rising and falling in a wave.",
     name: "Wave",
-    options: [
-      {
-        defaultValue: DEFAULT_WAVE_ORIGIN,
-        label: "Origin",
-        prop: "origin",
-        values: [
-          { label: "Center", value: "center" },
-          { label: "Bottom", value: "bottom" },
-        ],
-      },
-    ],
     slug: "wave",
     speed: { max: 2000, min: 300 },
   }),

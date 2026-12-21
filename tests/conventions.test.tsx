@@ -108,17 +108,14 @@ describe("workspace", () => {
 });
 
 describe("showcase content", () => {
-  const catalog = read("apps/web/src/lib/catalog/index.ts");
+  const options = Object.values(library.SPINNER_OPTIONS).flat();
 
   it("shares one document across every spinner", () => {
     expect(list("apps/web/src/content/spinners/")).toEqual(["_shared.mdx"]);
   });
 
   it("documents each option once, in a file named for its prop", () => {
-    const props = [...catalog.matchAll(/\bprop:\s*"([^"]+)"/g)].map(
-      ([, prop]) => `${prop}.mdx`
-    );
-
+    const props = options.map(({ prop }) => `${prop}.mdx`);
     const files = [...new Set(props)].sort();
     expect(list("apps/web/src/content/options/")).toEqual(files);
 
@@ -126,17 +123,6 @@ describe("showcase content", () => {
       const source = read(`apps/web/src/content/options/${file}`);
       expect(source.match(/^## /gm)).toHaveLength(1);
       expect(source).toContain(`<Demo name="${file.replace(".mdx", "")}" />`);
-    }
-  });
-
-  it("takes every option default from the library", () => {
-    const defaults = [...catalog.matchAll(/\bdefaultValue:\s*([^,\n]+)/g)].map(
-      ([, value]) => value
-    );
-
-    for (const value of defaults) {
-      expect(value).toMatch(/^DEFAULT_[A-Z_]+$/);
-      expect(library).toHaveProperty(value);
     }
   });
 

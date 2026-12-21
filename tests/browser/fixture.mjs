@@ -92,10 +92,10 @@ export function opacityFrames(name, count) {
   );
 }
 
-export function reducedMotion(probe) {
+export function reducedMotion(probe, data, markup) {
   browser(["set", "media", "light", "reduced-motion"]);
   try {
-    return measure(probe);
+    return measure(probe, data, markup);
   } finally {
     browser(["set", "media", "light"]);
   }

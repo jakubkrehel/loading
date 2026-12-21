@@ -1,5 +1,6 @@
+import { type Bindings, rotation } from "./bindings";
 import { type CapProps, linecap } from "./cap";
-import { type EasingProps, rotationCss, spinClass } from "./easing";
+import { type EasingProps, rotationCss } from "./easing";
 import { SpinnerFrame } from "./frame";
 import type { SpinnerProps } from "./types";
 
@@ -32,26 +33,35 @@ ${rotationCss(
 )}
 `;
 
+export function artwork({ spin, stroke }: Bindings<"spin" | "stroke">) {
+  return (
+    <svg
+      className="ld2-trace-drawing"
+      fill="none"
+      role="presentation"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      viewBox={`0 0 ${VIEW} ${VIEW}`}
+    >
+      <rect {...RECT} opacity="0.2" />
+      <rect
+        {...RECT}
+        {...spin()}
+        pathLength={LENGTH}
+        strokeDasharray={`${DASH} ${LENGTH - DASH}`}
+        {...stroke}
+      />
+    </svg>
+  );
+}
+
 export function Trace({ cap, easing, ...rest }: TraceProps) {
   return (
     <SpinnerFrame css={css} name="trace" props={rest}>
-      <svg
-        className="ld2-trace-drawing"
-        fill="none"
-        role="presentation"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        viewBox={`0 0 ${VIEW} ${VIEW}`}
-      >
-        <rect {...RECT} opacity="0.2" />
-        <rect
-          {...RECT}
-          className={spinClass("trace", easing)}
-          pathLength={LENGTH}
-          strokeDasharray={`${DASH} ${LENGTH - DASH}`}
-          strokeLinecap={linecap(cap)}
-        />
-      </svg>
+      {artwork({
+        spin: rotation("trace", easing),
+        stroke: { strokeLinecap: linecap(cap) },
+      })}
     </SpinnerFrame>
   );
 }

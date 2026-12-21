@@ -1,25 +1,12 @@
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
-import {
-  mkdirSync,
-  mkdtempSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { resolve } from "node:path";
 import { after, before, describe, test } from "node:test";
-import { pathToFileURL } from "node:url";
-import { svelte } from "@sveltejs/vite-plugin-svelte";
-import vue from "@vitejs/plugin-vue";
-import { build as buildAstro } from "astro";
-import { SPINNERS } from "loading-dev";
+import { SPINNER_OPTIONS, SPINNERS } from "loading-dev";
 import { createElement as element } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { build } from "vite";
-import { snippetCode } from "../../apps/web/src/lib/code.ts";
-import { controls } from "../../frameworks/drawings.ts";
-import { measure } from "./fixture.mjs";
+import { buildConsumer, install } from "./consumers.mjs";
+import { measure, reducedMotion } from "./fixture.mjs";
 
 const props = {
   className: "custom",
@@ -31,9 +18,9 @@ const props = {
 
 const cases = Object.entries(SPINNERS).flatMap(([slug, Spinner]) => {
   let options = [props];
-  for (const [key, { values }] of Object.entries(controls[slug] ?? {})) {
+  for (const { prop, values } of SPINNER_OPTIONS[slug] ?? []) {
     options = options.flatMap((item) =>
-      values.map((value) => ({ ...item, [key]: value }))
+      values.map((value) => ({ ...item, [prop]: value }))
     );
   }
   return [{}, ...options].map((attributes) => ({ Spinner, attributes }));
@@ -47,107 +34,109 @@ const react = renderToStaticMarkup(
   )
 );
 
-function install(root) {
-  const dest = resolve(root, "node_modules/loading-dev");
-  mkdirSync(dest, { recursive: true });
-  const name = execFileSync(
-    "npm",
-    ["pack", "--silent", "--pack-destination", root],
-    { encoding: "utf8" }
-  ).trim();
-  execFileSync("tar", [
-    "-xzf",
-    resolve(root, name),
-    "-C",
-    dest,
-    "--strip-components=1",
-  ]);
-  writeFileSync(
-    resolve(root, "package.json"),
-    '{"type":"module","private":true}'
-  );
-}
-
-async function render(root, framework) {
-  const pages = resolve(root, "src/pages");
-  mkdirSync(pages, { recursive: true });
-  const imports = cases
-    .map(({ Spinner, attributes }, index) => {
-      const file = `Case${index}.${framework}`;
-      writeFileSync(
-        resolve(root, "src", file),
-        snippetCode(Spinner.name, attributes, 100, framework)
-      );
-      return `import Case${index} from "../${file}";`;
-    })
-    .join("\n");
-  const main = `<main>${cases.map((_, i) => `<Case${i} />`).join("")}</main>`;
-
-  if (framework === "astro") {
-    writeFileSync(
-      resolve(pages, "index.astro"),
-      `---\n${imports}\n---\n${main}`
-    );
-    await buildAstro({ root, logLevel: "silent" });
-    return readFileSync(resolve(root, "dist/index.html"), "utf8");
-  }
-  const isVue = framework === "vue";
-  writeFileSync(
-    resolve(pages, `Catalog.${framework}`),
-    isVue
-      ? `<script setup>\n${imports}\n</script>\n<template>${main}</template>`
-      : `<script>\n${imports}\n</script>\n${main}`
-  );
-  const entry = resolve(root, "entry.js");
-  const renderer = isVue
-    ? `import { createSSRApp } from "vue";
-import { renderToString } from "vue/server-renderer";
-export default renderToString(createSSRApp(Catalog));`
-    : `import { render } from "svelte/server";
-export default render(Catalog).body;`;
-  writeFileSync(
-    entry,
-    `import Catalog from "./src/pages/Catalog.${framework}";\n${renderer}`
-  );
-  await build({
-    root,
-    plugins: [isVue ? vue() : svelte()],
-    logLevel: "silent",
-    build: { ssr: entry },
-  });
-  return (await import(pathToFileURL(resolve(root, "dist/entry.js")).href))
-    .default;
-}
-
-function mismatches() {
-  const [expected, actual] = document.querySelectorAll("main");
+function mismatches(_, expectedHTML) {
+  const expected = new DOMParser()
+    .parseFromString(expectedHTML, "text/html")
+    .querySelector("main");
+  const actual = document.querySelector("main").cloneNode(true);
   if (actual.childElementCount !== expected.childElementCount) {
     throw new Error("Missing or unexpected indicators");
   }
+
   for (const main of [expected, actual]) {
     const ids = new Set();
-    for (const target of main.querySelectorAll("svg [id]")) {
-      const { id } = target;
-      const reference = target
-        .closest("svg")
-        .querySelector(`[mask="url(#${id})"], [fill="url(#${id})"]`);
-      if (!reference || ids.has(id)) {
-        throw new Error(`Invalid SVG reference ${id}`);
+    for (const svg of main.querySelectorAll("svg")) {
+      const targets = new Map();
+      for (const target of svg.querySelectorAll("[id]")) {
+        const { id } = target;
+        if (!id || ids.has(id)) {
+          throw new Error(`Duplicate SVG id ${id}`);
+        }
+        ids.add(id);
+        target.id = `id-${targets.size}`;
+        targets.set(id, target.id);
       }
-      ids.add(id);
-      target.id = "id";
-      reference.setAttribute(
-        reference.hasAttribute("mask") ? "mask" : "fill",
-        "url(#id)"
-      );
+      for (const node of svg.querySelectorAll("[mask], [fill]")) {
+        for (const attr of node.attributes) {
+          if (!attr.value.startsWith("url(#")) {
+            continue;
+          }
+          const id = targets.get(attr.value.slice(5, -1));
+          if (!id) {
+            throw new Error(`Unresolved SVG reference ${attr.value}`);
+          }
+          attr.value = `url(#${id})`;
+        }
+      }
     }
     for (const node of main.querySelectorAll("[style]")) {
       node.setAttribute("style", node.style.cssText);
+    }
+    const comments = document.createTreeWalker(main, NodeFilter.SHOW_COMMENT);
+    const markers = [];
+    while (comments.nextNode()) {
+      markers.push(comments.currentNode);
+    }
+    for (const marker of markers) {
+      marker.remove();
     }
   }
   return Array.from(expected.children).flatMap((node, i) =>
     node.isEqualNode(actual.children[i]) ? [] : [node.className]
   );
+}
+
+function motion() {
+  return Array.from(document.querySelector("main").children, (node) => {
+    const { width, height } = node.getBoundingClientRect();
+    const animations = node
+      .getAnimations({ subtree: true })
+      .map((animation) => {
+        const { duration, delay } = animation.effect.getTiming();
+        return [
+          animation.animationName,
+          animation.playState,
+          duration,
+          Math.round(delay * 1000) / 1000,
+        ];
+      });
+    return { width, height, animations };
+  });
+}
+
+async function hydrate(_, client) {
+  const elements = [...document.querySelectorAll("main *")];
+  const ids = elements.map((node) => node.id);
+  const script = document.createElement("script");
+  script.textContent = client;
+  document.body.append(script);
+  const frame = () => new Promise(requestAnimationFrame);
+  await frame();
+  const arc = document.querySelector("section .ld2-arc");
+  const [first] = arc.getAnimations({ subtree: true });
+  const states = [];
+  for (let i = 0; i < 3; i++) {
+    if (i) {
+      document.querySelector("section button").click();
+      await frame();
+    }
+    const animations = arc.getAnimations({ subtree: true });
+    states.push({
+      cap: arc.querySelector("circle").getAttribute("stroke-linecap"),
+      count: animations.length,
+      duration: first.effect.getTiming().duration,
+      same: animations[0] === first,
+      size: arc.getBoundingClientRect().width,
+      state: first.playState,
+      steps: document.querySelectorAll("section rect").length,
+    });
+  }
+  return {
+    retained: elements.every(
+      (node, i) => node.isConnected && node.id === ids[i]
+    ),
+    states,
+  };
 }
 
 describe("packed framework entries", () => {
@@ -156,10 +145,60 @@ describe("packed framework entries", () => {
   after(() => rmSync(root, { recursive: true, force: true }));
 
   for (const framework of ["vue", "astro", "svelte"]) {
-    test(`${framework} renders the published snippets like React`, async () => {
-      const html = await render(resolve(root, framework), framework);
-      const markup = (react + html).replaceAll(/<!--.*?-->/gs, "");
-      assert.deepEqual(measure(mismatches, null, markup), []);
+    describe(framework, () => {
+      let app;
+      before(async () => {
+        app = await buildConsumer(resolve(root, framework), framework, cases);
+      });
+
+      test("renders the published snippets like React", () => {
+        assert.deepEqual(measure(mismatches, react, app.html), []);
+      });
+
+      test("loads its own motion styles and respects reduced motion", () => {
+        const expectedMotion = measure(motion, null, react);
+        const actual = measure(motion, null, app.html);
+        assert.equal(actual.length, cases.length);
+        for (const [index, result] of actual.entries()) {
+          const { Spinner, attributes } = cases[index];
+          assert.deepEqual(
+            result,
+            expectedMotion[index],
+            `${Spinner.name} ${JSON.stringify(attributes)}`
+          );
+        }
+        assert.equal(
+          reducedMotion(() => document.getAnimations().length, null, app.html),
+          0
+        );
+      });
+
+      if (framework !== "astro") {
+        test("hydrates in place and updates without restarting Arc", () => {
+          const running = {
+            cap: "round",
+            count: 2,
+            duration: 800,
+            same: true,
+            size: 20,
+            state: "running",
+            steps: 4,
+          };
+          const paused = {
+            cap: "butt",
+            count: 2,
+            duration: 1200,
+            same: true,
+            size: 32,
+            state: "paused",
+            steps: 8,
+          };
+          assert.deepEqual(measure(hydrate, app.client, app.html), {
+            retained: true,
+            states: [running, paused, running],
+          });
+        });
+      }
     });
   }
 });

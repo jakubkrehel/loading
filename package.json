@@ -63,7 +63,7 @@
     "test": "vitest run",
     "test:browser": "pnpm build && node --test tests/browser.mjs",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit && pnpm build && pnpm --filter web typecheck"
+    "typecheck": "pnpm build && tsc --noEmit && pnpm --filter web typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",

@@ -1,0 +1,20 @@
+<script setup>
+import { Arc, Steps } from "loading-dev/vue";
+import { ref } from "vue";
+
+const paused = ref(false);
+</script>
+
+<template>
+  <section>
+    <button @click="paused = !paused">Toggle</button>
+    <Arc
+      :cap="paused ? 'flat' : 'round'"
+      :duration="paused ? 1200 : 800"
+      easing="stacked"
+      :play-state="paused ? 'paused' : 'running'"
+      :size="paused ? 32 : 20"
+    />
+    <Steps :rows="paused ? 'double' : 'single'" />
+  </section>
+</template>

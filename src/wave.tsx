@@ -1,3 +1,4 @@
+import { type Bindings, variantClass } from "./bindings";
 import { SpinnerFrame, step } from "./frame";
 import { animation, SIZE, STEP_VAR, stagger } from "./motion";
 import { DEFAULT_WAVE_ORIGIN, type WaveOrigin } from "./options";
@@ -47,18 +48,26 @@ const css = `
 }
 `;
 
+export function artwork({ variant }: Bindings<"variant">) {
+  return (
+    <span className="ld2-wave-drawing">
+      {BARS.map((index) => (
+        <span
+          {...variant("ld2-wave-bar", "origin")}
+          key={index}
+          style={step(index)}
+        />
+      ))}
+    </span>
+  );
+}
+
 export function Wave({ origin = DEFAULT_WAVE_ORIGIN, ...rest }: WaveProps) {
   return (
     <SpinnerFrame css={css} name="wave" props={rest}>
-      <span className="ld2-wave-drawing">
-        {BARS.map((index) => (
-          <span
-            className={`ld2-wave-bar ld2-wave-bar-${origin}`}
-            key={index}
-            style={step(index)}
-          />
-        ))}
-      </span>
+      {artwork({
+        variant: (base) => ({ className: variantClass(base, origin) }),
+      })}
     </SpinnerFrame>
   );
 }

@@ -1,14 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import type * as Library from "../src/index.ts";
-import { type Drawing, drawing } from "./drawings.ts";
+import { SPINNERS, type SpinnerName } from "../dist/index.js";
+import { type Artwork, type Drawing, drawing } from "./drawings.ts";
 import { component, type Framework } from "./templates.ts";
 
 const dist = new URL("../dist/", import.meta.url);
-const { SPINNERS }: typeof Library = await import(
-  new URL("index.js", dist).href
-);
-const drawings = Object.entries(SPINNERS).map(([slug, Spinner]) =>
-  drawing(slug as Library.SpinnerName, Spinner)
+const drawings = await Promise.all(
+  (Object.keys(SPINNERS) as SpinnerName[]).map(async (slug) => {
+    const { artwork }: { artwork?: Artwork } = await import(
+      `../dist/${slug}.js`
+    );
+    return drawing(slug, SPINNERS[slug], artwork);
+  })
 );
 
 function write(path: string, source: string) {
@@ -29,10 +31,8 @@ type Class = HTMLAttributes<HTMLSpanElement>["class"];`,
 type Class = HTMLAttributes["class"];`,
 };
 
-function declaration({ name, options }: Drawing) {
-  const fields = options.map(([key, type]) => `${key}?: Options.${type}`);
-  const extra = fields.length ? ` & { ${fields.join("; ")} }` : "";
-  return `export type ${name}Props = SpinnerProps${extra};
+function declaration({ name, slug }: Drawing) {
+  return `export type ${name}Props = SpinnerProps & OptionsFor<"${slug}">;
 export declare const ${name}: Indicator<${name}Props>;`;
 }
 
@@ -61,7 +61,7 @@ ${registry.join("\n")}
 
   write(
     `${framework}/index.d.ts`,
-    `import type * as Options from "../options.js";
+    `import type { OptionsFor } from "../options.js";
 import type { SpinnerProps as BaseProps } from "../types.js";
 export type { SpinnerName } from "../motion.js";
 ${shared}
