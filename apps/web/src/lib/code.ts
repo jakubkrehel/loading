@@ -1,12 +1,31 @@
 import type * as Library from "loading-dev";
-import type { SpinnerName, SpinnerOptions, SpinnerProps } from "loading-dev";
+import type {
+  OptionsFor,
+  SpinnerName,
+  SpinnerOptions,
+  SpinnerProps,
+} from "loading-dev";
 import type { Framework } from "./frameworks";
 
-export type ElementProps = Partial<SpinnerProps & SpinnerOptions>;
+type PascalCase<S extends string> = S extends `${infer Head}-${infer Tail}`
+  ? `${Capitalize<Head>}${PascalCase<Tail>}`
+  : Capitalize<S>;
 
-export interface Example {
+type Slugs = { [S in SpinnerName as PascalCase<S>]: S };
+export type ComponentName = keyof Slugs;
+
+({}) satisfies Record<Exclude<ComponentName, keyof typeof Library>, never>;
+
+export type ElementProps = SpinnerProps & SpinnerOptions;
+type PropsFor<N extends ComponentName> = SpinnerProps & {
+  [K in keyof SpinnerOptions]?: K extends keyof OptionsFor<Slugs[N]>
+    ? SpinnerOptions[K]
+    : never;
+};
+
+export interface Example<Props extends ElementProps = ElementProps> {
   css?: string;
-  elements: ElementProps[];
+  elements: Props[];
   opacity?: number;
 }
 
@@ -29,16 +48,6 @@ const PRINT_WIDTH = 80;
 
 const INDENT = "  ";
 
-type PascalCase<S extends string> = S extends `${infer Head}-${infer Tail}`
-  ? `${Capitalize<Head>}${PascalCase<Tail>}`
-  : Capitalize<S>;
-
-type ComponentNames = { [S in SpinnerName]: PascalCase<S> };
-
-export type ComponentName = ComponentNames[SpinnerName];
-
-({}) satisfies Record<Exclude<ComponentName, keyof typeof Library>, never>;
-
 export function pascalCase(slug: string): string {
   return slug
     .split("-")
@@ -46,8 +55,8 @@ export function pascalCase(slug: string): string {
     .join("");
 }
 
-export function componentName(slug: SpinnerName): ComponentName {
-  return pascalCase(slug) as ComponentName;
+export function componentName<S extends SpinnerName>(slug: S): PascalCase<S> {
+  return pascalCase(slug) as PascalCase<S>;
 }
 
 function indent(level: number, line: string): string {
@@ -145,9 +154,9 @@ function reactReturn(name: ComponentName, example: Example) {
   return ["  return (", ...content, "  );"];
 }
 
-export function exampleCode(
-  name: ComponentName,
-  example: Example,
+export function exampleCode<N extends ComponentName>(
+  name: N,
+  example: Example<PropsFor<NoInfer<N>>>,
   framework: Framework = "react",
   suffix = "Demo"
 ): string {

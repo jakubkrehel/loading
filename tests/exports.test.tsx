@@ -47,7 +47,8 @@ describe("public exports", () => {
 
   it("offers each option once and uses the public default", () => {
     const props = new Set<string>();
-    for (const options of Object.values(SPINNER_OPTIONS)) {
+    for (const name of Object.keys(SPINNERS) as library.SpinnerName[]) {
+      const options = SPINNER_OPTIONS[name] ?? [];
       expect(new Set(options.map(({ prop }) => prop)).size).toBe(
         options.length
       );

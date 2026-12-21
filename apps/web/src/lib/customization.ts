@@ -33,11 +33,9 @@ export function customizationProps(
   customization: Customization
 ): ElementProps {
   const options: SpinnerOptions = Object.fromEntries(
-    (item.options ?? []).flatMap(({ defaultValue, prop }) => {
+    (item.options ?? []).flatMap(({ prop, values }) => {
       const value = customization.options[prop];
-      return value === undefined || value === defaultValue
-        ? []
-        : [[prop, value]];
+      return value === undefined || value === values[0] ? [] : [[prop, value]];
     })
   );
 

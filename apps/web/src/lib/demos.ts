@@ -36,7 +36,7 @@ export function demo(item: SpinnerItem, name: string): Example {
     throw new Error(`Spinner "${item.slug}" has no demo named "${name}"`);
   }
   return {
-    elements: option.values.map(({ value }) => ({
+    elements: option.values.map((value) => ({
       [option.prop]: value,
       size: DEMO_SIZE,
     })),

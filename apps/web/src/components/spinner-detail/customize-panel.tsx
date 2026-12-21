@@ -8,6 +8,12 @@ import { SIZES } from "@/lib/customization";
 import ColorPickerRow from "./color-picker-row";
 import { useCustomization } from "./spinner-customization";
 
+function label(value: string) {
+  return value === "ease-in-out"
+    ? "Eased"
+    : value.charAt(0).toUpperCase() + value.slice(1);
+}
+
 export default function CustomizePanel({
   sizeDisabled,
 }: {
@@ -24,17 +30,17 @@ export default function CustomizePanel({
         options={SIZES}
         value={customization.size}
       />
-      {item.options?.map((option) => (
+      {item.options?.map(({ prop, values }) => (
         <SegmentedControl
-          key={option.prop}
-          label={option.label}
+          key={prop}
+          label={label(prop)}
           onValueChange={(value) =>
             update({
-              options: { ...customization.options, [option.prop]: value },
+              options: { ...customization.options, [prop]: value },
             })
           }
-          options={option.values}
-          value={customization.options[option.prop] ?? option.defaultValue}
+          options={values.map((value) => ({ value, label: label(value) }))}
+          value={customization.options[prop] ?? values[0]}
         />
       ))}
       <ColorPickerRow

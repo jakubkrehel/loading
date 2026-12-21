@@ -1,4 +1,4 @@
-import type { SpinnerName, SpinnerOption } from "loading-dev";
+import type { SPINNER_OPTIONS, SpinnerName } from "loading-dev";
 import type { Framework } from "../frameworks";
 
 interface SpeedRange {
@@ -6,20 +6,13 @@ interface SpeedRange {
   min: number;
 }
 
-interface Option {
-  defaultValue: SpinnerOption["values"][0];
-  label: string;
-  prop: SpinnerOption["prop"];
-  values: { label: string; value: SpinnerOption["values"][number] }[];
-}
-
-export interface SpinnerItem {
+export interface SpinnerItem<S extends SpinnerName = SpinnerName> {
   description: string;
   href: string;
   isNew?: boolean;
   name: string;
-  options?: readonly Option[];
-  slug: SpinnerName;
+  options?: (typeof SPINNER_OPTIONS)[S];
+  slug: S;
   speed: SpeedRange;
 }
 

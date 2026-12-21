@@ -5,6 +5,8 @@ import type { SPINNERS as VueSpinners } from "loading-dev/vue";
 import type { ComponentProps } from "svelte";
 import { expectTypeOf } from "vitest";
 import type { PublicProps } from "vue";
+import type { SpinnerItem } from "../apps/web/src/lib/catalog/entry";
+import type { exampleCode } from "../apps/web/src/lib/code";
 import type { Bindings } from "../src/bindings";
 
 expectTypeOf<Record<never, never>>().not.toExtend<Bindings["stroke"]>();
@@ -50,3 +52,19 @@ interface Examples {
 expectTypeOf<Examples>().toExtend<Pick<Vue, keyof Examples>>();
 expectTypeOf<Examples>().toExtend<Pick<Astro, keyof Examples>>();
 expectTypeOf<Examples>().toExtend<Pick<Svelte, keyof Examples>>();
+
+type ArcOption = NonNullable<SpinnerItem<"arc">["options"]>[number];
+expectTypeOf<ArcOption["prop"]>().toEqualTypeOf<"cap" | "easing">();
+expectTypeOf<Extract<ArcOption, { prop: "cap" }>["values"]>().toEqualTypeOf<
+  readonly ["round", "flat"]
+>();
+expectTypeOf<SpinnerItem<"beacon">["options"]>().toEqualTypeOf<undefined>();
+
+type ArcExample = Parameters<typeof exampleCode<"Arc">>[1]["elements"][number];
+type StepsExample = Parameters<
+  typeof exampleCode<"Steps">
+>[1]["elements"][number];
+expectTypeOf<{ cap: "flat"; size: 32 }>().toExtend<ArcExample>();
+expectTypeOf<{ cap: "linear" }>().not.toExtend<ArcExample>();
+expectTypeOf<{ rows: "double"; size: 32 }>().not.toExtend<ArcExample>();
+expectTypeOf<{ rows: "double"; size: 32 }>().toExtend<StepsExample>();

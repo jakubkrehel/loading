@@ -53,9 +53,8 @@ const options = {
 type Options = typeof options;
 export type SpinnerOption = Options[keyof Options][number];
 
-export const SPINNER_OPTIONS: Partial<
-  Record<SpinnerName, readonly SpinnerOption[]>
-> = options;
+export const SPINNER_OPTIONS: Options &
+  Partial<Record<Exclude<SpinnerName, keyof Options>, never>> = options;
 
 export type SpinnerOptions = {
   [O in SpinnerOption as O["prop"]]?: O["values"][number];

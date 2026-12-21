@@ -8,23 +8,15 @@ export interface SpinnerParams {
   slug: string;
 }
 
-function label(value: string) {
-  return value === "ease-in-out"
-    ? "Eased"
-    : value.charAt(0).toUpperCase() + value.slice(1);
-}
-
 function entry<S extends SpinnerName>(
-  definition: Omit<SpinnerItem, "href" | "options" | "slug"> & { slug: S }
-): SpinnerItem & { slug: S } {
+  definition: Omit<SpinnerItem<S>, "href" | "options">
+): SpinnerItem<S> {
   const { slug } = definition;
-  const options = SPINNER_OPTIONS[slug]?.map(({ prop, values }) => ({
-    prop,
-    defaultValue: values[0],
-    label: label(prop),
-    values: values.map((value) => ({ value, label: label(value) })),
-  }));
-  return { ...definition, href: spinnerHref(slug), options };
+  return {
+    ...definition,
+    href: spinnerHref(slug),
+    options: SPINNER_OPTIONS[slug],
+  };
 }
 
 const RINGS = [
