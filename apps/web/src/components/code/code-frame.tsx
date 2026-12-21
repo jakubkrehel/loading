@@ -7,7 +7,7 @@ import { useFramework } from "./framework-provider";
 export function CodeFrameLine({ children }: { children: ReactNode }) {
   return (
     <span
-      className="ps-12 @max-md:ps-4 -indent-12 @max-md:-indent-4 text-balance whitespace-pre-wrap @max-md:before:hidden [&::before]:indent-0"
+      className="ps-12 @max-md:ps-4 -indent-12 @max-md:-indent-4 text-balance whitespace-pre-wrap nth-[-n+2]:pe-8 @max-md:before:hidden [&::before]:indent-0"
       data-line=""
     >
       {children}
@@ -42,23 +42,21 @@ export function CodeFrame({
 
   return (
     <figure className="@container w-full">
-      <figcaption
-        className="flex items-center justify-between gap-2 px-2 pt-2"
-        ref={caption}
-      >
-        <div className="min-w-0 flex-1 max-w-64">
-          <SegmentedControl
-            label="Framework"
-            onValueChange={(next) => {
-              previousTop.current =
-                caption.current?.getBoundingClientRect().top ?? null;
-              setFramework(next);
-            }}
-            options={FRAMEWORKS}
-            value={framework}
-          />
-        </div>
+      <figcaption className="px-2 pt-2" ref={caption}>
+        <SegmentedControl
+          label="Framework"
+          onValueChange={(next) => {
+            previousTop.current =
+              caption.current?.getBoundingClientRect().top ?? null;
+            setFramework(next);
+          }}
+          options={FRAMEWORKS}
+          value={framework}
+        />
+      </figcaption>
+      <div className="relative">
         <CopyButton
+          className="absolute top-7 inset-e-2 @md:top-2"
           event={{
             name: event.name,
             properties: { ...event.properties, format: framework },
@@ -66,13 +64,13 @@ export function CodeFrame({
           key={text}
           text={text}
         />
-      </figcaption>
-      <pre
-        className="tab-size-4 overflow-x-auto overscroll-x-contain px-4 @max-md:px-3 py-3 font-paper-mono text-sm @max-md:text-xs/5 [scrollbar-color:var(--color-content-subtle)_transparent] scrollbar-thin **:font-paper-mono [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-content-subtle [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1"
-        key={framework}
-      >
-        <code className="grid">{children}</code>
-      </pre>
+        <pre
+          className="tab-size-4 overflow-x-auto overscroll-x-contain px-4 @max-md:px-3 py-3 font-paper-mono text-sm @max-md:text-xs/5 [scrollbar-color:var(--color-content-subtle)_transparent] scrollbar-thin **:font-paper-mono [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-content-subtle [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1"
+          key={framework}
+        >
+          <code className="grid">{children}</code>
+        </pre>
+      </div>
     </figure>
   );
 }
