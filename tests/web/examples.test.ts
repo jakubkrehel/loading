@@ -214,6 +214,33 @@ test("Markdown copy reports failure and waits for a successful retry", async ({
   expect(await paste(page)).toBe(await markdown.text());
 });
 
+test("denied clipboard permission cancels pending Markdown", async ({
+  browserName,
+  context,
+  page,
+}) => {
+  test.skip(
+    browserName !== "chromium",
+    "Only Chromium enforces the clipboard-write override"
+  );
+  await context.clearPermissions();
+  await context.grantPermissions([]);
+  await page.goto(arc);
+  const path = `${arc}/markdown`;
+  const aborted = page.waitForEvent(
+    "requestfailed",
+    (request) => new URL(request.url()).pathname === path
+  );
+  const pending = await interceptNext(page, path);
+  await copyPage(page);
+  await expect(
+    page.getByRole("status").filter({ hasText: "Unable to copy" })
+  ).toHaveCount(1);
+  const route = await pending.promise;
+  await route.continue();
+  await aborted;
+});
+
 test("copying a snippet cancels a pending page copy", async ({
   page,
   request,

@@ -11,6 +11,12 @@ const FAILED_MESSAGE = "Unable to copy. Select the text and copy it manually.";
 
 let pendingCopy: AbortController | null = null;
 
+async function writeItem(content: Promise<Blob>) {
+  await navigator.clipboard.write([
+    new ClipboardItem({ "text/plain": content }),
+  ]);
+}
+
 async function writeClipboard(source: CopySource, signal: AbortSignal) {
   const { clipboard } = navigator;
   if (!clipboard) {
@@ -34,7 +40,7 @@ async function writeClipboard(source: CopySource, signal: AbortSignal) {
   const content = text.then(
     (value) => new Blob([value], { type: "text/plain" })
   );
-  return clipboard.write([new ClipboardItem({ "text/plain": content })]);
+  await Promise.all([content, writeItem(content)]);
 }
 
 export function useCopy(copiedMessage: string) {
@@ -69,6 +75,9 @@ export function useCopy(copiedMessage: string) {
     }
     if (controller.signal.aborted) {
       return false;
+    }
+    if (next === "failed") {
+      controller.abort();
     }
     request.current = null;
     setStatus(next);
