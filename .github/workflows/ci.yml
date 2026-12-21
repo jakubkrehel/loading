@@ -34,6 +34,10 @@ jobs:
           AGENT_BROWSER_EXECUTABLE_PATH: /usr/bin/google-chrome
           AGENT_BROWSER_ARGS: --force-high-contrast
         run: npm exec --yes --package=agent-browser@0.45.1 -- pnpm test:browser
+      - name: Install Chromium, Firefox and WebKit
+        run: pnpm exec playwright install --with-deps --only-shell chromium firefox webkit
+      - name: Test the spinner pages in all three browsers
+        run: pnpm test:web
       - name: Install consumer example
         working-directory: examples/consumer
         run: npm ci

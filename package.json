@@ -63,11 +63,13 @@
     "test": "vitest run",
     "test:browser": "pnpm build && node --test tests/browser.mjs",
     "test:watch": "vitest",
+    "test:web": "INTERFERE_ENVIRONMENT=preview pnpm build:web && playwright test",
     "typecheck": "pnpm build && tsc --noEmit && pnpm --filter web typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@interfere/landmines": "0.4.0",
+    "@playwright/test": "1.66.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
