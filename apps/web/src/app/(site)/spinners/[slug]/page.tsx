@@ -1,7 +1,6 @@
 import type { MDXContent } from "mdx/types";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HighlightedLines } from "@/components/code/code-block";
 import CodePanel from "@/components/mdx/code-panel";
 import Demo from "@/components/mdx/demo";
 import LiveSnippet from "@/components/spinner-detail/live-snippet";
@@ -19,6 +18,7 @@ import {
 import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
 import { initialCustomization, snippet } from "@/lib/customization";
+import { codeSamples } from "@/lib/highlight";
 
 const SNIPPET_HEIGHT_BY_OPTION_COUNT = ["min-h-51", "min-h-66", "min-h-71"];
 
@@ -49,7 +49,7 @@ export default async function SpinnerPage({
     notFound();
   }
 
-  const initialCode = snippet(item, initialCustomization(item));
+  const initial = initialCustomization(item);
   const { next, previous } = getAdjacentSpinners(slug);
 
   const sections = await Promise.all(
@@ -81,9 +81,11 @@ export default async function SpinnerPage({
                 SNIPPET_HEIGHT_BY_OPTION_COUNT[item.options?.length ?? 0]
               }
             >
-              <LiveSnippet initialCode={initialCode}>
-                <HighlightedLines code={initialCode} />
-              </LiveSnippet>
+              <LiveSnippet
+                samples={codeSamples((framework) =>
+                  snippet(item, initial, framework)
+                )}
+              />
             </div>
           </CustomizationProvider>
         </CodePanel>

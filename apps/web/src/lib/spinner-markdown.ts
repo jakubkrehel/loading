@@ -3,6 +3,11 @@ import { getSpinner } from "@/lib/catalog";
 import { documentParts, readContent } from "@/lib/content";
 import { initialCustomization, snippet } from "@/lib/customization";
 import { demoCode } from "@/lib/demos";
+import {
+  codeLanguage,
+  type Framework,
+  forEachFramework,
+} from "@/lib/frameworks";
 
 export interface DocumentHeading {
   id: string;
@@ -11,13 +16,14 @@ export interface DocumentHeading {
 
 export interface SpinnerDocument {
   headings: DocumentHeading[];
-  markdown: string;
+  markdown: Record<Framework, string>;
 }
 
-const TOKEN = /^##\s+(.+?)\s*$|<Demo\s+name="([^"]+)"\s*\/>/gm;
+const HEADING = /^##\s+(.+?)\s*$/gm;
+const DEMO = /<Demo\s+name="([^"]+)"\s*\/>/g;
 
-function fence(code: string): string {
-  return `\`\`\`tsx\n${code}\n\`\`\``;
+function fence(code: string, framework: Framework): string {
+  return `\`\`\`${codeLanguage(framework)}\n${code}\n\`\`\``;
 }
 
 export async function getSpinnerDocument(
@@ -28,30 +34,30 @@ export async function getSpinnerDocument(
     return null;
   }
 
-  const sources = await Promise.all(documentParts(item).map(readContent));
+  const source = (await Promise.all(documentParts(item).map(readContent))).join(
+    "\n\n"
+  );
 
   const headings: DocumentHeading[] = [];
-  const sections = sources.map((source) =>
-    source.replace(TOKEN, (match, label: string | undefined, demo: string) => {
-      if (label === undefined) {
-        return fence(demoCode(item, demo));
-      }
-      const id = headingId(label);
-      if (headings.some((heading) => heading.id === id)) {
-        throw new Error(`Duplicate heading ID "${id}" in spinner "${slug}"`);
-      }
-      headings.push({ id, label });
-      return match;
-    })
-  );
+  for (const [, label] of source.matchAll(HEADING)) {
+    const id = headingId(label);
+    if (headings.some((heading) => heading.id === id)) {
+      throw new Error(`Duplicate heading ID "${id}" in spinner "${slug}"`);
+    }
+    headings.push({ id, label });
+  }
 
   return {
     headings,
-    markdown: [
-      `# ${item.name}`,
-      item.description,
-      fence(snippet(item, initialCustomization(item))),
-      ...sections,
-    ].join("\n\n"),
+    markdown: forEachFramework((framework) =>
+      [
+        `# ${item.name}`,
+        item.description,
+        fence(snippet(item, initialCustomization(item), framework), framework),
+        source.replace(DEMO, (_, demo: string) =>
+          fence(demoCode(item, demo, framework), framework)
+        ),
+      ].join("\n\n")
+    ),
   };
 }

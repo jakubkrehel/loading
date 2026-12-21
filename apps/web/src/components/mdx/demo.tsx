@@ -4,6 +4,7 @@ import CodePanel from "@/components/mdx/code-panel";
 import type { SpinnerItem } from "@/lib/catalog";
 import { DEMO_ROW } from "@/lib/code";
 import { demoCode, demoElements } from "@/lib/demos";
+import { codeSamples } from "@/lib/highlight";
 
 export default function Demo({
   item,
@@ -25,8 +26,10 @@ export default function Demo({
         </div>
       </div>
       <CodeBlock
-        code={demoCode(item, name, elements)}
         event={{ name: "Demo Copied", properties: { spinner: item.slug } }}
+        samples={codeSamples((framework) =>
+          demoCode(item, name, framework, elements)
+        )}
       />
     </CodePanel>
   );

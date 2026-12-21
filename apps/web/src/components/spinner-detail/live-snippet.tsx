@@ -1,36 +1,25 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { CodeFrame, CodeFrameLine } from "@/components/code/code-frame";
+import CodeBlock from "@/components/code/code-block";
+import { useFramework } from "@/components/code/framework-provider";
 import { snippet } from "@/lib/customization";
+import type { CodeSamples } from "@/lib/highlight";
 import { useCustomization } from "./spinner-customization";
 
-export default function LiveSnippet({
-  children,
-  initialCode,
-}: {
-  children: ReactNode;
-  initialCode: string;
-}) {
+export default function LiveSnippet({ samples }: { samples: CodeSamples }) {
   const { customization, item } = useCustomization();
-  const code = snippet(item, customization);
-  const customized = code !== initialCode;
+  const { framework } = useFramework();
+  const code = snippet(item, customization, framework);
+  const customized = code !== samples[framework].text;
 
   return (
-    <CodeFrame
+    <CodeBlock
+      code={code}
       event={{
         name: "Snippet Copied",
-        properties: { customized, format: "react", spinner: item.slug },
+        properties: { customized, spinner: item.slug },
       }}
-      text={code}
-    >
-      {customized
-        ? code
-            .split("\n")
-            .map((line, index) => (
-              <CodeFrameLine key={index}>{line || " "}</CodeFrameLine>
-            ))
-        : children}
-    </CodeFrame>
+      samples={samples}
+    />
   );
 }

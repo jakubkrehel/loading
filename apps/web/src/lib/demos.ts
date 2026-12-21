@@ -6,6 +6,7 @@ import {
   exampleCode,
   pascalCase,
 } from "@/lib/code";
+import type { Framework } from "@/lib/frameworks";
 
 const DEMO_SIZE = 32;
 
@@ -35,7 +36,13 @@ export function demoElements(item: SpinnerItem, demo: string): ElementProps[] {
 export function demoCode(
   item: SpinnerItem,
   demo: string,
+  framework: Framework = "react",
   elements = demoElements(item, demo)
 ): string {
-  return exampleCode(componentName(item.slug), pascalCase(demo), elements);
+  return exampleCode(
+    componentName(item.slug),
+    pascalCase(demo),
+    elements,
+    framework
+  );
 }

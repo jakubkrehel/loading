@@ -1,6 +1,7 @@
 import { SPINNER_MOTION } from "loading-dev";
 import type { SpinnerItem, SpinnerOptions } from "@/lib/catalog";
 import { componentName, type ElementProps, snippetCode } from "@/lib/code";
+import type { Framework } from "@/lib/frameworks";
 
 export const SIZES = [
   { label: "Small", value: 24 },
@@ -53,11 +54,13 @@ function customizationProps(
 
 export function snippet(
   item: SpinnerItem,
-  customization: Customization
+  customization: Customization,
+  framework: Framework = "react"
 ): string {
   return snippetCode(
     componentName(item.slug),
     customizationProps(item, customization),
-    customization.opacity
+    customization.opacity,
+    framework
   );
 }

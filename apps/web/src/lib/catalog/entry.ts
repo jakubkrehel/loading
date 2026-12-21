@@ -1,5 +1,6 @@
 import type { SPINNERS, SpinnerName, SpinnerProps } from "loading-dev";
 import type { ComponentProps } from "react";
+import type { Framework } from "../frameworks";
 
 interface SpeedRange {
   max: number;
@@ -46,8 +47,12 @@ function spinnerHref(slug: string): string {
   return `/spinners/${slug}`;
 }
 
-export function markdownHref(slug: string): string {
-  return `${spinnerHref(slug)}/markdown`;
+export function markdownHref(
+  slug: string,
+  framework: Framework = "react"
+): string {
+  const path = `${spinnerHref(slug)}/markdown`;
+  return framework === "react" ? path : `${path}/${framework}`;
 }
 
 export function entry<S extends SpinnerName>(

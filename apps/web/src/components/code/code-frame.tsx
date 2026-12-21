@@ -1,8 +1,18 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useLayoutEffect, useRef } from "react";
 import CopyButton, { type CopyEvent } from "@/components/ui/copy-button";
+import SegmentedControl from "@/components/ui/segmented-control";
+import { FRAMEWORKS } from "@/lib/frameworks";
+import { useFramework } from "./framework-provider";
 
 export function CodeFrameLine({ children }: { children: ReactNode }) {
-  return <span data-line="">{children}</span>;
+  return (
+    <span
+      className="@max-md:ps-4 @max-md:-indent-4 @max-md:text-balance @max-md:whitespace-pre-wrap @max-md:before:hidden"
+      data-line=""
+    >
+      {children}
+    </span>
+  );
 }
 
 export function CodeFrame({
@@ -11,17 +21,52 @@ export function CodeFrame({
   text,
 }: {
   children: ReactNode;
-  event?: CopyEvent;
+  event: CopyEvent;
   text: string;
 }) {
+  const { framework, setFramework } = useFramework();
+  const caption = useRef<HTMLElement>(null);
+  const previousTop = useRef<number | null>(null);
+
+  useLayoutEffect(() => {
+    if (previousTop.current === null || !caption.current) {
+      return;
+    }
+    const top =
+      caption.current.getBoundingClientRect().top - previousTop.current;
+    previousTop.current = null;
+    if (top) {
+      window.scrollBy({ behavior: "instant", top });
+    }
+  }, [framework]);
+
   return (
-    <figure className="@container relative w-full">
-      <CopyButton
-        className="absolute top-7 inset-e-2 @md:top-2"
-        event={event}
-        text={text}
-      />
-      <pre className="tab-size-4 overflow-x-auto overscroll-x-contain px-4 py-3 font-paper-mono text-sm [scrollbar-color:var(--color-content-subtle)_transparent] scrollbar-thin **:font-paper-mono [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-content-subtle [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1">
+    <figure className="@container w-full">
+      <figcaption
+        className="flex items-center justify-between gap-2 px-2 pt-2"
+        ref={caption}
+      >
+        <div className="min-w-0 flex-1 max-w-64">
+          <SegmentedControl
+            label="Framework"
+            onValueChange={(next) => {
+              previousTop.current =
+                caption.current?.getBoundingClientRect().top ?? null;
+              setFramework(next);
+            }}
+            options={FRAMEWORKS}
+            value={framework}
+          />
+        </div>
+        <CopyButton
+          event={{
+            name: event.name,
+            properties: { ...event.properties, format: framework },
+          }}
+          text={text}
+        />
+      </figcaption>
+      <pre className="tab-size-4 overflow-x-auto overscroll-x-contain px-4 @max-md:px-3 py-3 font-paper-mono text-sm @max-md:text-xs/5 [scrollbar-color:var(--color-content-subtle)_transparent] scrollbar-thin **:font-paper-mono [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-content-subtle [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1">
         <code className="grid">{children}</code>
       </pre>
     </figure>
