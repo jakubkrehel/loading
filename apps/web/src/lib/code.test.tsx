@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { markdownHref } from "./catalog/entry";
-import { exampleCode } from "./code";
+import { exampleCode, opacityRule } from "./code";
 
 describe("customized snippets", () => {
   it("keeps full-opacity snippets free of a wrapper", () => {
@@ -10,14 +10,16 @@ export function ArcDemo() {
   return <Arc size={48} />;
 }`;
     const elements = [{ size: 48 }];
-    expect(exampleCode("Arc", { elements })).toBe(expected);
-    expect(exampleCode("Arc", { elements, opacity: 100 })).toBe(expected);
+    expect(exampleCode("Arc", { elements }).text).toBe(expected);
+    expect(exampleCode("Arc", { elements, opacity: 100 }).text).toBe(expected);
   });
 
   it.each([0, 1, 50, 99])(
     "preserves %i percent opacity in the copied code",
     (opacity) => {
-      expect(exampleCode("Arc", { elements: [{ size: 48 }], opacity })).toBe(
+      expect(
+        exampleCode("Arc", { elements: [{ size: 48 }], opacity }).text
+      ).toBe(
         `import { Arc } from "loading-dev";
 
 export function ArcDemo() {
@@ -42,7 +44,7 @@ export function ArcDemo() {
           cap: "flat",
         },
       ],
-    });
+    }).text;
     expect(code).toContain(`    <Trace
       cap="flat"
       color="#ff0000"
@@ -56,7 +58,7 @@ export function ArcDemo() {
     const code = exampleCode("Arc", {
       elements: [{ cap: "flat", color: "#ff0000", duration: 1200, size: 96 }],
       opacity: 50,
-    });
+    }).text;
     expect(code).toContain("<div style={{ opacity: 0.5 }}>");
     expect(code).toContain(
       '<Arc cap="flat" color="#ff0000" duration={1200} size={96} />'
@@ -75,7 +77,7 @@ describe("framework examples", () => {
           ],
         },
         "vue"
-      )
+      ).text
     ).toBe(`<script setup>
 import { Arc } from "loading-dev/vue";
 </script>
@@ -91,7 +93,7 @@ import { Arc } from "loading-dev/vue";
         "Steps",
         { elements: [{ rows: "double", size: 48 }], opacity: 50 },
         "astro"
-      )
+      ).text
     ).toBe(`---
 import { Steps } from "loading-dev/astro";
 ---
@@ -104,6 +106,7 @@ import { Steps } from "loading-dev/astro";
   it("renders a Svelte demo with multiple indicators and a single script", () => {
     expect(
       exampleCode("Wave", { elements: [{ size: 16 }, { size: 32 }] }, "svelte")
+        .text
     ).toBe(`<script>
   import { Wave } from "loading-dev/svelte";
 </script>
@@ -116,13 +119,16 @@ import { Steps } from "loading-dev/astro";
 
   it("keeps a custom class rule with the rendered example", () => {
     const css = ".faint { opacity: 0.4; }";
-    const example = { css, elements: [{ className: "faint", size: 32 }] };
-    const react = exampleCode("Arc", example, "react", "ClassName");
+    const example = {
+      css: opacityRule("faint", 0.4),
+      elements: [{ className: "faint", size: 32 }],
+    };
+    const react = exampleCode("Arc", example, "react", "ClassName").text;
     expect(react).toContain("export function ArcClassName()");
     expect(react).toContain(`<style>{"${css}"}</style>`);
     expect(react).toContain('<Arc className="faint" size={32} />');
     for (const framework of ["vue", "astro", "svelte"] as const) {
-      const code = exampleCode("Arc", example, framework);
+      const code = exampleCode("Arc", example, framework).text;
       expect(code).toContain('class="faint"');
       expect(code).toContain(css);
     }

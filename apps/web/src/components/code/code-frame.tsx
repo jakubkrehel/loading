@@ -4,11 +4,18 @@ import SegmentedControl from "@/components/ui/segmented-control";
 import { FRAMEWORKS } from "@/lib/frameworks";
 import { useFramework } from "./framework-provider";
 
-export function CodeFrameLine({ children }: { children: ReactNode }) {
+export function CodeFrameLine({
+  children,
+  color,
+}: {
+  children: ReactNode;
+  color: string;
+}) {
   return (
     <span
       className="ps-12 @max-md:ps-4 -indent-12 @max-md:-indent-4 text-balance whitespace-pre-wrap nth-[-n+2]:pe-8 @max-md:before:hidden [&::before]:indent-0"
       data-line=""
+      style={{ color }}
     >
       {children}
     </span>

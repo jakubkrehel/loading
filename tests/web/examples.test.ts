@@ -149,62 +149,43 @@ test("copy feedback resets when the displayed snippet changes", async ({
   expect(await button.getAttribute("aria-label")).toBe("Copy to clipboard");
 });
 
-test("switching cancels slow highlights and reuses loaded ones", async ({
+test("customized examples stay highlighted and copyable offline", async ({
+  context,
   page,
 }) => {
-  const pending = await interceptNext(page, `${arc}/highlights/vue`);
-  const requests: string[] = [];
-  page.on("request", (request) => {
-    const path = new URL(request.url()).pathname;
-    if (path.includes("/highlights/") || path.includes("/markdown")) {
-      requests.push(path);
-    }
-  });
   await page.goto(arc);
-  expect(requests).toEqual([]);
-  const example = page.getByRole("figure").first();
-  const color = example.locator("code span[style]").first();
-  await select(page, "Vue");
-  const route = await pending.promise;
-  await expect(example.locator("code")).toContainText("loading-dev/vue");
-  const aborted = waitForAbort(page, route);
-  await select(page, "Svelte");
-  await route.continue();
-  await aborted;
-  await expect(color).toBeVisible();
-  await expect(example.locator("code")).toContainText("loading-dev/svelte");
-  await select(page, "React");
-  await select(page, "Svelte");
-  await expect(color).toBeVisible();
-  expect(requests).toEqual([
-    `${arc}/highlights/vue`,
-    `${arc}/highlights/svelte`,
-  ]);
-});
+  await page.getByText("Flat", { exact: true }).first().click();
+  await page.getByText("Stacked", { exact: true }).first().click();
+  await context.setOffline(true);
 
-for (const { label, offline } of [
-  { label: "Astro", offline: false },
-  { label: "Svelte", offline: true },
-]) {
-  test(`${label} stays copyable after a highlight failure and retries on reselection`, async ({
-    page,
-    request,
-  }) => {
-    const format = label.toLowerCase();
-    const [code] = await examplesFrom(request, `${arc}/markdown/${format}`);
-    await page.goto(arc);
-    const pending = await interceptNext(page, `${arc}/highlights/${format}`);
+  const example = page.getByRole("figure").first();
+  const line = example.locator("[data-line]").filter({ hasText: "flat" });
+  for (const label of ["React", "Svelte", "Astro", "Vue"]) {
     await select(page, label);
-    const route = await pending.promise;
-    await (offline ? route.abort() : route.fulfill({ status: 503 }));
-    const example = page.getByRole("figure").first();
-    await expect(example.locator("[data-line]")).toHaveText(code.split("\n"));
-    expect(await copySnippet(page)).toBe(code);
-    await select(page, "React");
-    await select(page, label);
-    await expect(example.locator("code span[style]").first()).toBeVisible();
-  });
-}
+    await expect(line).toContainText('easing="stacked"');
+    for (const token of ["Arc", '"flat"', "48"]) {
+      await expect(line.getByText(token, { exact: true })).toBeVisible();
+    }
+    const colors = await line.evaluate((node) =>
+      Array.from(
+        node.querySelectorAll("span"),
+        (part) => getComputedStyle(part).color
+      )
+    );
+    expect(new Set(colors).size, label).toBeGreaterThanOrEqual(3);
+    const rule = page
+      .locator("[data-line]")
+      .filter({ hasText: ".loading-muted" });
+    const value =
+      label === "React" ? '".loading-muted { opacity: 0.4; }"' : "0.4";
+    await expect(rule.getByText(value, { exact: true })).toBeVisible();
+  }
+
+  const lines = await example.locator("[data-line]").allTextContents();
+  expect(await copySnippet(page)).toBe(
+    lines.map((text) => text.trimEnd()).join("\n")
+  );
+});
 
 test("Markdown copy reports failure and waits for a successful retry", async ({
   page,

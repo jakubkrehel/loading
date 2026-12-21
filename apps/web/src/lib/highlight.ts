@@ -1,46 +1,25 @@
-import { createHighlighterCoreSync } from "shiki/core";
-import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
-import astro from "shiki/langs/astro.mjs";
-import svelte from "shiki/langs/svelte.mjs";
-import tsx from "shiki/langs/tsx.mjs";
-import vue from "shiki/langs/vue.mjs";
-import type { SpinnerItem } from "./catalog";
-import { examples } from "./demos";
-import { codeLanguage, type Framework } from "./frameworks";
 import dark from "./themes/loading-dev-dark-color-theme.json";
 import light from "./themes/loading-dev-light-color-theme.json";
 
-const highlighter = createHighlighterCoreSync({
-  engine: createJavaScriptRegexEngine(),
-  langs: [tsx, vue, astro, svelte],
-  themes: [
-    { ...dark, type: "dark" },
-    { ...light, type: "light" },
-  ],
-});
-
-type Line = (readonly [string, Record<string, string> | undefined])[];
-export type Highlights = Record<string, Line>;
-
-export function highlight(item: SpinnerItem, framework: Framework): Highlights {
-  const lines: Highlights = {};
-  const { code } = examples(item, framework);
-  for (const text of Object.values(code)) {
-    const { tokens } = highlighter.codeToTokens(text, {
-      colorsRendering: "none",
-      defaultColor: "light-dark()",
-      lang: codeLanguage(framework),
-      themes: { dark: dark.name, light: light.name },
-    });
-    for (const line of tokens) {
-      const source = line.map(({ content }) => content).join("");
-      if (source && !Object.hasOwn(lines, source)) {
-        lines[source] = line.map(({ content, htmlStyle }) => [
-          content,
-          htmlStyle,
-        ]);
-      }
-    }
+function foreground(theme: typeof light, scope: string) {
+  const rule = theme.tokenColors.find((token) => token.scope?.includes(scope));
+  if (!rule?.settings.foreground) {
+    throw new Error(`Missing color for ${scope} in ${theme.name}`);
   }
-  return lines;
+  return rule.settings.foreground;
 }
+
+function color(scope: string) {
+  return `light-dark(${foreground(light, scope)}, ${foreground(dark, scope)})`;
+}
+
+export const colors = {
+  keyword: color("keyword"),
+  name: color("variable"),
+  number: color("constant.numeric"),
+  plain: color("punctuation"),
+  string: color("string"),
+  tag: color("entity.name.tag"),
+};
+
+export type Palette = typeof colors;

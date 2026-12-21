@@ -40,12 +40,12 @@ export async function spinnerMarkdown(item: SpinnerItem, framework: Framework) {
   return [
     `# ${item.name}`,
     item.description,
-    fence(code.preview, framework),
+    fence(code.preview.text, framework),
     source.replace(DEMO, (_, name: string) => {
       if (!code[name]) {
         throw new Error(`Missing demo "${name}" for ${item.slug}`);
       }
-      return fence(code[name], framework);
+      return fence(code[name].text, framework);
     }),
   ].join("\n\n");
 }

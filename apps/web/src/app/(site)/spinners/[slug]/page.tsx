@@ -18,7 +18,7 @@ import {
 } from "@/lib/catalog";
 import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
-import { highlight } from "@/lib/highlight";
+import { colors } from "@/lib/highlight";
 
 export const generateStaticParams = spinnerParams;
 
@@ -69,7 +69,7 @@ export default async function SpinnerPage({
         eyebrow="Component/"
         title={item.name}
       />
-      <ExamplesProvider item={item} key={slug} react={highlight(item, "react")}>
+      <ExamplesProvider colors={colors} item={item} key={slug}>
         <div className="flex flex-col">
           <CodePanel className="@container">
             <CustomizationProvider item={item}>

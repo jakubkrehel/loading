@@ -1,6 +1,13 @@
 import { SPINNER_MOTION, type SpinnerName } from "loading-dev";
 import type { SpinnerItem } from "./catalog";
-import { componentName, type Example, exampleCode, pascalCase } from "./code";
+import {
+  componentName,
+  type Example,
+  exampleCode,
+  opacityRule,
+  pascalCase,
+  type Snippet,
+} from "./code";
 import {
   type Customization,
   customizationProps,
@@ -14,7 +21,7 @@ const MUTED_CLASS = "loading-muted";
 const SHARED_DEMOS: Record<string, (slug: SpinnerName) => Example> = {
   "class-name": () => ({
     elements: [{ className: MUTED_CLASS, size: DEMO_SIZE }],
-    css: `.${MUTED_CLASS} { opacity: 0.4; }`,
+    css: opacityRule(MUTED_CLASS, 0.4),
   }),
   color: () => ({ elements: [{ color: "#f97316", size: DEMO_SIZE }] }),
   duration: (slug) => ({
@@ -57,7 +64,7 @@ export function examples(item: SpinnerItem, framework: Framework) {
     );
   }
 
-  const code: Record<string, string> = {
+  const code: Record<string, Snippet> = {
     preview: preview(initialCustomization(item)),
   };
   const names = [
