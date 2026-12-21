@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { markdownHref } from "./catalog/entry";
-import { exampleCode, snippetCode } from "./code";
+import { exampleCode } from "./code";
 
 describe("customized snippets", () => {
   it("keeps full-opacity snippets free of a wrapper", () => {
@@ -9,14 +9,15 @@ describe("customized snippets", () => {
 export function ArcDemo() {
   return <Arc size={48} />;
 }`;
-    expect(snippetCode("Arc", { size: 48 })).toBe(expected);
-    expect(snippetCode("Arc", { size: 48 }, 100)).toBe(expected);
+    const elements = [{ size: 48 }];
+    expect(exampleCode("Arc", { elements })).toBe(expected);
+    expect(exampleCode("Arc", { elements, opacity: 100 })).toBe(expected);
   });
 
   it.each([0, 1, 50, 99])(
     "preserves %i percent opacity in the copied code",
     (opacity) => {
-      expect(snippetCode("Arc", { size: 48 }, opacity)).toBe(
+      expect(exampleCode("Arc", { elements: [{ size: 48 }], opacity })).toBe(
         `import { Arc } from "loading-dev";
 
 export function ArcDemo() {
@@ -31,12 +32,16 @@ export function ArcDemo() {
   );
 
   it("keeps attributes sorted when a long snippet wraps", () => {
-    const code = snippetCode("Trace", {
-      size: 96,
-      easing: "stacked",
-      duration: 1200,
-      color: "#ff0000",
-      cap: "flat",
+    const code = exampleCode("Trace", {
+      elements: [
+        {
+          size: 96,
+          easing: "stacked",
+          duration: 1200,
+          color: "#ff0000",
+          cap: "flat",
+        },
+      ],
     });
     expect(code).toContain(`    <Trace
       cap="flat"
@@ -48,11 +53,10 @@ export function ArcDemo() {
   });
 
   it("retains other customizations inside the opacity wrapper", () => {
-    const code = snippetCode(
-      "Arc",
-      { cap: "flat", color: "#ff0000", duration: 1200, size: 96 },
-      50
-    );
+    const code = exampleCode("Arc", {
+      elements: [{ cap: "flat", color: "#ff0000", duration: 1200, size: 96 }],
+      opacity: 50,
+    });
     expect(code).toContain("<div style={{ opacity: 0.5 }}>");
     expect(code).toContain(
       '<Arc cap="flat" color="#ff0000" duration={1200} size={96} />'
@@ -63,10 +67,13 @@ export function ArcDemo() {
 describe("framework examples", () => {
   it("binds Vue numbers and uses native template attributes", () => {
     expect(
-      snippetCode(
+      exampleCode(
         "Arc",
-        { className: "loader", duration: 0, playState: "paused", size: 24 },
-        100,
+        {
+          elements: [
+            { className: "loader", duration: 0, playState: "paused", size: 24 },
+          ],
+        },
         "vue"
       )
     ).toBe(`<script setup>
@@ -80,7 +87,11 @@ import { Arc } from "loading-dev/vue";
 
   it("copies Astro frontmatter and a custom opacity", () => {
     expect(
-      snippetCode("Steps", { rows: "double", size: 48 }, 50, "astro")
+      exampleCode(
+        "Steps",
+        { elements: [{ rows: "double", size: 48 }], opacity: 50 },
+        "astro"
+      )
     ).toBe(`---
 import { Steps } from "loading-dev/astro";
 ---
@@ -92,15 +103,29 @@ import { Steps } from "loading-dev/astro";
 
   it("renders a Svelte demo with multiple indicators and a single script", () => {
     expect(
-      exampleCode("Wave", "Size", [{ size: 16 }, { size: 32 }], "svelte")
+      exampleCode("Wave", { elements: [{ size: 16 }, { size: 32 }] }, "svelte")
     ).toBe(`<script>
   import { Wave } from "loading-dev/svelte";
 </script>
 
-<div class="flex items-center gap-6">
+<div style="display: flex; align-items: center; gap: 1.5rem">
   <Wave size={16} />
   <Wave size={32} />
 </div>`);
+  });
+
+  it("keeps a custom class rule with the rendered example", () => {
+    const css = ".faint { opacity: 0.4; }";
+    const example = { css, elements: [{ className: "faint", size: 32 }] };
+    const react = exampleCode("Arc", example, "react", "ClassName");
+    expect(react).toContain("export function ArcClassName()");
+    expect(react).toContain(`<style>{"${css}"}</style>`);
+    expect(react).toContain('<Arc className="faint" size={32} />');
+    for (const framework of ["vue", "astro", "svelte"] as const) {
+      const code = exampleCode("Arc", example, framework);
+      expect(code).toContain('class="faint"');
+      expect(code).toContain(css);
+    }
   });
 
   it("keeps existing Markdown links and adds framework paths", () => {

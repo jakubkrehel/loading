@@ -18,7 +18,6 @@ import MarkdownIcon from "@/icons/markdown-icon";
 import OpenaiIcon from "@/icons/openai-icon";
 import { markdownHref } from "@/lib/catalog";
 import { DOMAIN } from "@/lib/constants";
-import type { Framework } from "@/lib/frameworks";
 import { useCopy } from "@/lib/use-copy";
 import { cn } from "@/lib/utils";
 
@@ -28,17 +27,19 @@ function assistantPrompt(markdownUrl: string) {
   );
 }
 
-export default function CopyPageButton({
-  markdown,
-  slug,
-}: {
-  markdown: Record<Framework, string>;
-  slug: string;
-}) {
+export default function CopyPageButton({ slug }: { slug: string }) {
   const { announcement, copy, status } = useCopy("Page copied as Markdown");
   const { framework } = useFramework();
   const markdownPath = markdownHref(slug, framework);
   const markdownUrl = `${DOMAIN}${markdownPath}`;
+
+  async function readMarkdown() {
+    const response = await fetch(markdownPath);
+    if (!response.ok) {
+      throw new Error(`Could not load ${markdownPath}`);
+    }
+    return response.text();
+  }
 
   return (
     <div className="flex flex-col gap-1.5">
@@ -64,7 +65,7 @@ export default function CopyPageButton({
         <DropdownMenuContent align="start" className="w-(--anchor-width)">
           <DropdownMenuItem
             onClick={async () => {
-              if (await copy(markdown[framework])) {
+              if (await copy(readMarkdown)) {
                 track("Page Exported", { spinner: slug, target: "clipboard" });
               }
             }}

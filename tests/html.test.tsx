@@ -9,9 +9,8 @@ describe("standalone HTML", () => {
   const arc = htmlArtwork(drawing("arc", Arc, arcDrawing));
 
   it("copies the actual artwork and CSS with the selected controls", () => {
-    const html = htmlExample(
-      arc,
-      [
+    const html = htmlExample(arc, {
+      elements: [
         {
           cap: "flat",
           color: "#f97316",
@@ -20,8 +19,8 @@ describe("standalone HTML", () => {
           size: 96,
         },
       ],
-      50
-    );
+      opacity: 50,
+    });
     expect(html).toContain('aria-hidden="true"');
     expect(html).toContain('class="ld2-arc-spin ld2-arc-spin-stacked"');
     expect(html).toContain('stroke-linecap="butt"');
@@ -36,12 +35,16 @@ describe("standalone HTML", () => {
   });
 
   it("uses the default for omitted options and shares the demo stylesheet", () => {
-    const html = htmlExample(arc, [
-      { cap: "flat", className: "opacity-40", size: 16 },
-      { easing: "ease-in-out", playState: "paused", size: 40 },
-    ]);
+    const html = htmlExample(arc, {
+      css: ".faint { opacity: 0.4; }",
+      elements: [
+        { cap: "flat", className: "faint", size: 16 },
+        { easing: "ease-in-out", playState: "paused", size: 40 },
+      ],
+    });
     expect(html.match(/<style>/g)).toHaveLength(1);
-    expect(html).toContain(".ld2-arc.opacity-40 { opacity: 0.4; }");
+    expect(html).toContain(".faint { opacity: 0.4; }");
+    expect(html).toContain("display: flex; align-items: center; gap: 1.5rem");
     expect(html).toContain('class="ld2-arc-spin"');
     expect(html).toContain('class="ld2-arc-spin ld2-arc-spin-ease-in-out"');
     expect(html).toContain('stroke-linecap="round"');
@@ -49,7 +52,10 @@ describe("standalone HTML", () => {
   });
 
   it("escapes attributes and preserves zero opacity", () => {
-    const html = htmlExample(arc, [{ className: 'a"b&c<d' }], 0);
+    const html = htmlExample(arc, {
+      elements: [{ className: 'a"b&c<d' }],
+      opacity: 0,
+    });
     expect(html).toContain('class="ld2-arc a&quot;b&amp;c&lt;d"');
     expect(html).toContain("opacity: 0");
   });
@@ -58,7 +64,9 @@ describe("standalone HTML", () => {
     htmlArtwork(drawing("radar", Radar, radarDrawing)),
     htmlArtwork(drawing("phases", Phases, phasesDrawing)),
   ])("keeps each $slug SVG reference in its own tree", (artwork) => {
-    const html = htmlExample(artwork, [{ size: 16 }, { size: 32 }]);
+    const html = htmlExample(artwork, {
+      elements: [{ size: 16 }, { size: 32 }],
+    });
     const roots = [
       ...html.matchAll(/<template shadowrootmode="open">(.+?)<\/template>/gs),
     ];

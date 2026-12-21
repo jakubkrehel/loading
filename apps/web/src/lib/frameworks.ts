@@ -9,16 +9,8 @@ export const FRAMEWORKS = [
 export type Framework = (typeof FRAMEWORKS)[number]["value"];
 export type ComponentFramework = Exclude<Framework, "html">;
 
-export function forEachFramework<T>(
-  create: (framework: Framework) => T
-): Record<Framework, T> {
-  return {
-    react: create("react"),
-    vue: create("vue"),
-    astro: create("astro"),
-    svelte: create("svelte"),
-    html: create("html"),
-  };
+export function findFramework(value: string) {
+  return FRAMEWORKS.find((option) => option.value === value)?.value;
 }
 
 export function codeLanguage(framework: Framework) {

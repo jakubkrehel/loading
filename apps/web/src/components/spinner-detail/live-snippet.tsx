@@ -1,31 +1,21 @@
 "use client";
 
 import CodeBlock from "@/components/code/code-block";
-import { useFramework } from "@/components/code/framework-provider";
-import { snippet } from "@/lib/customization";
-import type { CodeSamples } from "@/lib/highlight";
-import type { HtmlArtwork } from "@/lib/html";
+import { useExamples } from "@/components/code/examples-provider";
 import { useCustomization } from "./spinner-customization";
 
-export default function LiveSnippet({
-  artwork,
-  samples,
-}: {
-  artwork: HtmlArtwork;
-  samples: CodeSamples;
-}) {
+export default function LiveSnippet() {
   const { customization, item } = useCustomization();
-  const { framework } = useFramework();
-  const code = snippet(item, customization, framework, artwork);
+  const { preview } = useExamples();
 
   return (
     <CodeBlock
-      code={code}
+      code={preview(customization)}
       event={{
         name: "Snippet Copied",
         properties: { spinner: item.slug },
       }}
-      samples={samples}
+      name="preview"
     />
   );
 }

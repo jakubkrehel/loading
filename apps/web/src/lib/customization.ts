@@ -1,8 +1,6 @@
 import { SPINNER_MOTION } from "loading-dev";
 import type { SpinnerItem, SpinnerOptions } from "@/lib/catalog";
-import { componentName, type ElementProps, snippetCode } from "@/lib/code";
-import type { Framework } from "@/lib/frameworks";
-import { type HtmlArtwork, htmlExample } from "@/lib/html";
+import type { ElementProps } from "./code";
 
 export const SIZES = [
   { label: "Small", value: 24 },
@@ -30,7 +28,7 @@ export function initialCustomization(item: SpinnerItem): Customization {
   };
 }
 
-function customizationProps(
+export function customizationProps(
   item: SpinnerItem,
   customization: Customization
 ): ElementProps {
@@ -51,22 +49,4 @@ function customizationProps(
       : { duration: customization.speedMs }),
     ...options,
   };
-}
-
-export function snippet(
-  item: SpinnerItem,
-  customization: Customization,
-  framework: Framework,
-  artwork: HtmlArtwork
-): string {
-  const props = customizationProps(item, customization);
-  if (framework === "html") {
-    return htmlExample(artwork, [props], customization.opacity);
-  }
-  return snippetCode(
-    componentName(item.slug),
-    props,
-    customization.opacity,
-    framework
-  );
 }

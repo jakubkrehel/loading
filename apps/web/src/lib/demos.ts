@@ -1,63 +1,77 @@
 import { SPINNER_MOTION, type SpinnerName } from "loading-dev";
-import type { SpinnerItem } from "@/lib/catalog";
+import type { SpinnerItem } from "./catalog";
+import { componentName, type Example, exampleCode, pascalCase } from "./code";
 import {
-  componentName,
-  type ElementProps,
-  exampleCode,
-  pascalCase,
-} from "@/lib/code";
-import { initialCustomization, snippet } from "@/lib/customization";
-import type { Framework } from "@/lib/frameworks";
-import { htmlExample } from "@/lib/html";
-import html from "../../build/html.json";
+  type Customization,
+  customizationProps,
+  initialCustomization,
+} from "./customization";
+import type { Framework } from "./frameworks";
+import { type HtmlArtwork, htmlExample } from "./html";
 
 const DEMO_SIZE = 32;
+const MUTED_CLASS = "loading-muted";
 
-const SHARED_DEMOS: Record<string, (slug: SpinnerName) => ElementProps[]> = {
-  "class-name": () => [{ className: "opacity-40", size: DEMO_SIZE }],
-  color: () => [{ color: "#f97316", size: DEMO_SIZE }],
-  duration: (slug) => [{ duration: SPINNER_MOTION[slug] * 2, size: DEMO_SIZE }],
-  "play-state": () => [{ playState: "paused", size: DEMO_SIZE }],
-  size: () => [{ size: 16 }, { size: 24 }, { size: 40 }],
+const SHARED_DEMOS: Record<string, (slug: SpinnerName) => Example> = {
+  "class-name": () => ({
+    elements: [{ className: MUTED_CLASS, size: DEMO_SIZE }],
+    css: `.${MUTED_CLASS} { opacity: 0.4; }`,
+  }),
+  color: () => ({ elements: [{ color: "#f97316", size: DEMO_SIZE }] }),
+  duration: (slug) => ({
+    elements: [{ duration: SPINNER_MOTION[slug] * 2, size: DEMO_SIZE }],
+  }),
+  "play-state": () => ({
+    elements: [{ playState: "paused", size: DEMO_SIZE }],
+  }),
+  size: () => ({ elements: [{ size: 16 }, { size: 24 }, { size: 40 }] }),
 };
 
-export function liveExample(item: SpinnerItem) {
-  const initial = initialCustomization(item);
-  const artwork = html[item.slug];
-  return {
-    artwork,
-    code: (framework: Framework) => snippet(item, initial, framework, artwork),
-  };
-}
-
-export function demoElements(item: SpinnerItem, demo: string): ElementProps[] {
-  const shared = SHARED_DEMOS[demo];
+export function demo(item: SpinnerItem, name: string): Example {
+  const shared = SHARED_DEMOS[name];
   if (shared) {
     return shared(item.slug);
   }
-  const option = item.options?.find(({ prop }) => prop === demo);
+  const option = item.options?.find(({ prop }) => prop === name);
   if (!option) {
-    throw new Error(`Spinner "${item.slug}" has no demo named "${demo}"`);
+    throw new Error(`Spinner "${item.slug}" has no demo named "${name}"`);
   }
-  return option.values.map(({ value }) => ({
-    [option.prop]: value,
-    size: DEMO_SIZE,
-  }));
+  return {
+    elements: option.values.map(({ value }) => ({
+      [option.prop]: value,
+      size: DEMO_SIZE,
+    })),
+  };
 }
 
-export function demoCode(
+export function examples(
   item: SpinnerItem,
-  demo: string,
-  framework: Framework = "react",
-  elements = demoElements(item, demo)
-): string {
-  if (framework === "html") {
-    return htmlExample(html[item.slug], elements);
+  framework: Framework,
+  artwork: HtmlArtwork
+) {
+  const component = componentName(item.slug);
+  function render(example: Example, suffix?: string) {
+    return framework === "html"
+      ? htmlExample(artwork, example)
+      : exampleCode(component, example, framework, suffix);
   }
-  return exampleCode(
-    componentName(item.slug),
-    pascalCase(demo),
-    elements,
-    framework
-  );
+
+  function preview(customization: Customization) {
+    return render({
+      elements: [customizationProps(item, customization)],
+      opacity: customization.opacity,
+    });
+  }
+
+  const code: Record<string, string> = {
+    preview: preview(initialCustomization(item)),
+  };
+  const names = [
+    ...Object.keys(SHARED_DEMOS),
+    ...(item.options ?? []).map(({ prop }) => prop),
+  ];
+  for (const name of names) {
+    code[name] = render(demo(item, name), pascalCase(name));
+  }
+  return { code, preview };
 }

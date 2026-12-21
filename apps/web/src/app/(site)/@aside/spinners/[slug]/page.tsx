@@ -1,12 +1,9 @@
 import AsideShell from "@/app/(site)/@aside/aside-shell";
 import CopyPageButton from "@/components/spinner-detail/copy-page-button";
 import Toc from "@/components/spinner-detail/toc";
-import { type SpinnerParams, spinnerParams } from "@/lib/catalog";
+import { getSpinner, type SpinnerParams, spinnerParams } from "@/lib/catalog";
 import { PREVIEW_SECTION_ID } from "@/lib/constants";
-import {
-  type DocumentHeading,
-  getSpinnerDocument,
-} from "@/lib/spinner-markdown";
+import { type DocumentHeading, spinnerHeadings } from "@/lib/spinner-markdown";
 
 const PREVIEW_ITEM: DocumentHeading = {
   id: PREVIEW_SECTION_ID,
@@ -21,16 +18,16 @@ export default async function SpinnerAside({
   params: Promise<SpinnerParams>;
 }) {
   const { slug } = await params;
-  const document = await getSpinnerDocument(slug);
+  const item = getSpinner(slug);
 
-  if (!document) {
+  if (!item) {
     return <AsideShell />;
   }
 
   return (
     <AsideShell>
-      <CopyPageButton markdown={document.markdown} slug={slug} />
-      <Toc items={[PREVIEW_ITEM, ...document.headings]} />
+      <CopyPageButton slug={slug} />
+      <Toc items={[PREVIEW_ITEM, ...(await spinnerHeadings(item))]} />
     </AsideShell>
   );
 }

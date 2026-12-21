@@ -21,10 +21,24 @@ export function useCopy(copiedMessage: string) {
     []
   );
 
-  async function copy(text: string) {
+  async function copy(text: string | (() => Promise<string>)) {
     let next: CopyStatus = "copied";
     try {
-      await navigator.clipboard.writeText(text);
+      if (typeof text === "string") {
+        await navigator.clipboard.writeText(text);
+      } else if (
+        typeof ClipboardItem === "undefined" ||
+        typeof navigator.clipboard.write !== "function"
+      ) {
+        await navigator.clipboard.writeText(await text());
+      } else {
+        const content = text().then(
+          (value) => new Blob([value], { type: "text/plain" })
+        );
+        await navigator.clipboard.write([
+          new ClipboardItem({ "text/plain": content }),
+        ]);
+      }
     } catch {
       next = "failed";
     }

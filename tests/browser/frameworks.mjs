@@ -5,7 +5,7 @@ import { after, before, describe, test } from "node:test";
 import { SPINNER_OPTIONS, SPINNERS } from "loading-dev";
 import { createElement as element } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { buildConsumer, install, standaloneHtml } from "./consumers.mjs";
+import { buildConsumer, install } from "./consumers.mjs";
 import { measure, reducedMotion } from "./fixture.mjs";
 
 const props = {
@@ -182,32 +182,61 @@ function checkMotion(html) {
 
 describe("spinner examples", () => {
   const root = mkdtempSync(resolve("tests/consumer-"));
-  before(() => install(root));
+  const sources = new Map();
+  const frameworks = ["vue", "astro", "svelte", "html"];
+  before(async () => {
+    const samples = await install(root);
+    for (const framework of frameworks) {
+      sources.set(framework, samples(framework, cases));
+    }
+  });
   after(() => rmSync(root, { recursive: true, force: true }));
 
-  test("copied HTML matches React artwork, motion and scoped SVG references", async () => {
-    const html = await standaloneHtml(root, cases);
-    assert.doesNotMatch(html, /<script|<link|@import/i);
-    checkMotion(html);
-    assert.deepEqual(measure(mismatches, react, html), []);
-  });
-
-  for (const framework of ["vue", "astro", "svelte"]) {
+  for (const framework of frameworks) {
     describe(framework, () => {
       let app;
       before(async () => {
-        app = await buildConsumer(resolve(root, framework), framework, cases);
+        app = await buildConsumer(
+          resolve(root, framework),
+          framework,
+          sources.get(framework)
+        );
       });
 
       test("renders the published snippets like React", () => {
         assert.deepEqual(measure(mismatches, react, app.html), []);
       });
 
+      test("includes the size and custom class styles without site CSS", () => {
+        const demo = measure(
+          () => {
+            const row = document.querySelector("aside div");
+            const [first, second] = Array.from(row.children, (node) =>
+              node.getBoundingClientRect()
+            );
+            return {
+              gap: second.left - first.right,
+              opacity: getComputedStyle(document.querySelector("aside > span"))
+                .opacity,
+            };
+          },
+          null,
+          app.html
+        );
+        assert.deepEqual(demo, { gap: 24, opacity: "0.4" });
+      });
+
       test("loads its own motion styles and respects reduced motion", () => {
         checkMotion(app.html);
       });
 
-      if (framework !== "astro") {
+      if (framework === "html") {
+        test("works without scripts or external styles", () => {
+          assert.doesNotMatch(app.html, /<script|<link|@import/i);
+        });
+      }
+
+      if (framework === "vue" || framework === "svelte") {
         test("hydrates in place, keeps Arc running and restarts only Leap's drawing", () => {
           const running = {
             cap: "round",

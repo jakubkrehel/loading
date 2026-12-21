@@ -6,9 +6,8 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 import vue from "@vitejs/plugin-vue";
 import { build as buildAstro } from "astro";
 import { build } from "vite";
-import { snippetCode } from "../../apps/web/src/lib/code.ts";
 
-export function install(root) {
+export async function install(root) {
   const dest = resolve(root, "node_modules/loading-dev");
   mkdirSync(dest, { recursive: true });
   const name = execFileSync(
@@ -27,39 +26,39 @@ export function install(root) {
     resolve(root, "package.json"),
     '{"type":"module","private":true}'
   );
-}
-
-export async function standaloneHtml(root, cases) {
-  const outDir = resolve(root, "html");
+  const outDir = resolve(root, "examples");
   await build({
     configFile: false,
     logLevel: "silent",
-    build: { ssr: resolve("apps/web/src/lib/html.ts"), outDir },
+    resolve: { alias: { "@": resolve("apps/web/src") } },
+    build: { ssr: resolve("tests/browser/fixtures/examples.mjs"), outDir },
   });
-  const { htmlExample } = await import(
-    pathToFileURL(resolve(outDir, "html.js")).href
+  const { samples } = await import(
+    pathToFileURL(resolve(outDir, "examples.js")).href
   );
-  const artwork = JSON.parse(readFileSync("apps/web/build/html.json", "utf8"));
-  const snippets = cases.map(({ slug, attributes }) =>
-    htmlExample(artwork[slug], [attributes])
-  );
-  return `<!doctype html><main>${snippets.join("\n")}</main>`;
+  return samples;
 }
 
-export async function buildConsumer(root, framework, cases) {
+export async function buildConsumer(
+  root,
+  framework,
+  { snippets, size, classes }
+) {
+  if (framework === "html") {
+    return {
+      html: `<!doctype html><main>${snippets.join("\n")}</main><aside>${size}${classes}</aside>`,
+    };
+  }
   const pages = resolve(root, "src/pages");
   mkdirSync(pages, { recursive: true });
-  const imports = cases
-    .map(({ Spinner, attributes }, index) => {
+  const imports = [...snippets, size, classes]
+    .map((source, index) => {
       const file = `Case${index}.${framework}`;
-      writeFileSync(
-        resolve(root, "src", file),
-        snippetCode(Spinner.name, attributes, 100, framework)
-      );
+      writeFileSync(resolve(root, "src", file), source);
       return `import Case${index} from "../${file}";`;
     })
     .join("\n");
-  const main = `<main>${cases.map((_, i) => `<Case${i} />`).join("")}</main>`;
+  const main = `<main>${snippets.map((_, i) => `<Case${i} />`).join("")}</main><aside><Case${snippets.length} /><Case${snippets.length + 1} /></aside>`;
 
   if (framework === "astro") {
     writeFileSync(

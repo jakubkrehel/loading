@@ -4,7 +4,26 @@ import type { ComponentFramework } from "./frameworks";
 
 export type ElementProps = Partial<SpinnerProps & SpinnerOptions>;
 
-export const DEMO_ROW = "flex items-center gap-6";
+export interface Example {
+  css?: string;
+  elements: ElementProps[];
+  opacity?: number;
+}
+
+export const DEMO_ROW = {
+  display: "flex",
+  alignItems: "center",
+  gap: "1.5rem",
+} as const;
+
+export function inlineStyle(style: Record<string, string | number>) {
+  return Object.entries(style)
+    .map(
+      ([name, value]) =>
+        `${name.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}: ${value}`
+    )
+    .join("; ");
+}
 
 const PRINT_WIDTH = 80;
 
@@ -70,68 +89,81 @@ function element(
     .map(([key, value]) => attribute(key, value, framework));
   const tag = `<${[name, ...attrs].join(" ")} />`;
   const compact = indent(level, tag);
-  const inlineReturn = framework === "react" && level === 1;
-  const line = inlineReturn ? indent(level, `return ${tag};`) : compact;
-  if (line.length <= PRINT_WIDTH) {
-    return [line];
+  if (compact.length <= PRINT_WIDTH) {
+    return [compact];
   }
-  const depth = inlineReturn ? level + 1 : level;
-  const lines = [
-    indent(depth, `<${name}`),
-    ...attrs.map((attr) => indent(depth + 1, attr)),
-    indent(depth, "/>"),
+  return [
+    indent(level, `<${name}`),
+    ...attrs.map((attr) => indent(level + 1, attr)),
+    indent(level, "/>"),
   ];
-  return inlineReturn
-    ? [indent(1, "return ("), ...lines, indent(1, ");")]
-    : lines;
 }
 
 function body(
   framework: ComponentFramework,
   name: ComponentName,
-  elements: ElementProps[],
-  opacity: number
+  { elements, opacity = 100 }: Example,
+  depth: number
 ): string[] {
-  const react = framework === "react";
-  const level = Number(react || framework === "vue");
   if (elements.length === 1 && opacity === 100) {
-    return element(framework, name, elements[0], level);
+    return element(framework, name, elements[0], depth);
   }
-  let wrapper = attribute("className", DEMO_ROW, framework);
-  if (opacity !== 100) {
-    wrapper = react
-      ? `style={{ opacity: ${opacity / 100} }}`
-      : `style="opacity: ${opacity / 100}"`;
-  }
-  const depth = react ? 2 : level;
-  const lines = [
+  const style = {
+    ...(elements.length > 1 ? DEMO_ROW : {}),
+    ...(opacity === 100 ? {} : { opacity: opacity / 100 }),
+  };
+  const wrapper =
+    framework === "react"
+      ? `style={{ ${Object.entries(style)
+          .map(([key, value]) => `${key}: ${JSON.stringify(value)}`)
+          .join(", ")} }}`
+      : `style="${inlineStyle(style)}"`;
+  return [
     indent(depth, `<div ${wrapper}>`),
     ...elements.flatMap((props) => element(framework, name, props, depth + 1)),
     indent(depth, "</div>"),
   ];
-  return react ? [indent(1, "return ("), ...lines, indent(1, ");")] : lines;
+}
+
+function reactReturn(name: ComponentName, example: Example) {
+  const { css } = example;
+  const lines = body("react", name, example, css ? 3 : 2);
+  if (!css && lines.length === 1) {
+    const inline = `  return ${lines[0].trimStart()};`;
+    if (inline.length <= PRINT_WIDTH) {
+      return [inline];
+    }
+  }
+  const content = css
+    ? [
+        "    <>",
+        `      <style>{${JSON.stringify(css)}}</style>`,
+        ...lines,
+        "    </>",
+      ]
+    : lines;
+  return ["  return (", ...content, "  );"];
 }
 
 export function exampleCode(
   name: ComponentName,
-  suffix: string,
-  elements: ElementProps[],
+  example: Example,
   framework: ComponentFramework = "react",
-  opacity = 100
+  suffix = "Demo"
 ): string {
-  const lines = body(framework, name, elements, opacity);
-  const path =
-    framework === "react" ? "loading-dev" : `loading-dev/${framework}`;
-  const statement = `import { ${name} } from "${path}";`;
+  const { css } = example;
+  if (framework === "react") {
+    return [
+      `import { ${name} } from "loading-dev";`,
+      "",
+      `export function ${name}${suffix}() {`,
+      ...reactReturn(name, example),
+      "}",
+    ].join("\n");
+  }
+  const statement = `import { ${name} } from "loading-dev/${framework}";`;
+  const lines = body(framework, name, example, Number(framework === "vue"));
   switch (framework) {
-    case "react":
-      return [
-        statement,
-        "",
-        `export function ${name}${suffix}() {`,
-        ...lines,
-        "}",
-      ].join("\n");
     case "vue":
       return [
         "<script setup>",
@@ -141,23 +173,29 @@ export function exampleCode(
         "<template>",
         ...lines,
         "</template>",
+        ...(css ? ["", "<style scoped>", css, "</style>"] : []),
       ].join("\n");
     case "astro":
-      return ["---", statement, "---", "", ...lines].join("\n");
+      return [
+        "---",
+        statement,
+        "---",
+        "",
+        ...lines,
+        ...(css ? ["", "<style is:global>", indent(1, css), "</style>"] : []),
+      ].join("\n");
     case "svelte":
-      return ["<script>", indent(1, statement), "</script>", "", ...lines].join(
-        "\n"
-      );
+      return [
+        "<script>",
+        indent(1, statement),
+        "</script>",
+        "",
+        ...lines,
+        ...(css
+          ? ["", "<style>", "  :global {", indent(2, css), "  }", "</style>"]
+          : []),
+      ].join("\n");
     default:
       throw new Error(`Unknown framework: ${framework}`);
   }
-}
-
-export function snippetCode(
-  name: ComponentName,
-  props: ElementProps,
-  opacity = 100,
-  framework: ComponentFramework = "react"
-): string {
-  return exampleCode(name, "Demo", [props], framework, opacity);
 }

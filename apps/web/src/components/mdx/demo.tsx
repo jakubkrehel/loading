@@ -3,8 +3,7 @@ import CodeBlock from "@/components/code/code-block";
 import CodePanel from "@/components/mdx/code-panel";
 import type { SpinnerItem } from "@/lib/catalog";
 import { DEMO_ROW } from "@/lib/code";
-import { demoCode, demoElements } from "@/lib/demos";
-import { codeSamples } from "@/lib/highlight";
+import { demo } from "@/lib/demos";
 
 export default function Demo({
   item,
@@ -14,12 +13,13 @@ export default function Demo({
   name: string;
 }) {
   const Spinner = SPINNERS[item.slug];
-  const elements = demoElements(item, name);
+  const { css, elements } = demo(item, name);
 
   return (
     <CodePanel className="mt-8">
       <div className="flex min-h-60 [content-visibility:auto] items-center justify-center rounded-2xl border border-border bg-surface p-1">
-        <div className={DEMO_ROW}>
+        {css && <style>{css}</style>}
+        <div style={DEMO_ROW}>
           {elements.map((props, index) => (
             <Spinner key={index} {...props} />
           ))}
@@ -27,9 +27,7 @@ export default function Demo({
       </div>
       <CodeBlock
         event={{ name: "Demo Copied", properties: { spinner: item.slug } }}
-        samples={codeSamples((framework) =>
-          demoCode(item, name, framework, elements)
-        )}
+        name={name}
       />
     </CodePanel>
   );
