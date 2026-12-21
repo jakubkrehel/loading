@@ -1,11 +1,10 @@
 "use client";
 
-import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import { SearchContext } from "@/components/search/search-context";
+import SearchDialog from "@/components/search/search-dialog";
 import { Dialog, DialogPortal } from "@/components/ui/dialog";
 import { useGoToShortcut } from "@/lib/use-go-to-shortcut";
-
-const SearchDialog = lazy(() => import("./search-dialog"));
 
 export default function SearchProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -36,9 +35,7 @@ export default function SearchProvider({ children }: { children: ReactNode }) {
       {children}
       <Dialog onOpenChange={setOpen} open={open}>
         <DialogPortal>
-          <Suspense fallback={null}>
-            <SearchDialog onClose={() => setOpen(false)} />
-          </Suspense>
+          <SearchDialog onClose={() => setOpen(false)} />
         </DialogPortal>
       </Dialog>
     </SearchContext.Provider>
