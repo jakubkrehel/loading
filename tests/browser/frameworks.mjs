@@ -23,7 +23,7 @@ const cases = Object.entries(SPINNERS).flatMap(([slug, Spinner]) => {
       values.map((value) => ({ ...item, [prop]: value }))
     );
   }
-  return [{}, ...options].map((attributes) => ({ Spinner, attributes, slug }));
+  return [{}, ...options].map((attributes) => ({ Spinner, attributes }));
 });
 
 const react = renderToStaticMarkup(
@@ -35,8 +35,7 @@ const react = renderToStaticMarkup(
 );
 
 function mismatches(_, expectedHTML) {
-  function normalize(host, ids) {
-    const indicator = host.shadowRoot?.firstElementChild ?? host;
+  function normalize(indicator, ids) {
     const root = indicator.cloneNode(true);
     for (const svg of root.querySelectorAll("svg")) {
       const targets = new Map();
@@ -85,7 +84,7 @@ function mismatches(_, expectedHTML) {
   function indicators(page) {
     const ids = new Set();
     return Array.from(page.querySelectorAll("main > :not(style)"), (host) =>
-      normalize(host, host.shadowRoot ? new Set() : ids)
+      normalize(host, ids)
     );
   }
 
@@ -102,8 +101,7 @@ function mismatches(_, expectedHTML) {
 }
 
 function motion() {
-  return Array.from(document.querySelectorAll("main > span"), (host) => {
-    const node = host.shadowRoot?.firstElementChild ?? host;
+  return Array.from(document.querySelectorAll("main > span"), (node) => {
     const { width, height } = node.getBoundingClientRect();
     const animations = node
       .getAnimations({ subtree: true })
@@ -183,7 +181,7 @@ function checkMotion(html) {
 describe("spinner examples", () => {
   const root = mkdtempSync(resolve("tests/consumer-"));
   const sources = new Map();
-  const frameworks = ["vue", "astro", "svelte", "html"];
+  const frameworks = ["vue", "astro", "svelte"];
   before(async () => {
     const samples = await install(root);
     for (const framework of frameworks) {
@@ -229,12 +227,6 @@ describe("spinner examples", () => {
       test("loads its own motion styles and respects reduced motion", () => {
         checkMotion(app.html);
       });
-
-      if (framework === "html") {
-        test("works without scripts or external styles", () => {
-          assert.doesNotMatch(app.html, /<script|<link|@import/i);
-        });
-      }
 
       if (framework === "vue" || framework === "svelte") {
         test("hydrates in place, keeps Arc running and restarts only Leap's drawing", () => {

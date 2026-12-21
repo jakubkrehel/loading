@@ -25,9 +25,7 @@ Use the import for your framework. Each indicator brings its own styles.
 - Astro 5+ uses \`loading-dev/astro\`. No client directive is needed.
 - Svelte 5.20+ uses \`loading-dev/svelte\`.
 
-Vue, Astro and Svelte all use \`class\`. Append \`/vue\`, \`/astro\` or \`/svelte\` to an indicator’s Markdown link for examples in that framework.
-
-For plain HTML, append \`/html\` to an indicator’s Markdown link. Paste the markup and the included \`<style>\` into the HTML source. No installation or JavaScript required.`;
+Vue, Astro and Svelte all use \`class\`. Append \`/vue\`, \`/astro\` or \`/svelte\` to an indicator’s Markdown link for examples in that framework.`;
 
 function spinnerLine(item: (typeof SPINNER_ITEMS)[number]): string {
   return `- [${item.name}](${DOMAIN}${markdownHref(item.slug)}): ${item.description} Import as \`${componentName(item.slug)}\`.`;
@@ -53,7 +51,7 @@ export function siteMarkdown(): string {
 export const SKILL_NAME = "loading-dev";
 
 export const SKILL_DESCRIPTION =
-  "Add loading spinners to React, Vue, Astro, Svelte or plain HTML with loading-dev. Use when the user wants a spinner, loading indicator or busy state.";
+  "Add loading spinners to a React, Vue, Astro or Svelte app with loading-dev. Use when the user wants a spinner, loading indicator or busy state.";
 
 export const SKILL_PATH = `/.well-known/agent-skills/${SKILL_NAME}/SKILL.md`;
 

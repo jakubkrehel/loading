@@ -2,11 +2,7 @@ import { type ComponentType, createElement, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import type { Bindings, Marker } from "../src/bindings.ts";
 import { type SpinnerName, STEP_VAR } from "../src/motion.ts";
-import {
-  SPINNER_OPTIONS,
-  type SpinnerOption,
-  type SpinnerOptions,
-} from "../src/options.ts";
+import { SPINNER_OPTIONS, type SpinnerOptions } from "../src/options.ts";
 import type { SpinnerProps } from "../src/types.ts";
 
 const FRAME = /^<style[^>]*>(.*?)<\/style><span[^>]*>(.*)<\/span>$/s;
@@ -107,16 +103,6 @@ function bindArtwork(slug: SpinnerName, artwork: Artwork) {
   return { markup, slots, imports };
 }
 
-function combinations(options: readonly SpinnerOption[]) {
-  let result: SpinnerOptions[] = [{}];
-  for (const { prop, values } of options) {
-    result = result.flatMap((attributes) =>
-      values.map((value) => ({ ...attributes, [prop]: value }))
-    );
-  }
-  return result;
-}
-
 export function drawing(
   slug: SpinnerName,
   Spinner: ComponentType<SpinnerProps>,
@@ -131,8 +117,17 @@ export function drawing(
       : { markup: html, slots: [], imports: new Set<string>() };
   const layout = typeof rendering === "object" ? rendering : null;
   const boundProps = new Set(slots.map((slot) => slot.prop));
+  const alternatives = [];
   if (layout && "switchOn" in layout) {
-    boundProps.add(layout.switchOn);
+    const option = options.find(({ prop }) => prop === layout.switchOn);
+    if (!option) {
+      throw new Error(`Missing ${layout.switchOn} option for ${slug}`);
+    }
+    boundProps.add(option.prop);
+    for (const value of option.values.slice(1)) {
+      const variant = render(Spinner, { [option.prop]: value });
+      alternatives.push({ markup: variant.html, value });
+    }
   }
   for (const prop of props) {
     if (!boundProps.has(prop)) {
@@ -152,10 +147,6 @@ export function drawing(
     }
   }
 
-  const variants = combinations(options).map((selection, index) => ({
-    options: selection,
-    markup: index === 0 ? html : render(Spinner, selection).html,
-  }));
   return {
     name: Spinner.name,
     slug,
@@ -165,57 +156,9 @@ export function drawing(
     slots,
     imports,
     layout,
-    variants,
+    alternatives,
     hasId,
   };
 }
 
 export type Drawing = ReturnType<typeof drawing>;
-
-function formatMarkup(html: string) {
-  const lines: string[] = [];
-  let depth = 0;
-  let empty = false;
-  for (const tag of html.split(/(?<=>)(?=<)/)) {
-    if (tag.startsWith("</")) {
-      depth--;
-      if (empty) {
-        lines[lines.length - 1] += tag;
-      } else {
-        lines.push("  ".repeat(depth) + tag);
-      }
-      empty = false;
-      continue;
-    }
-
-    const pad = "  ".repeat(depth);
-    if (pad.length + tag.length > 72) {
-      const [name, ...attributes] = tag.slice(0, -1).split(/ (?=[\w:-]+=)/);
-      lines.push(
-        pad + name,
-        ...attributes.map((attr) => `${pad}  ${attr}`),
-        `${pad}>`
-      );
-    } else {
-      lines.push(pad + tag);
-    }
-    empty = true;
-    depth++;
-  }
-  return lines.join("\n");
-}
-
-export function htmlArtwork({ slug, css, hasId, variants }: Drawing) {
-  return {
-    css: css
-      .trim()
-      .replace(/[ \t]+$/gm, "")
-      .replace(/\n{3,}/g, "\n\n"),
-    isolated: hasId,
-    slug,
-    variants: variants.map(({ options, markup }) => ({
-      options,
-      markup: formatMarkup(markup),
-    })),
-  };
-}

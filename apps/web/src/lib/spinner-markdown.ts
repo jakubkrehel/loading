@@ -3,7 +3,6 @@ import type { SpinnerItem } from "@/lib/catalog";
 import { documentParts, readContent } from "@/lib/content";
 import { examples } from "@/lib/demos";
 import { codeLanguage, type Framework } from "@/lib/frameworks";
-import artwork from "../../build/html.json";
 
 export interface DocumentHeading {
   id: string;
@@ -37,7 +36,7 @@ export async function spinnerHeadings(item: SpinnerItem) {
 
 export async function spinnerMarkdown(item: SpinnerItem, framework: Framework) {
   const source = await sourceFor(item);
-  const { code } = examples(item, framework, artwork[item.slug]);
+  const { code } = examples(item, framework);
   return [
     `# ${item.name}`,
     item.description,

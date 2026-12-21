@@ -19,7 +19,6 @@ import {
 import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
 import { highlight } from "@/lib/highlight";
-import artwork from "../../../../../build/html.json";
 
 const SNIPPET_HEIGHT_BY_OPTION_COUNT = ["min-h-51", "min-h-66", "min-h-71"];
 
@@ -50,7 +49,6 @@ export default async function SpinnerPage({
     notFound();
   }
 
-  const drawing = artwork[item.slug];
   const { next, previous } = getAdjacentSpinners(slug);
 
   const sections = await Promise.all(
@@ -73,12 +71,7 @@ export default async function SpinnerPage({
         eyebrow="Component/"
         title={item.name}
       />
-      <ExamplesProvider
-        artwork={drawing}
-        item={item}
-        key={slug}
-        react={highlight(item, "react")}
-      >
+      <ExamplesProvider item={item} key={slug} react={highlight(item, "react")}>
         <div className="flex flex-col">
           <CodePanel className="@container">
             <CustomizationProvider item={item}>

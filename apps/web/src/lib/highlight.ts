@@ -1,11 +1,9 @@
 import { createHighlighterCoreSync } from "shiki/core";
 import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import astro from "shiki/langs/astro.mjs";
-import html from "shiki/langs/html.mjs";
 import svelte from "shiki/langs/svelte.mjs";
 import tsx from "shiki/langs/tsx.mjs";
 import vue from "shiki/langs/vue.mjs";
-import artwork from "../../build/html.json";
 import type { SpinnerItem } from "./catalog";
 import { examples } from "./demos";
 import { codeLanguage, type Framework } from "./frameworks";
@@ -14,7 +12,7 @@ import light from "./themes/loading-dev-light-color-theme.json";
 
 const highlighter = createHighlighterCoreSync({
   engine: createJavaScriptRegexEngine(),
-  langs: [tsx, vue, astro, svelte, html],
+  langs: [tsx, vue, astro, svelte],
   themes: [
     { ...dark, type: "dark" },
     { ...light, type: "light" },
@@ -26,7 +24,7 @@ export type Highlights = Record<string, Line>;
 
 export function highlight(item: SpinnerItem, framework: Framework): Highlights {
   const lines: Highlights = {};
-  const { code } = examples(item, framework, artwork[item.slug]);
+  const { code } = examples(item, framework);
   for (const text of Object.values(code)) {
     const { tokens } = highlighter.codeToTokens(text, {
       colorsRendering: "none",

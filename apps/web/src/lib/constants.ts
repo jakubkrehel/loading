@@ -2,7 +2,7 @@ export const DOMAIN = "https://loading.dev";
 
 export const SITE_NAME = "loading.dev";
 export const SITE_DESCRIPTION =
-  "A lightweight library full of beautiful loading indicators for React, Vue, Astro, Svelte and plain HTML.";
+  "A lightweight library full of beautiful loading indicators for React, Vue, Astro and Svelte.";
 
 export const TWITTER_HANDLE = "@jakubkrehel";
 

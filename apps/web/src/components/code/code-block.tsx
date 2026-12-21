@@ -27,7 +27,7 @@ export default function CodeBlock({
   return (
     <CodeFrame event={copyEvent} text={text}>
       {text.split("\n").map((line, index) => (
-        <CodeFrameLine key={index} scroll={line.includes("data:image/")}>
+        <CodeFrameLine key={index}>
           {highlights?.[line]?.map(([content, style], position) => (
             <span key={position} style={style}>
               {content}

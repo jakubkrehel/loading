@@ -6,6 +6,12 @@ import { Phases } from "../src/phases";
 import { Radar } from "../src/radar";
 
 describe("native templates", () => {
+  it("rejects a layout switch without the matching option", () => {
+    expect(() => drawing("arc", Arc, { switchOn: "rows" })).toThrow(
+      "Missing rows option for arc"
+    );
+  });
+
   it("rejects static drawings with dynamic options or SVG ids", () => {
     expect(() => drawing("radar", Radar, "static")).toThrow(
       "Missing easing binding"

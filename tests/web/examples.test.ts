@@ -65,9 +65,14 @@ test("switching formats updates every example to match the Markdown", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(arc);
   const examples = page.getByRole("figure");
-  for (const label of ["Vue", "Astro", "Svelte", "HTML", "React"]) {
+  const labels = ["Vue", "Astro", "Svelte", "React"];
+  await expect(examples.first().getByRole("radio")).toHaveCount(labels.length);
+  for (const label of labels) {
     const suffix = label === "React" ? "" : `/${label.toLowerCase()}`;
     const snippets = await examplesFrom(request, `${arc}/markdown${suffix}`);
+    for (const snippet of snippets) {
+      expect(snippet).toContain(`from "loading-dev${suffix}"`);
+    }
     await select(page, label);
     await expect(
       examples.getByRole("radio", { checked: true, name: label })
@@ -121,7 +126,7 @@ test("switching cancels slow highlights and reuses loaded ones", async ({
 
 for (const { label, offline } of [
   { label: "Astro", offline: false },
-  { label: "HTML", offline: true },
+  { label: "Svelte", offline: true },
 ]) {
   test(`${label} stays copyable after a highlight failure and retries on reselection`, async ({
     page,
@@ -170,65 +175,50 @@ test("Markdown copy reports failure and waits for a successful retry", async ({
   expect(await paste(page)).toBe(await markdown.text());
 });
 
-test("pasting a customized HTML example preserves the selected options", async ({
+test("customized examples keep the selected framework import", async ({
   page,
 }) => {
   await page.goto(arc);
-  await select(page, "HTML");
+  await select(page, "Vue");
   await page.getByText("Flat", { exact: true }).first().click();
   await page.getByText("Stacked", { exact: true }).first().click();
-  const html = await copySnippet(page);
-  await page.goto("about:blank");
-  await page.setContent(html);
-  await expect(page.locator("circle")).toHaveAttribute(
-    "stroke-linecap",
-    "butt"
-  );
-  await expect
-    .poll(() =>
-      page.locator("svg").evaluate((node) => node.getAnimations().length)
-    )
-    .toBe(2);
+  const snippet = await copySnippet(page);
+  expect(snippet).toContain('import { Arc } from "loading-dev/vue"');
+  expect(snippet).toContain('<Arc cap="flat" easing="stacked" :size="48" />');
 });
 
-test.describe("standalone HTML", () => {
-  test.use({ javaScriptEnabled: false });
+test("standalone exports are unavailable", async ({ request }) => {
+  for (const path of ["markdown", "highlights"]) {
+    const response = await request.get(`${arc}/${path}/html`);
+    expect(response.status()).toBe(404);
+  }
+});
 
-  test("every spinner animates without scripts and honors reduced motion", async ({
-    page,
-    request,
-  }) => {
-    const slugs = Object.keys(SPINNERS);
-    const snippets = await Promise.all(
-      slugs.map(async (slug) => {
-        const [preview] = await examplesFrom(
-          request,
-          `/spinners/${slug}/markdown/html`
-        );
-        return preview;
-      })
+test("every spinner in the gallery honors reduced motion", async ({ page }) => {
+  await page.goto("/");
+  const spinners = page.locator(
+    'main section a span[class^="ld2-"][aria-hidden="true"]'
+  );
+  const animated = () =>
+    spinners.evaluateAll((nodes) =>
+      nodes
+        .filter((node) =>
+          node
+            .getAnimations({ subtree: true })
+            .some(
+              (animation) =>
+                animation instanceof CSSAnimation &&
+                animation.playState === "running"
+            )
+        )
+        .map((node) => node.className)
+        .toSorted()
     );
-    const requests: string[] = [];
-    page.on("request", (req) => requests.push(req.url()));
-    await page.setContent(snippets.join("\n"));
-    const spinners = page.locator('span[aria-hidden="true"]');
-    const animated = () =>
-      spinners.evaluateAll((nodes) =>
-        nodes
-          .filter((node) =>
-            node
-              .getAnimations({ subtree: true })
-              .some((animation) => animation.playState === "running")
-          )
-          .map((node) => node.className)
-          .toSorted()
-      );
-    await expect
-      .poll(animated)
-      .toEqual(slugs.map((slug) => `ld2-${slug}`).toSorted());
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await expect.poll(animated).toEqual([]);
-    await expect(page.locator("script, link")).toHaveCount(0);
-    expect(requests).toEqual([]);
-  });
+  await expect.poll(animated).toEqual(
+    Object.keys(SPINNERS)
+      .map((slug) => `ld2-${slug}`)
+      .toSorted()
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(animated).toEqual([]);
 });

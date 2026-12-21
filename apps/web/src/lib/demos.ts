@@ -7,7 +7,6 @@ import {
   initialCustomization,
 } from "./customization";
 import type { Framework } from "./frameworks";
-import { type HtmlArtwork, htmlExample } from "./html";
 
 const DEMO_SIZE = 32;
 const MUTED_CLASS = "loading-muted";
@@ -44,23 +43,18 @@ export function demo(item: SpinnerItem, name: string): Example {
   };
 }
 
-export function examples(
-  item: SpinnerItem,
-  framework: Framework,
-  artwork: HtmlArtwork
-) {
+export function examples(item: SpinnerItem, framework: Framework) {
   const component = componentName(item.slug);
-  function render(example: Example, suffix?: string) {
-    return framework === "html"
-      ? htmlExample(artwork, example)
-      : exampleCode(component, example, framework, suffix);
-  }
 
   function preview(customization: Customization) {
-    return render({
-      elements: [customizationProps(item, customization)],
-      opacity: customization.opacity,
-    });
+    return exampleCode(
+      component,
+      {
+        elements: [customizationProps(item, customization)],
+        opacity: customization.opacity,
+      },
+      framework
+    );
   }
 
   const code: Record<string, string> = {
@@ -71,7 +65,12 @@ export function examples(
     ...(item.options ?? []).map(({ prop }) => prop),
   ];
   for (const name of names) {
-    code[name] = render(demo(item, name), pascalCase(name));
+    code[name] = exampleCode(
+      component,
+      demo(item, name),
+      framework,
+      pascalCase(name)
+    );
   }
   return { code, preview };
 }

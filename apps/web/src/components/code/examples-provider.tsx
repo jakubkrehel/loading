@@ -11,7 +11,6 @@ import type { SpinnerItem } from "@/lib/catalog";
 import { examples } from "@/lib/demos";
 import type { Framework } from "@/lib/frameworks";
 import type { Highlights } from "@/lib/highlight";
-import type { HtmlArtwork } from "@/lib/html";
 import { useFramework } from "./framework-provider";
 
 type Examples = ReturnType<typeof examples> & {
@@ -21,12 +20,10 @@ type Examples = ReturnType<typeof examples> & {
 const ExamplesContext = createContext<Examples | null>(null);
 
 export function ExamplesProvider({
-  artwork,
   children,
   item,
   react,
 }: {
-  artwork: HtmlArtwork;
   children: ReactNode;
   item: SpinnerItem;
   react: Highlights;
@@ -62,7 +59,7 @@ export function ExamplesProvider({
 
   return (
     <ExamplesContext.Provider
-      value={{ ...examples(item, framework, artwork), highlights }}
+      value={{ ...examples(item, framework), highlights }}
     >
       {children}
     </ExamplesContext.Provider>

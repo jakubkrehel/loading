@@ -44,11 +44,6 @@ export async function buildConsumer(
   framework,
   { snippets, size, classes }
 ) {
-  if (framework === "html") {
-    return {
-      html: `<!doctype html><main>${snippets.join("\n")}</main><aside>${size}${classes}</aside>`,
-    };
-  }
   const pages = resolve(root, "src/pages");
   mkdirSync(pages, { recursive: true });
   const imports = [...snippets, size, classes]

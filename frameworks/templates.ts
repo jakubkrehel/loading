@@ -6,12 +6,12 @@ export type Framework = "astro" | "svelte" | "vue";
 function switchLayout(
   framework: Framework,
   prop: keyof SpinnerOptions,
-  variants: Drawing["variants"]
+  initial: string,
+  alternatives: Drawing["alternatives"]
 ) {
-  const [initial, ...alternatives] = variants;
-  let body = framework === "astro" ? `(${initial.markup})` : initial.markup;
-  for (const { markup, options } of alternatives) {
-    const test = `props.${prop} === '${options[prop]}'`;
+  let body = framework === "astro" ? `(${initial})` : initial;
+  for (const { markup, value } of alternatives) {
+    const test = `props.${prop} === '${value}'`;
     switch (framework) {
       case "astro":
         body = `${test} ? (${markup}) : ${body}`;
@@ -30,11 +30,11 @@ function switchLayout(
 }
 
 function artwork(
-  { markup, slots, layout, variants }: Drawing,
+  { markup, slots, layout, alternatives }: Drawing,
   framework: Framework
 ) {
   if (layout && "switchOn" in layout) {
-    return switchLayout(framework, layout.switchOn, variants);
+    return switchLayout(framework, layout.switchOn, markup, alternatives);
   }
   let body = markup;
   for (const { marker, attribute, expression } of slots) {

@@ -1,6 +1,6 @@
 import type * as Library from "loading-dev";
 import type { SpinnerName, SpinnerOptions, SpinnerProps } from "loading-dev";
-import type { ComponentFramework } from "./frameworks";
+import type { Framework } from "./frameworks";
 
 export type ElementProps = Partial<SpinnerProps & SpinnerOptions>;
 
@@ -16,7 +16,7 @@ export const DEMO_ROW = {
   gap: "1.5rem",
 } as const;
 
-export function inlineStyle(style: Record<string, string | number>) {
+function inlineStyle(style: Record<string, string | number>) {
   return Object.entries(style)
     .map(
       ([name, value]) =>
@@ -57,7 +57,7 @@ function indent(level: number, line: string): string {
 function attribute(
   name: string,
   value: number | string,
-  framework: ComponentFramework
+  framework: Framework
 ): string {
   if (name === "className" && framework !== "react") {
     return `class="${value}"`;
@@ -76,7 +76,7 @@ function attribute(
 }
 
 function element(
-  framework: ComponentFramework,
+  framework: Framework,
   name: ComponentName,
   props: ElementProps,
   level: number
@@ -100,7 +100,7 @@ function element(
 }
 
 function body(
-  framework: ComponentFramework,
+  framework: Framework,
   name: ComponentName,
   { elements, opacity = 100 }: Example,
   depth: number
@@ -148,7 +148,7 @@ function reactReturn(name: ComponentName, example: Example) {
 export function exampleCode(
   name: ComponentName,
   example: Example,
-  framework: ComponentFramework = "react",
+  framework: Framework = "react",
   suffix = "Demo"
 ): string {
   const { css } = example;
