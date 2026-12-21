@@ -1,5 +1,12 @@
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  mkdirSync,
+  readFileSync,
+  realpathSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
@@ -7,21 +14,29 @@ import vue from "@vitejs/plugin-vue";
 import { build as buildAstro } from "astro";
 import { build } from "vite";
 
-export async function install(root) {
-  const dest = resolve(root, "node_modules/loading-dev");
-  mkdirSync(dest, { recursive: true });
+export async function install(root, frameworks) {
   const name = execFileSync(
     "npm",
     ["pack", "--silent", "--pack-destination", root],
     { encoding: "utf8" }
   ).trim();
-  execFileSync("tar", [
-    "-xzf",
-    resolve(root, name),
-    "-C",
-    dest,
-    "--strip-components=1",
-  ]);
+  for (const framework of frameworks) {
+    const modules = resolve(root, framework, "node_modules");
+    const dest = resolve(modules, "loading-dev");
+    mkdirSync(dest, { recursive: true });
+    execFileSync("tar", [
+      "-xzf",
+      resolve(root, name),
+      "-C",
+      dest,
+      "--strip-components=1",
+    ]);
+    symlinkSync(
+      realpathSync(resolve("node_modules", framework)),
+      resolve(modules, framework),
+      "junction"
+    );
+  }
   writeFileSync(
     resolve(root, "package.json"),
     '{"type":"module","private":true}'
@@ -31,6 +46,7 @@ export async function install(root) {
     configFile: false,
     logLevel: "silent",
     resolve: { alias: { "@": resolve("apps/web/src") } },
+    ssr: { noExternal: true },
     build: { ssr: resolve("tests/browser/fixtures/examples.mjs"), outDir },
   });
   const { samples } = await import(

@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, realpathSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { SPINNER_OPTIONS, SPINNERS } from "loading-dev";
@@ -179,11 +181,13 @@ function checkMotion(html) {
 }
 
 describe("spinner examples", () => {
-  const root = mkdtempSync(resolve("tests/consumer-"));
+  const root = mkdtempSync(
+    resolve(realpathSync(tmpdir()), "loading-consumers-")
+  );
   const sources = new Map();
   const frameworks = ["vue", "astro", "svelte"];
   before(async () => {
-    const samples = await install(root);
+    const samples = await install(root, frameworks);
     for (const framework of frameworks) {
       sources.set(framework, samples(framework, cases));
     }
@@ -192,13 +196,24 @@ describe("spinner examples", () => {
 
   for (const framework of frameworks) {
     describe(framework, () => {
+      const directory = resolve(root, framework);
       let app;
       before(async () => {
-        app = await buildConsumer(
-          resolve(root, framework),
-          framework,
-          sources.get(framework)
+        app = await buildConsumer(directory, framework, sources.get(framework));
+      });
+
+      test("resolves only its own framework from the packed library", () => {
+        const fromPackage = createRequire(
+          resolve(directory, "node_modules/loading-dev/package.json")
         );
+        const { peerDependencies } = fromPackage("./package.json");
+        for (const peer of Object.keys(peerDependencies)) {
+          if (peer !== framework) {
+            assert.throws(() => fromPackage.resolve(`${peer}/package.json`), {
+              code: "MODULE_NOT_FOUND",
+            });
+          }
+        }
       });
 
       test("renders the published snippets like React", () => {
