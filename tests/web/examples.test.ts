@@ -30,6 +30,13 @@ async function interceptNext(page: Page, path: string) {
   return pending;
 }
 
+function waitForAbort(page: Page, route: Route) {
+  return page.waitForEvent(
+    "requestfailed",
+    (request) => request === route.request()
+  );
+}
+
 async function paste(page: Page) {
   await page.evaluate(() => {
     const field = document.createElement("textarea");
@@ -160,10 +167,7 @@ test("switching cancels slow highlights and reuses loaded ones", async ({
   await select(page, "Vue");
   const route = await pending.promise;
   await expect(example.locator("code")).toContainText("loading-dev/vue");
-  const aborted = page.waitForEvent(
-    "requestfailed",
-    (request) => request === route.request()
-  );
+  const aborted = waitForAbort(page, route);
   await select(page, "Svelte");
   await route.continue();
   await aborted;
@@ -227,6 +231,56 @@ test("Markdown copy reports failure and waits for a successful retry", async ({
   const markdown = await request.get(path);
   await expect(markdown).toBeOK();
   expect(await paste(page)).toBe(await markdown.text());
+});
+
+test("copying a snippet cancels a pending page copy", async ({
+  page,
+  request,
+}) => {
+  const path = `${arc}/markdown/vue`;
+  const [snippet] = await examplesFrom(request, path);
+  await page.goto(arc);
+  await select(page, "Vue");
+  const pending = await interceptNext(page, path);
+  await copyPage(page);
+  const route = await pending.promise;
+  const aborted = waitForAbort(page, route);
+  const button = page.getByRole("figure").first().getByRole("button");
+  await button.click();
+  await route.continue();
+  await aborted;
+  await expect(button).toHaveAccessibleName("Copied");
+  expect(await paste(page)).toBe(snippet);
+  await expect(
+    page.getByRole("status").filter({
+      hasText: /Unable to copy|Page copied as Markdown/,
+    })
+  ).toHaveCount(0);
+});
+
+test("changing framework cancels Markdown and resets page feedback", async ({
+  page,
+  request,
+}) => {
+  await page.goto(arc);
+  await select(page, "Vue");
+  const pending = await interceptNext(page, `${arc}/markdown/vue`);
+  await copyPage(page);
+  const route = await pending.promise;
+  const aborted = waitForAbort(page, route);
+  await select(page, "Svelte");
+  await copyPage(page);
+  await route.continue();
+  await aborted;
+  const copied = page
+    .getByRole("status")
+    .filter({ hasText: "Page copied as Markdown" });
+  await expect(copied).toHaveCount(1);
+  const markdown = await request.get(`${arc}/markdown/svelte`);
+  expect(await paste(page)).toBe(await markdown.text());
+  await select(page, "Astro");
+  expect(await copied.count()).toBe(0);
+  await expect(page.getByRole("button", { name: "Copy page" })).toBeVisible();
 });
 
 test("customized examples keep the selected framework import", async ({

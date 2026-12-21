@@ -28,13 +28,25 @@ function assistantPrompt(markdownUrl: string) {
 }
 
 export default function CopyPageButton({ slug }: { slug: string }) {
-  const { announcement, copy, status } = useCopy("Page copied as Markdown");
   const { framework } = useFramework();
   const markdownPath = markdownHref(slug, framework);
+  return (
+    <CopyPageMenu key={markdownPath} markdownPath={markdownPath} slug={slug} />
+  );
+}
+
+function CopyPageMenu({
+  markdownPath,
+  slug,
+}: {
+  markdownPath: string;
+  slug: string;
+}) {
+  const { announcement, copy, status } = useCopy("Page copied as Markdown");
   const markdownUrl = `${DOMAIN}${markdownPath}`;
 
-  async function readMarkdown() {
-    const response = await fetch(markdownPath);
+  async function readMarkdown(signal: AbortSignal) {
+    const response = await fetch(markdownPath, { signal });
     if (!response.ok) {
       throw new Error(`Could not load ${markdownPath}`);
     }
