@@ -107,5 +107,6 @@ import { Steps } from "loading-dev/astro";
     expect(markdownHref("arc")).toBe("/spinners/arc/markdown");
     expect(markdownHref("arc", "react")).toBe(markdownHref("arc"));
     expect(markdownHref("arc", "astro")).toBe("/spinners/arc/markdown/astro");
+    expect(markdownHref("arc", "html")).toBe("/spinners/arc/markdown/html");
   });
 });

@@ -6,7 +6,10 @@ import {
   exampleCode,
   pascalCase,
 } from "@/lib/code";
+import { initialCustomization, snippet } from "@/lib/customization";
 import type { Framework } from "@/lib/frameworks";
+import { htmlExample } from "@/lib/html";
+import html from "../../build/html.json";
 
 const DEMO_SIZE = 32;
 
@@ -17,6 +20,15 @@ const SHARED_DEMOS: Record<string, (slug: SpinnerName) => ElementProps[]> = {
   "play-state": () => [{ playState: "paused", size: DEMO_SIZE }],
   size: () => [{ size: 16 }, { size: 24 }, { size: 40 }],
 };
+
+export function liveExample(item: SpinnerItem) {
+  const initial = initialCustomization(item);
+  const artwork = html[item.slug];
+  return {
+    artwork,
+    code: (framework: Framework) => snippet(item, initial, framework, artwork),
+  };
+}
 
 export function demoElements(item: SpinnerItem, demo: string): ElementProps[] {
   const shared = SHARED_DEMOS[demo];
@@ -39,6 +51,9 @@ export function demoCode(
   framework: Framework = "react",
   elements = demoElements(item, demo)
 ): string {
+  if (framework === "html") {
+    return htmlExample(html[item.slug], elements);
+  }
   return exampleCode(
     componentName(item.slug),
     pascalCase(demo),

@@ -5,7 +5,7 @@ import { after, before, describe, test } from "node:test";
 import { SPINNER_OPTIONS, SPINNERS } from "loading-dev";
 import { createElement as element } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { buildConsumer, install } from "./consumers.mjs";
+import { buildConsumer, install, standaloneHtml } from "./consumers.mjs";
 import { measure, reducedMotion } from "./fixture.mjs";
 
 const props = {
@@ -23,7 +23,7 @@ const cases = Object.entries(SPINNERS).flatMap(([slug, Spinner]) => {
       values.map((value) => ({ ...item, [prop]: value }))
     );
   }
-  return [{}, ...options].map((attributes) => ({ Spinner, attributes }));
+  return [{}, ...options].map((attributes) => ({ Spinner, attributes, slug }));
 });
 
 const react = renderToStaticMarkup(
@@ -87,7 +87,8 @@ function mismatches(_, expectedHTML) {
 }
 
 function motion() {
-  return Array.from(document.querySelector("main").children, (node) => {
+  return Array.from(document.querySelectorAll("main > span"), (host) => {
+    const node = host.shadowRoot?.firstElementChild ?? host;
     const { width, height } = node.getBoundingClientRect();
     const animations = node
       .getAnimations({ subtree: true })
@@ -139,10 +140,58 @@ async function hydrate(_, client) {
   };
 }
 
-describe("packed framework entries", () => {
+function checkMotion(html) {
+  const expectedMotion = measure(motion, null, react);
+  const actual = measure(motion, null, html);
+  assert.equal(actual.length, cases.length);
+  for (const [index, result] of actual.entries()) {
+    const { Spinner, attributes } = cases[index];
+    assert.deepEqual(
+      result,
+      expectedMotion[index],
+      `${Spinner.name} ${JSON.stringify(attributes)}`
+    );
+  }
+  assert.equal(
+    reducedMotion(() => document.getAnimations().length, null, html),
+    0
+  );
+}
+
+describe("spinner examples", () => {
   const root = mkdtempSync(resolve("tests/consumer-"));
   before(() => install(root));
   after(() => rmSync(root, { recursive: true, force: true }));
+
+  test("copied HTML includes its styles and scopes each SVG reference", async () => {
+    const html = await standaloneHtml(root, cases);
+    assert.doesNotMatch(html, /<script|<link|@import/i);
+    checkMotion(html);
+    const broken = measure(
+      () => {
+        const failures = [];
+        for (const host of document.querySelectorAll("main > span")) {
+          const tree = host.shadowRoot ?? host;
+          for (const node of tree.querySelectorAll(
+            '[fill^="url(#"], [mask^="url(#"]'
+          )) {
+            const value =
+              node.getAttribute("mask") ?? node.getAttribute("fill");
+            const target = node
+              .getRootNode()
+              .getElementById(value.slice(5, -1));
+            if (!target || target.closest("svg") !== node.closest("svg")) {
+              failures.push(value);
+            }
+          }
+        }
+        return failures;
+      },
+      null,
+      html
+    );
+    assert.deepEqual(broken, []);
+  });
 
   for (const framework of ["vue", "astro", "svelte"]) {
     describe(framework, () => {
@@ -156,21 +205,7 @@ describe("packed framework entries", () => {
       });
 
       test("loads its own motion styles and respects reduced motion", () => {
-        const expectedMotion = measure(motion, null, react);
-        const actual = measure(motion, null, app.html);
-        assert.equal(actual.length, cases.length);
-        for (const [index, result] of actual.entries()) {
-          const { Spinner, attributes } = cases[index];
-          assert.deepEqual(
-            result,
-            expectedMotion[index],
-            `${Spinner.name} ${JSON.stringify(attributes)}`
-          );
-        }
-        assert.equal(
-          reducedMotion(() => document.getAnimations().length, null, app.html),
-          0
-        );
+        checkMotion(app.html);
       });
 
       if (framework !== "astro") {

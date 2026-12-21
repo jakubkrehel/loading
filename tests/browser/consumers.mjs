@@ -29,6 +29,23 @@ export function install(root) {
   );
 }
 
+export async function standaloneHtml(root, cases) {
+  const outDir = resolve(root, "html");
+  await build({
+    configFile: false,
+    logLevel: "silent",
+    build: { ssr: resolve("apps/web/src/lib/html.ts"), outDir },
+  });
+  const { htmlExample } = await import(
+    pathToFileURL(resolve(outDir, "html.js")).href
+  );
+  const artwork = JSON.parse(readFileSync("apps/web/build/html.json", "utf8"));
+  const snippets = cases.map(({ slug, attributes }) =>
+    htmlExample(artwork[slug], [attributes])
+  );
+  return `<!doctype html><main>${snippets.join("\n")}</main>`;
+}
+
 export async function buildConsumer(root, framework, cases) {
   const pages = resolve(root, "src/pages");
   mkdirSync(pages, { recursive: true });

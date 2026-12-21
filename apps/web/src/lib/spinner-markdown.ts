@@ -1,8 +1,7 @@
 import { slug as headingId } from "github-slugger";
 import { getSpinner } from "@/lib/catalog";
 import { documentParts, readContent } from "@/lib/content";
-import { initialCustomization, snippet } from "@/lib/customization";
-import { demoCode } from "@/lib/demos";
+import { demoCode, liveExample } from "@/lib/demos";
 import {
   codeLanguage,
   type Framework,
@@ -38,6 +37,7 @@ export async function getSpinnerDocument(
     "\n\n"
   );
 
+  const example = liveExample(item);
   const headings: DocumentHeading[] = [];
   for (const [, label] of source.matchAll(HEADING)) {
     const id = headingId(label);
@@ -53,7 +53,7 @@ export async function getSpinnerDocument(
       [
         `# ${item.name}`,
         item.description,
-        fence(snippet(item, initialCustomization(item), framework), framework),
+        fence(example.code(framework), framework),
         source.replace(DEMO, (_, demo: string) =>
           fence(demoCode(item, demo, framework), framework)
         ),

@@ -15,26 +15,31 @@ export default function CodeBlock({
   samples: CodeSamples;
 }) {
   const { framework } = useFramework();
-  const { lines, text } = samples[framework];
+  const tokens = samples[framework];
+  const lines = tokens.map((line) => line.map(([content]) => content).join(""));
+  const source = lines.join("\n");
+  const text = code ?? source;
+  const copyEvent =
+    code === undefined
+      ? event
+      : {
+          ...event,
+          properties: { ...event.properties, customized: code !== source },
+        };
+
   return (
-    <CodeFrame event={event} text={code ?? text}>
-      {code !== undefined && code !== text
-        ? code
-            .split("\n")
-            .map((line, index) => (
-              <CodeFrameLine key={index}>{line || " "}</CodeFrameLine>
-            ))
-        : lines.map((line, index) => (
-            <CodeFrameLine key={index}>
-              {line.length === 0
-                ? " "
-                : line.map(([content, style], position) => (
-                    <span key={position} style={style}>
-                      {content}
-                    </span>
-                  ))}
-            </CodeFrameLine>
-          ))}
+    <CodeFrame event={copyEvent} text={text}>
+      {text.split("\n").map((line, index) => (
+        <CodeFrameLine key={index} scroll={line.includes("data:image/")}>
+          {line && line === lines[index]
+            ? tokens[index].map(([content, style], position) => (
+                <span key={position} style={style}>
+                  {content}
+                </span>
+              ))
+            : line || " "}
+        </CodeFrameLine>
+      ))}
     </CodeFrame>
   );
 }

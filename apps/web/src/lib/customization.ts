@@ -2,6 +2,7 @@ import { SPINNER_MOTION } from "loading-dev";
 import type { SpinnerItem, SpinnerOptions } from "@/lib/catalog";
 import { componentName, type ElementProps, snippetCode } from "@/lib/code";
 import type { Framework } from "@/lib/frameworks";
+import { type HtmlArtwork, htmlExample } from "@/lib/html";
 
 export const SIZES = [
   { label: "Small", value: 24 },
@@ -55,11 +56,16 @@ function customizationProps(
 export function snippet(
   item: SpinnerItem,
   customization: Customization,
-  framework: Framework = "react"
+  framework: Framework,
+  artwork: HtmlArtwork
 ): string {
+  const props = customizationProps(item, customization);
+  if (framework === "html") {
+    return htmlExample(artwork, [props], customization.opacity);
+  }
   return snippetCode(
     componentName(item.slug),
-    customizationProps(item, customization),
+    props,
     customization.opacity,
     framework
   );

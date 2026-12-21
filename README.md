@@ -13,7 +13,7 @@ Read more in [Interfaces](https://interfaces.dev/?utm_source=loading.dev), the f
 
 [![npm downloads](https://img.shields.io/npm/dt/loading-dev)](https://www.npmjs.com/package/loading-dev)
 
-Beautiful loading indicators for React, Vue, Astro and Svelte.
+Beautiful loading indicators for React, Vue, Astro, Svelte and plain HTML.
 
 ```sh
 npm install loading-dev
@@ -62,6 +62,12 @@ Astro renders the indicator as HTML and CSS. No client directive is needed.
 
 <Arc size={16} />
 ```
+
+### HTML + CSS
+
+Choose a spinner on [loading.dev](https://loading.dev/spinners/arc), select **HTML** and copy the markup and CSS into your page. No installation or JavaScript required.
+
+Paste Radar and Phases directly into the HTML source. Each copy uses a declarative shadow root to keep its SVG references local.
 
 ## Customization
 

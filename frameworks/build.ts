@@ -1,6 +1,11 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { SPINNERS, type SpinnerName } from "../dist/index.js";
-import { type Artwork, type Drawing, drawing } from "./drawings.ts";
+import {
+  type Artwork,
+  type Drawing,
+  drawing,
+  htmlArtwork,
+} from "./drawings.ts";
 import { component, type Framework } from "./templates.ts";
 
 const dist = new URL("../dist/", import.meta.url);
@@ -81,3 +86,10 @@ for (const { slug, css } of drawings) {
 build("astro");
 build("svelte");
 build("vue");
+
+const showcase = new URL("../apps/web/build/", import.meta.url);
+mkdirSync(showcase, { recursive: true });
+const html = Object.fromEntries(
+  drawings.map((item) => [item.slug, htmlArtwork(item, SPINNERS[item.slug])])
+);
+writeFileSync(new URL("html.json", showcase), JSON.stringify(html));

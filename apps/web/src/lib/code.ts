@@ -1,7 +1,6 @@
 import type * as Library from "loading-dev";
-import type { SpinnerName, SpinnerProps } from "loading-dev";
-import type { SpinnerOptions } from "@/lib/catalog";
-import type { Framework } from "./frameworks";
+import type { SpinnerName, SpinnerOptions, SpinnerProps } from "loading-dev";
+import type { ComponentFramework } from "./frameworks";
 
 export type ElementProps = Partial<SpinnerProps & SpinnerOptions>;
 
@@ -39,7 +38,7 @@ function indent(level: number, line: string): string {
 function attribute(
   name: string,
   value: number | string,
-  framework: Framework
+  framework: ComponentFramework
 ): string {
   if (name === "className" && framework !== "react") {
     return `class="${value}"`;
@@ -58,7 +57,7 @@ function attribute(
 }
 
 function element(
-  framework: Framework,
+  framework: ComponentFramework,
   name: ComponentName,
   props: ElementProps,
   level: number
@@ -88,7 +87,7 @@ function element(
 }
 
 function body(
-  framework: Framework,
+  framework: ComponentFramework,
   name: ComponentName,
   elements: ElementProps[],
   opacity: number
@@ -117,7 +116,7 @@ export function exampleCode(
   name: ComponentName,
   suffix: string,
   elements: ElementProps[],
-  framework: Framework = "react",
+  framework: ComponentFramework = "react",
   opacity = 100
 ): string {
   const lines = body(framework, name, elements, opacity);
@@ -158,7 +157,7 @@ export function snippetCode(
   name: ComponentName,
   props: ElementProps,
   opacity = 100,
-  framework: Framework = "react"
+  framework: ComponentFramework = "react"
 ): string {
   return exampleCode(name, "Demo", [props], framework, opacity);
 }

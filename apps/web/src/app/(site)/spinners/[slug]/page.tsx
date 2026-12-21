@@ -17,7 +17,7 @@ import {
 } from "@/lib/catalog";
 import { PROSE_SECTION_ID, SITE_DESCRIPTION } from "@/lib/constants";
 import { documentParts } from "@/lib/content";
-import { initialCustomization, snippet } from "@/lib/customization";
+import { liveExample } from "@/lib/demos";
 import { codeSamples } from "@/lib/highlight";
 
 const SNIPPET_HEIGHT_BY_OPTION_COUNT = ["min-h-51", "min-h-66", "min-h-71"];
@@ -49,7 +49,7 @@ export default async function SpinnerPage({
     notFound();
   }
 
-  const initial = initialCustomization(item);
+  const example = liveExample(item);
   const { next, previous } = getAdjacentSpinners(slug);
 
   const sections = await Promise.all(
@@ -82,9 +82,8 @@ export default async function SpinnerPage({
               }
             >
               <LiveSnippet
-                samples={codeSamples((framework) =>
-                  snippet(item, initial, framework)
-                )}
+                artwork={example.artwork}
+                samples={codeSamples(example.code)}
               />
             </div>
           </CustomizationProvider>
