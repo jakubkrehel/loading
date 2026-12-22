@@ -39,5 +39,15 @@ jobs:
         run: |
           version=$(node -p "require('../../package.json').version")
           npm ci
-          npm install --prefer-online --no-save "loading-dev@$version"
+          # Registry metadata can lag behind a successful publish.
+          for attempt in {1..7}; do
+            if npm install --prefer-online --no-save "loading-dev@$version"; then
+              break
+            fi
+            if [ "$attempt" -eq 7 ]; then
+              exit 1
+            fi
+            echo "Retrying loading-dev@$version in 10 seconds..."
+            sleep 10
+          done
           npm run build
