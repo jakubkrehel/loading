@@ -117,10 +117,12 @@ describe("showcase content", () => {
   it("documents each option once, in a file named for its prop", () => {
     const props = options.map(({ prop }) => `${prop}.mdx`);
     const files = [...new Set(props)].sort();
+
     expect(list("apps/web/src/content/options/")).toEqual(files);
 
     for (const file of files) {
       const source = read(`apps/web/src/content/options/${file}`);
+
       expect(source.match(/^## /gm)).toHaveLength(1);
       expect(source).toContain(`<Demo name="${file.replace(".mdx", "")}" />`);
     }

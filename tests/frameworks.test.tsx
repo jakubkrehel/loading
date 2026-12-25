@@ -110,6 +110,7 @@ describe("native templates", () => {
     "%s binds every reference to the same instance ID",
     (framework, definition, reference) => {
       const source = component(sharedMask, framework);
+
       expect(source).toContain(`<mask ${definition}>`);
       expect(source).toContain(`<circle ${reference}>`);
       expect(source).toContain(`<rect ${reference}>`);
