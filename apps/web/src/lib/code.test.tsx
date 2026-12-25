@@ -10,6 +10,7 @@ export function ArcDemo() {
   return <Arc size={48} />;
 }`;
     const elements = [{ size: 48 }];
+
     expect(exampleCode("Arc", { elements }).text).toBe(expected);
     expect(exampleCode("Arc", { elements, opacity: 100 }).text).toBe(expected);
   });
@@ -45,6 +46,7 @@ export function ArcDemo() {
         },
       ],
     }).text;
+
     expect(code).toContain(`    <Trace
       cap="flat"
       color="#ff0000"
@@ -59,6 +61,7 @@ export function ArcDemo() {
       elements: [{ cap: "flat", color: "#ff0000", duration: 1200, size: 96 }],
       opacity: 50,
     }).text;
+
     expect(code).toContain("<div style={{ opacity: 0.5 }}>");
     expect(code).toContain(
       '<Arc cap="flat" color="#ff0000" duration={1200} size={96} />'
@@ -124,11 +127,14 @@ import { Steps } from "loading-dev/astro";
       elements: [{ className: "faint", size: 32 }],
     };
     const react = exampleCode("Arc", example, "react", "ClassName").text;
+
     expect(react).toContain("export function ArcClassName()");
     expect(react).toContain(`<style>{"${css}"}</style>`);
     expect(react).toContain('<Arc className="faint" size={32} />');
+
     for (const framework of ["vue", "astro", "svelte"] as const) {
       const code = exampleCode("Arc", example, framework).text;
+
       expect(code).toContain('class="faint"');
       expect(code).toContain(css);
     }

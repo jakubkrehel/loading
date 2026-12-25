@@ -11,14 +11,17 @@ test("keeps a full catalog render under 50 KiB gzipped", () => {
       <Spinner key={name} size={24} />
     ))
   );
+
   expect(gzipSync(html).length).toBeLessThan(50 * 1024);
 });
 
 function decode(mask: PixelMask) {
   const { count, data, side } = mask;
   const png = Buffer.from(data, "base64");
+
   expect(png.readUInt32BE(16)).toBe(side);
   expect(png.readUInt32BE(20)).toBe(count * side);
+
   const start = png.indexOf("IDAT") + 4;
   const rows = inflateSync(
     png.subarray(start, start + png.readUInt32BE(start - 8))
@@ -41,9 +44,12 @@ test.each(Object.entries(masks))(
     const frameSize = (side + 1) * side;
     const frameAt = (i: number) =>
       rows.subarray(i * frameSize, (i + 1) * frameSize);
+
     expect(rows).toHaveLength(count * frameSize);
+
     for (let i = 0; i < count; i++) {
       const frame = frameAt(i);
+
       expect(frame.some(Boolean)).toBe(true);
       expect(frame.equals(frameAt((i + 1) % count)), `frame ${i} repeats`).toBe(
         false
@@ -51,6 +57,7 @@ test.each(Object.entries(masks))(
     }
     const Spinner = SPINNERS[name as keyof typeof masks];
     const html = renderToStaticMarkup(<Spinner />);
+
     expect(html).toContain(`data:image/png;base64,${data}`);
   }
 );
@@ -70,10 +77,12 @@ test("Tide reaches each ring in turn and clears the corners before restarting", 
   const { at } = decode(masks.tide);
   const { count } = masks.tide;
   const wave = Array.from({ length: count }, (_, frame) => at(0, 0, frame));
+
   expect(wave[0]).toBeGreaterThan(wave[1]);
   expect(wave[1]).toBeGreaterThan(wave[2]);
   expect(wave[2]).toBeGreaterThan(wave[3]);
   expect(new Set(wave.slice(3)).size).toBe(1);
+
   for (let x = -2; x <= 2; x++) {
     for (let y = -2; y <= 2; y++) {
       const delay = Math.abs(x) + Math.abs(y);
@@ -87,8 +96,10 @@ test("Tide reaches each ring in turn and clears the corners before restarting", 
 test("Portal keeps the same circular footprint throughout its loop", () => {
   const { at } = decode(masks.portal);
   const radius = (masks.portal.side - 1) / 2;
+
   expect(at(radius, 0)).toBeGreaterThan(0);
   expect(at(radius, radius)).toBe(0);
+
   for (let frame = 0; frame < masks.portal.count; frame++) {
     for (let x = -radius; x <= radius; x++) {
       for (let y = -radius; y <= radius; y++) {
@@ -110,6 +121,7 @@ test("Vault spaces the rings three pixels apart on all six sides", () => {
         )
       );
       const onRing = [0, 3, 6, 9].some((r) => Math.abs(distance - r) < 0.5);
+
       expect(Boolean(at(x, y))).toBe(onRing);
     }
   }
@@ -126,9 +138,11 @@ test("Vault passes a single pulse evenly between rings across the loop boundary"
     let totalChange = 0;
     for (const [i, level] of levels.entries()) {
       expect(level).toBe(at(0, 0, (i - delay + count) % count));
+
       const next = levels[(i + 1) % levels.length];
       totalChange += Math.abs(next - level);
     }
+
     expect(range).toBeGreaterThan(0);
     expect(totalChange).toBe(2 * range);
   }

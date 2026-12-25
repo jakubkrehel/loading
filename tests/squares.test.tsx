@@ -10,9 +10,12 @@ test.each(Object.entries(patterns))(
     for (const row of rows) {
       expect(row).toHaveLength(rows.length);
     }
+
     expect(tile ?? grid.tile).toBeGreaterThan(0);
     expect(tile ?? grid.tile).toBeLessThan(grid.pitch);
+
     const phases = rows.flat().filter((beat) => typeof beat === "number");
+
     expect(new Set(phases)).toEqual(
       new Set(Array.from({ length: beats }, (_, i) => i))
     );

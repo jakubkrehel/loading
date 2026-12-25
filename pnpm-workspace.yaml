@@ -5,7 +5,3 @@ packages:
 allowBuilds:
   esbuild: true
   sharp: true
-
-overrides:
-  minimatch: 11.0.10
-  esbuild: 0.28.1

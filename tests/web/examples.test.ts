@@ -11,7 +11,9 @@ const arc = "/spinners/arc";
 
 async function examplesFrom(request: APIRequestContext, path: string) {
   const markdown = await request.get(path);
+
   await expect(markdown).toBeOK();
+
   return Array.from(
     (await markdown.text()).matchAll(/^```\w+\n([\s\S]*?)\n```$/gm),
     (match) => match[1]
@@ -21,6 +23,7 @@ async function examplesFrom(request: APIRequestContext, path: string) {
 async function select(page: Page, label: string) {
   const example = page.getByRole("figure").first();
   await example.getByText(label, { exact: true }).click();
+
   await expect(example.getByRole("radio", { name: label })).toBeChecked();
 }
 
@@ -45,14 +48,18 @@ async function paste(page: Page) {
   });
   const field = page.getByRole("textbox", { name: "Paste target" });
   await field.press("ControlOrMeta+v");
+
   await expect(field).not.toHaveValue("");
+
   return field.inputValue();
 }
 
 async function copySnippet(page: Page) {
   const button = page.getByRole("figure").first().getByRole("button");
   await button.click();
+
   await expect(button).toHaveAccessibleName("Copied");
+
   return paste(page);
 }
 
@@ -73,7 +80,9 @@ test("switching formats updates every example to match the Markdown", async ({
   await page.goto(arc);
   const examples = page.getByRole("figure");
   const labels = ["Vue", "Astro", "Svelte", "React"];
+
   await expect(examples.first().getByRole("radio")).toHaveCount(labels.length);
+
   for (const label of labels) {
     const suffix = label === "React" ? "" : `/${label.toLowerCase()}`;
     const snippets = await examplesFrom(request, `${arc}/markdown${suffix}`);
@@ -81,6 +90,7 @@ test("switching formats updates every example to match the Markdown", async ({
       expect(snippet).toContain(`from "loading-dev${suffix}"`);
     }
     await select(page, label);
+
     await expect(
       examples.getByRole("radio", { checked: true, name: label })
     ).toHaveCount(snippets.length);
@@ -107,6 +117,7 @@ test("the preview panel ends at the live snippet in every framework", async ({
       const code = element.querySelector("pre");
       return code && bottom(element) - bottom(code);
     });
+
     expect(gap, label).toBe(0);
   }
 });
@@ -120,6 +131,7 @@ test("long snippets wrap beside the sidebar", async ({ page }) => {
   await page.getByRole("slider", { name: "Speed" }).press("ArrowLeft");
   const snippets = page.getByRole("figure").locator("pre");
   const firstLine = snippets.first().locator("[data-line]").first();
+
   expect(
     await firstLine.evaluate(
       (line) => getComputedStyle(line, "::before").content
@@ -139,13 +151,16 @@ test("copy feedback resets when the displayed snippet changes", async ({
   const button = page.getByRole("figure").first().getByRole("button");
   await select(page, "Svelte");
   await button.click();
+
   await expect(button).toHaveAccessibleName("Copied");
 
   await select(page, "Vue");
+
   expect(await button.getAttribute("aria-label")).toBe("Copy to clipboard");
   expect(await copySnippet(page)).toContain('"loading-dev/vue"');
 
   await page.getByText("Flat", { exact: true }).first().click();
+
   expect(await button.getAttribute("aria-label")).toBe("Copy to clipboard");
 });
 
@@ -162,7 +177,9 @@ test("customized examples stay highlighted and copyable offline", async ({
   const line = example.locator("[data-line]").filter({ hasText: "flat" });
   for (const label of ["React", "Svelte", "Astro", "Vue"]) {
     await select(page, label);
+
     await expect(line).toContainText('easing="stacked"');
+
     for (const token of ["Arc", '"flat"', "48"]) {
       await expect(line.getByText(token, { exact: true })).toBeVisible();
     }
@@ -172,16 +189,20 @@ test("customized examples stay highlighted and copyable offline", async ({
         (part) => getComputedStyle(part).color
       )
     );
+
     expect(new Set(colors).size, label).toBeGreaterThanOrEqual(3);
+
     const rule = page
       .locator("[data-line]")
       .filter({ hasText: ".loading-muted" });
     const value =
       label === "React" ? '".loading-muted { opacity: 0.4; }"' : "0.4";
+
     await expect(rule.getByText(value, { exact: true })).toBeVisible();
   }
 
   const lines = await example.locator("[data-line]").allTextContents();
+
   expect(await copySnippet(page)).toBe(
     lines.map((text) => text.trimEnd()).join("\n")
   );
@@ -199,17 +220,24 @@ test("Markdown copy reports failure and waits for a successful retry", async ({
   });
   await copyPage(page);
   const announcement = page.getByRole("status");
+
   await expect(announcement.filter({ hasText: "Unable to copy" })).toHaveCount(
     1
   );
+
   const pending = await interceptNext(page, path);
   await copyPage(page);
   const route = await pending.promise;
   const copied = announcement.filter({ hasText: "Page copied as Markdown" });
+
   await expect(copied).toHaveCount(0);
+
   await route.continue();
+
   await expect(copied).toHaveCount(1);
+
   const markdown = await request.get(path);
+
   await expect(markdown).toBeOK();
   expect(await paste(page)).toBe(await markdown.text());
 });
@@ -233,9 +261,11 @@ test("denied clipboard permission cancels pending Markdown", async ({
   );
   const pending = await interceptNext(page, path);
   await copyPage(page);
+
   await expect(
     page.getByRole("status").filter({ hasText: "Unable to copy" })
   ).toHaveCount(1);
+
   const route = await pending.promise;
   await route.continue();
   await aborted;
@@ -257,6 +287,7 @@ test("copying a snippet cancels a pending page copy", async ({
   await button.click();
   await route.continue();
   await aborted;
+
   await expect(button).toHaveAccessibleName("Copied");
   expect(await paste(page)).toBe(snippet);
   await expect(
@@ -283,10 +314,15 @@ test("changing framework cancels Markdown and resets page feedback", async ({
   const copied = page
     .getByRole("status")
     .filter({ hasText: "Page copied as Markdown" });
+
   await expect(copied).toHaveCount(1);
+
   const markdown = await request.get(`${arc}/markdown/svelte`);
+
   expect(await paste(page)).toBe(await markdown.text());
+
   await select(page, "Astro");
+
   expect(await copied.count()).toBe(0);
   await expect(page.getByRole("button", { name: "Copy page" })).toBeVisible();
 });
@@ -299,6 +335,7 @@ test("customized examples keep the selected framework import", async ({
   await page.getByText("Flat", { exact: true }).first().click();
   await page.getByText("Stacked", { exact: true }).first().click();
   const snippet = await copySnippet(page);
+
   expect(snippet).toContain('import { Arc } from "loading-dev/vue"');
   expect(snippet).toContain('<Arc cap="flat" easing="stacked" :size="48" />');
 });
@@ -306,6 +343,7 @@ test("customized examples keep the selected framework import", async ({
 test("standalone exports are unavailable", async ({ request }) => {
   for (const path of ["markdown", "highlights"]) {
     const response = await request.get(`${arc}/${path}/html`);
+
     expect(response.status()).toBe(404);
   }
 });
@@ -330,11 +368,14 @@ test("every spinner in the gallery honors reduced motion", async ({ page }) => {
         .map((node) => node.className)
         .toSorted()
     );
+
   await expect.poll(animated).toEqual(
     Object.keys(SPINNERS)
       .map((slug) => `ld2-${slug}`)
       .toSorted()
   );
+
   await page.emulateMedia({ reducedMotion: "reduce" });
+
   await expect.poll(animated).toEqual([]);
 });

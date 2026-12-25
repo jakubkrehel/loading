@@ -34,6 +34,7 @@ describe("public exports", () => {
     expectTypeOf(OWN_PROP_DEFAULTS).toEqualTypeOf<
       Required<library.SpinnerOptions>
     >();
+
     const exported = Object.entries(library).filter(
       ([key]) => key.startsWith("DEFAULT_") && key !== "DEFAULT_SIZE"
     );
@@ -42,6 +43,7 @@ describe("public exports", () => {
     for (const [key, value] of exported) {
       expect(tested, `add ${key} to OWN_PROP_DEFAULTS`).toContain(value);
     }
+
     expect(tested).toHaveLength(exported.length);
   });
 
@@ -49,15 +51,19 @@ describe("public exports", () => {
     const props = new Set<string>();
     for (const name of Object.keys(SPINNERS) as library.SpinnerName[]) {
       const options = SPINNER_OPTIONS[name] ?? [];
+
       expect(new Set(options.map(({ prop }) => prop)).size).toBe(
         options.length
       );
+
       for (const { prop, values } of options) {
         props.add(prop);
+
         expect(values[0]).toBe(OWN_PROP_DEFAULTS[prop]);
         expect(new Set(values).size).toBe(values.length);
       }
     }
+
     expect(props).toEqual(new Set(Object.keys(OWN_PROP_DEFAULTS)));
   });
 
