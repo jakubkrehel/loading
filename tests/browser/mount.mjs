@@ -118,3 +118,34 @@ test("a spinner respects layers inside active media and support queries", () => 
     }
   `);
 });
+
+test("a hidden spinner stays hidden when the first layer changes", () => {
+  const displays = measure(async (_, source) => {
+    const frame = document.createElement("iframe");
+    frame.width = "900";
+    document.body.append(frame);
+    const doc = frame.contentDocument;
+    doc.head.innerHTML = `<style>
+      @media (min-width: 700px) { @layer desktop; }
+      @layer utilities, desktop;
+      @layer utilities { .hidden { display: none; } }
+    </style>`;
+    const script = doc.createElement("script");
+    script.textContent = source;
+    doc.body.append(script);
+    const win = frame.contentWindow;
+    win.client.mount("arc", { className: "hidden" });
+    const arc = doc.querySelector(".hidden");
+    const display = () => win.getComputedStyle(arc).display;
+    const values = [display()];
+    for (const width of ["390", "900"]) {
+      frame.width = width;
+      await new Promise((resolve) => {
+        win.requestAnimationFrame(() => win.requestAnimationFrame(resolve));
+      });
+      values.push(display());
+    }
+    return values;
+  }, client);
+  assert.deepEqual(displays, ["none", "none", "none"]);
+});
