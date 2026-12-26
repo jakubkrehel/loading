@@ -1,5 +1,15 @@
 function findLowestLayer(root: Document | ShadowRoot): string {
+  const queries = new Map<string, MediaQueryList>();
   let fallback = "loading-dev";
+
+  function matches(condition: string) {
+    if (!condition) {
+      return true;
+    }
+    const query = queries.get(condition) ?? matchMedia(condition);
+    queries.set(condition, query);
+    return query.matches;
+  }
 
   function firstLayer(rules: CSSRuleList): string | undefined {
     for (const rule of rules) {
@@ -10,10 +20,14 @@ function findLowestLayer(root: Document | ShadowRoot): string {
         ({ name } = rule);
       } else if (rule instanceof CSSImportRule) {
         name = rule.layerName ?? sheetLayer(rule.styleSheet);
+      } else if (rule instanceof CSSMediaRule) {
+        const nested = firstLayer(rule.cssRules);
+        if (nested && matches(rule.conditionText)) {
+          return nested;
+        }
       } else if (
-        (rule instanceof CSSMediaRule &&
-          matchMedia(rule.conditionText).matches) ||
-        (rule instanceof CSSSupportsRule && CSS.supports(rule.conditionText))
+        rule instanceof CSSSupportsRule &&
+        CSS.supports(rule.conditionText)
       ) {
         name = firstLayer(rule.cssRules);
       }
@@ -25,11 +39,7 @@ function findLowestLayer(root: Document | ShadowRoot): string {
 
   function sheetLayer(sheet: CSSStyleSheet | null): string | undefined {
     try {
-      if (
-        sheet &&
-        !sheet.disabled &&
-        matchMedia(sheet.media.mediaText).matches
-      ) {
+      if (sheet && !sheet.disabled && matches(sheet.media.mediaText)) {
         return firstLayer(sheet.cssRules);
       }
     } catch {
@@ -38,12 +48,42 @@ function findLowestLayer(root: Document | ShadowRoot): string {
   }
 
   for (const sheet of root.styleSheets) {
+    if (
+      sheet.ownerNode instanceof HTMLStyleElement &&
+      Object.hasOwn(sheet.ownerNode.dataset, "ldDisplay")
+    ) {
+      continue;
+    }
     const layer = sheetLayer(sheet);
     if (layer) {
-      return layer;
+      fallback = layer;
+      break;
     }
   }
+  if (queries.size) {
+    watchLayerChanges(new WeakRef(root), queries);
+  }
   return fallback;
+}
+
+function watchLayerChanges(
+  ref: WeakRef<Document | ShadowRoot>,
+  queries: Map<string, MediaQueryList>
+) {
+  const controller = new AbortController();
+  const refresh = () => {
+    controller.abort();
+    const root = ref.deref();
+    const style = root?.querySelector<HTMLStyleElement>(
+      "style[data-ld-display]"
+    );
+    if (root && style) {
+      placeDisplay(root, style);
+    }
+  };
+  for (const query of queries.values()) {
+    query.addEventListener("change", refresh, { signal: controller.signal });
+  }
 }
 
 export function ensureDisplay(node: HTMLSpanElement | null) {
@@ -60,9 +100,17 @@ export function ensureDisplay(node: HTMLSpanElement | null) {
   getComputedStyle(node).getPropertyValue("display");
   const style = node.ownerDocument.createElement("style");
   style.dataset.ldDisplay = "";
+  placeDisplay(root, style);
+}
+
+function placeDisplay(root: Document | ShadowRoot, style: HTMLStyleElement) {
   style.textContent = `@layer ${findLowestLayer(root)} {
   :where(span[aria-hidden="true"][class^="ld2-"]) { display: inline-flex; }
 }`;
+  if (style.parentNode) {
+    return;
+  }
+  const target = "head" in root ? root.head : root;
   const last = Array.from(
     root.styleSheets,
     (sheet) => sheet.ownerNode
