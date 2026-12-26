@@ -1,7 +1,21 @@
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as masks from "../../artwork/masks.ts";
 import { measure } from "./fixture.mjs";
+
+test("the package ships each pixel mask in a separate module", () => {
+  const dist = new URL("../../dist/", import.meta.url);
+  const modules = readdirSync(dist)
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => readFileSync(new URL(file, dist), "utf8"));
+  const owners = Object.entries(masks).map(([name, { data }]) => {
+    const matches = modules.filter((source) => source.includes(data));
+    assert.equal(matches.length, 1, name);
+    return matches[0];
+  });
+  assert.equal(new Set(owners).size, owners.length);
+});
 
 const frameCounts = Object.fromEntries(
   Object.entries(masks).map(([name, mask]) => [name, mask.count])
