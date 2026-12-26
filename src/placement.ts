@@ -8,6 +8,10 @@ function findLowestLayer(root: Document | ShadowRoot): string {
         [name] = rule.nameList;
       } else if (rule instanceof CSSLayerBlockRule) {
         ({ name } = rule);
+        if (name) {
+          const nested = firstLayer(rule.cssRules);
+          return nested ? `${name}.${nested}` : name;
+        }
       } else if (rule instanceof CSSImportRule) {
         name = rule.layerName ?? sheetLayer(rule.styleSheet);
       } else if (
@@ -61,7 +65,7 @@ export function ensureDisplay(node: HTMLSpanElement | null) {
   const style = node.ownerDocument.createElement("style");
   style.dataset.ldDisplay = "";
   style.textContent = `@layer ${findLowestLayer(root)} {
-  :where(span[aria-hidden="true"][class^="ld2-"]) { display: inline-flex; }
+  span:where([aria-hidden="true"][class^="ld2-"]) { display: inline-flex; }
 }`;
   const last = Array.from(
     root.styleSheets,
