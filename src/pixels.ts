@@ -87,7 +87,8 @@ export function pixelCss(
   forced-color-adjust: preserve-parent-color;
   height: 100%;
   image-rendering: pixelated;
-  mask: url("data:image/png;base64,${data}") 0 0 / var(--ld-frame) calc(var(--ld-frame) * ${count}) no-repeat;
+  mask: url("data:image/png;base64,${data}") 0 0 no-repeat;
+  mask-size: var(--ld-frame) calc(var(--ld-frame) * ${count});
   ${animation(name, `ld2-${name}-advance`, `steps(${count}, jump-none)`)}
   animation-delay: ${beatDelay()};
 }
