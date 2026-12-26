@@ -51,6 +51,12 @@ function build(framework: Framework) {
     const { name, slug } = item;
     const filename = `${name}.${framework}`;
     write(`${framework}/${filename}`, component(item, framework));
+    if (framework !== "astro") {
+      write(
+        `${framework}/${filename}.d.ts`,
+        `export { ${name} as default } from "loading-dev/${framework}";`
+      );
+    }
     imports.push(`import ${name} from "./${filename}";`);
     registry.push(`  "${slug}": ${name},`);
     signatures.push(`  "${slug}": typeof ${name};`);
