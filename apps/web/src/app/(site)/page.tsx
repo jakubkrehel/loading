@@ -1,5 +1,6 @@
 "use client";
 
+import { PLAY_STATE_VAR } from "loading-dev";
 import { useState } from "react";
 import InstallCommand from "@/components/home/install-command";
 import SpinnerCard from "@/components/home/spinner-card";
@@ -10,6 +11,39 @@ import IconButton from "@/components/ui/icon-button";
 import PageHeader from "@/components/ui/page-header";
 import { SPINNER_GROUPS } from "@/lib/catalog";
 import { SITE_DESCRIPTION } from "@/lib/constants";
+
+function observePreviews(groups: HTMLDivElement | null) {
+  if (!groups || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+
+  const cards = groups.querySelectorAll("a");
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (target instanceof HTMLAnchorElement) {
+          target.style.setProperty(
+            PLAY_STATE_VAR,
+            isIntersecting ? null : "paused"
+          );
+        }
+      }
+    },
+    { rootMargin: "200px 0px" }
+  );
+
+  for (const card of cards) {
+    observer.observe(card);
+  }
+
+  return () => {
+    observer.disconnect();
+    observer.takeRecords();
+    for (const card of cards) {
+      card.style.removeProperty(PLAY_STATE_VAR);
+    }
+  };
+}
 
 function GridIcon() {
   return (
@@ -61,7 +95,7 @@ export default function Home() {
         }
       />
       <InstallCommand />
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col gap-10" ref={observePreviews}>
         {SPINNER_GROUPS.map(({ items, label }, index) => (
           <section className="flex flex-col gap-3" key={label}>
             <div className="flex items-center justify-between">
