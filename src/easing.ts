@@ -1,4 +1,9 @@
-import { animation, type SpinnerName } from "./motion";
+import {
+  animation,
+  CYCLES_PER_ITERATION,
+  iteration,
+  type SpinnerName,
+} from "./motion";
 import { DEFAULT_EASING, type Easing } from "./options";
 
 export type { EasingProps } from "./options";
@@ -16,6 +21,22 @@ export function spinClass(
 const ROTATE = `to {
     transform: rotate(360deg);
   }`;
+
+function turnsCss(name: SpinnerName): string {
+  const spin = `.ld2-${name}-spin`;
+  return `
+${spin}:where(:not(${spin}-ease-in-out, ${spin}-stacked)) {
+  animation-name: ld2-${name}-turns;
+  animation-duration: ${iteration(name)};
+}
+
+@keyframes ld2-${name}-turns {
+  to {
+    transform: rotate(${CYCLES_PER_ITERATION}turn);
+  }
+}
+`;
+}
 
 export function rotationCss(name: SpinnerName, turn = ROTATE): string {
   return `
@@ -37,5 +58,5 @@ export function rotationCss(name: SpinnerName, turn = ROTATE): string {
 @keyframes ld2-${name}-rotate {
   ${turn}
 }
-`;
+${turn === ROTATE ? turnsCss(name) : ""}`;
 }

@@ -37,7 +37,7 @@ test("all loaders stay inline in a paragraph and respect layered utilities", () 
 });
 
 test("fading trails reach peak brightness on each beat", () => {
-  const latePeaks = measure(() =>
+  const latePeaks = measure((_spinner, _data, motion) =>
     Array.from(document.querySelectorAll("p")).flatMap((p) => {
       const animations = p.firstElementChild.getAnimations({ subtree: true });
       if (!animations[0]?.animationName.endsWith("-fade")) {
@@ -46,8 +46,7 @@ test("fading trails reach peak brightness on each beat", () => {
       return animations.flatMap((a) => {
         const cell = a.effect.target;
         const step = Number(cell.style.getPropertyValue("--ld-step"));
-        a.currentTime =
-          (a.effect.getTiming().duration * step) / animations.length;
+        a.currentTime = (motion[p.id] * step) / animations.length;
         return Number(getComputedStyle(cell).opacity) > 0.999
           ? []
           : [{ name: p.id, step }];
@@ -55,6 +54,63 @@ test("fading trails reach peak brightness on each beat", () => {
     })
   );
   assert.deepEqual(latePeaks, []);
+});
+
+test("fades and linear rotations end one iteration in 100 cycles", () => {
+  const rare = measure((spinner, _data, motion) =>
+    Object.keys(motion).filter((name) => {
+      const { animations, seek } = spinner(name);
+      function iterations(cycles) {
+        seek(cycles);
+        return animations.map(
+          ({ effect }) => effect.getComputedTiming().currentIteration
+        );
+      }
+      const start = iterations(0);
+      return iterations(100).some((end, i) => end - start[i] === 1);
+    })
+  );
+  assert.deepEqual(rare, [
+    "arc",
+    "atom",
+    "chevrons",
+    "circular-dots",
+    "classic",
+    "classic-v2",
+    "clock",
+    "comet",
+    "dual",
+    "loading",
+    "orbit",
+    "radar",
+    "ring",
+    "snake",
+    "swirl",
+  ]);
+});
+
+test("every cycle looks like the first, also where an iteration wraps", () => {
+  const drifting = measure((spinner, _data, motion) =>
+    Object.keys(motion).filter((name) => {
+      const { animations, seek } = spinner(name);
+      function look(cycles) {
+        seek(cycles);
+        return animations.flatMap(({ effect }) => {
+          const { opacity, transform } = getComputedStyle(effect.target);
+          return `${opacity} ${transform}`.match(/-?\d[\d.e-]*/g).map(Number);
+        });
+      }
+      return [0.01, 0.13, 0.37, 0.61, 0.89, 0.99].some((phase) => {
+        const first = look(phase);
+        return [2, 50, 98, 100, 102].some((cycle) =>
+          look(cycle + phase).some(
+            (value, i) => Math.abs(value - first[i]) > 0.001
+          )
+        );
+      });
+    })
+  );
+  assert.deepEqual(drifting, []);
 });
 
 if (process.env.AGENT_BROWSER_ARGS?.includes("--force-high-contrast")) {

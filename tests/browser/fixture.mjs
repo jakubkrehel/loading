@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import { after, before } from "node:test";
-import { SPINNERS } from "loading-dev";
+import { SPINNER_MOTION, SPINNERS } from "loading-dev";
 import { createElement as element } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -50,7 +50,7 @@ function render(children) {
   );
 }
 
-function inspect(markup, probe, data) {
+function inspect(markup, probe, data, motion) {
   document.open();
   document.write(markup);
   document.close();
@@ -66,7 +66,7 @@ function inspect(markup, probe, data) {
     const cells = [...drawing.children];
     function seek(phase) {
       for (const animation of animations) {
-        animation.currentTime = animation.effect.getTiming().duration * phase;
+        animation.currentTime = motion[name] * phase;
       }
     }
     function levels(phase) {
@@ -75,11 +75,11 @@ function inspect(markup, probe, data) {
     }
     return { root, drawing, animations, cells, seek, levels };
   }
-  return probe(spinner, data);
+  return probe(spinner, data, motion);
 }
 
 export function measure(probe, data, markup = catalog) {
-  const script = `(${inspect})(${JSON.stringify(markup)}, ${probe}, ${JSON.stringify(data)})`;
+  const script = `(${inspect})(${JSON.stringify(markup)}, ${probe}, ${JSON.stringify(data)}, ${JSON.stringify(SPINNER_MOTION)})`;
   return JSON.parse(browser(["eval", "--stdin"], script));
 }
 
