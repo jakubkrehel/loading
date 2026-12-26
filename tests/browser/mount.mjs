@@ -85,6 +85,10 @@ test("a class in the reset layer can still hide a spinner", () => {
   checkRestyles(`@layer reset { span { display: inline } ${unlayered} }`);
 });
 
+test("a nested utility layer can hide a spinner", () => {
+  checkRestyles(`@layer components { @layer utilities { ${unlayered} } }`);
+});
+
 test("the first spinner of a type leaves a page without layers alone", () => {
   checkRestyles(unlayered);
 });

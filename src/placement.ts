@@ -8,6 +8,10 @@ function findLowestLayer(root: Document | ShadowRoot): string {
         [name] = rule.nameList;
       } else if (rule instanceof CSSLayerBlockRule) {
         ({ name } = rule);
+        if (name) {
+          const nested = firstLayer(rule.cssRules);
+          return nested ? `${name}.${nested}` : name;
+        }
       } else if (rule instanceof CSSImportRule) {
         name = rule.layerName ?? sheetLayer(rule.styleSheet);
       } else if (
