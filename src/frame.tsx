@@ -65,6 +65,16 @@ function spinnerStyles(name: SpinnerName, css: string, inlineDisplay: boolean) {
 const renderStyles =
   typeof window === "undefined" ? cache(spinnerStyles) : spinnerStyles;
 
+function spinnerArtwork<Args extends unknown[]>(
+  artwork: (...args: Args) => ReactNode,
+  ...args: Args
+) {
+  return artwork(...args);
+}
+
+const renderStaticArtwork =
+  typeof window === "undefined" ? cache(spinnerArtwork) : null;
+
 export function renderSpinner<Args extends unknown[]>(
   { artwork, name, css }: SpinnerDrawing<Args>,
   props: SpinnerProps,
@@ -78,7 +88,9 @@ export function renderSpinner<Args extends unknown[]>(
         {...spinnerRoot(name, props)}
         ref={inlineDisplay ? undefined : ensureDisplay}
       >
-        {artwork(...args)}
+        {renderStaticArtwork && args.length === 0
+          ? renderStaticArtwork(artwork, ...args)
+          : artwork(...args)}
       </span>
     </>
   );
