@@ -77,6 +77,14 @@ test("the first spinner of a type leaves a page with layers alone", () => {
   checkRestyles(layered);
 });
 
+test("spinner display survives a span reset in the first layer", () => {
+  checkRestyles(`${layered} @layer reset { span { display: inline } }`);
+});
+
+test("a class in the reset layer can still hide a spinner", () => {
+  checkRestyles(`@layer reset { span { display: inline } ${unlayered} }`);
+});
+
 test("the first spinner of a type leaves a page without layers alone", () => {
   checkRestyles(unlayered);
 });

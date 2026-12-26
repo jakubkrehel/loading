@@ -61,7 +61,7 @@ export function ensureDisplay(node: HTMLSpanElement | null) {
   const style = node.ownerDocument.createElement("style");
   style.dataset.ldDisplay = "";
   style.textContent = `@layer ${findLowestLayer(root)} {
-  :where(span[aria-hidden="true"][class^="ld2-"]) { display: inline-flex; }
+  span:where([aria-hidden="true"][class^="ld2-"]) { display: inline-flex; }
 }`;
   const last = Array.from(
     root.styleSheets,
