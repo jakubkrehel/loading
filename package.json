@@ -39,9 +39,18 @@
       "svelte": "./dist/svelte/index.ts",
       "default": "./dist/svelte/index.ts"
     },
+    "./svelte/*": {
+      "types": "./dist/svelte/*.svelte.d.ts",
+      "svelte": "./dist/svelte/*.svelte",
+      "default": "./dist/svelte/*.svelte"
+    },
     "./vue": {
       "types": "./dist/vue/index.d.ts",
       "default": "./dist/vue/index.ts"
+    },
+    "./vue/*": {
+      "types": "./dist/vue/*.vue.d.ts",
+      "default": "./dist/vue/*.vue"
     }
   },
   "main": "./dist/index.js",

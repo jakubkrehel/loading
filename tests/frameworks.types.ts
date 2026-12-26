@@ -1,7 +1,9 @@
 import type { SPINNERS as ReactSpinners, SpinnerName } from "loading-dev";
 import type { SPINNERS as AstroSpinners } from "loading-dev/astro";
 import type { SPINNERS as SvelteSpinners } from "loading-dev/svelte";
+import type SvelteArc from "loading-dev/svelte/Arc";
 import type { SPINNERS as VueSpinners } from "loading-dev/vue";
+import type VueArc from "loading-dev/vue/Arc";
 import type { ComponentProps } from "svelte";
 import { expectTypeOf } from "vitest";
 import type { PublicProps } from "vue";
@@ -14,6 +16,9 @@ expectTypeOf<Record<never, never>>().not.toExtend<
   ReturnType<Bindings["spin"]>
 >();
 expectTypeOf<{ "data-ld-fill": string }>().not.toExtend<Bindings["mask"]>();
+
+expectTypeOf<typeof VueArc>().toEqualTypeOf<typeof VueSpinners.arc>();
+expectTypeOf<typeof SvelteArc>().toEqualTypeOf<typeof SvelteSpinners.arc>();
 
 type Expected = {
   [S in SpinnerName]: Omit<
