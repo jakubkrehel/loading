@@ -61,6 +61,16 @@ export default defineConfig({
   overrides: [
     {
       files: [
+        "tests/browser.mjs",
+        "tests/browser/frameworks.mjs",
+        "tests/browser/grids.mjs",
+        "tests/browser/mount.mjs",
+        "tests/browser/pixels.mjs",
+      ],
+      rules: { "landmines/no-cold-start-in-test": "off" },
+    },
+    {
+      files: [
         "src/**",
         "tests/**",
         "examples/**",
