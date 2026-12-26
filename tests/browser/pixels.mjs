@@ -6,6 +6,18 @@ import { measure } from "./fixture.mjs";
 const frameCounts = Object.fromEntries(
   Object.entries(masks).map(([name, mask]) => [name, mask.count])
 );
+
+test("each pixel mask image is available before resolving CSS variables", () => {
+  const images = measure(
+    () =>
+      Array.from(document.styleSheets)
+        .flatMap((sheet) => Array.from(sheet.cssRules))
+        .filter((rule) => rule.style?.maskImage?.includes("data:image/png"))
+        .length
+  );
+  assert.equal(images, Object.keys(frameCounts).length);
+});
+
 test("each pixel spinner advances exactly one mask frame per step", () => {
   const misplacedFrames = measure(
     (spinner, counts) =>
