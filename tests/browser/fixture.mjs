@@ -1,4 +1,7 @@
 import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { resolve } from "node:path";
 import { after, before } from "node:test";
 import { SPINNERS } from "loading-dev";
 import { createElement as element } from "react";
@@ -78,6 +81,23 @@ function inspect(markup, probe, data) {
 export function measure(probe, data, markup = catalog) {
   const script = `(${inspect})(${JSON.stringify(markup)}, ${probe}, ${JSON.stringify(data)})`;
   return JSON.parse(browser(["eval", "--stdin"], script));
+}
+
+export function restyles(probe, data, markup) {
+  const root = mkdtempSync(resolve(tmpdir(), "loading-trace-"));
+  const trace = resolve(root, "trace.json");
+  try {
+    browser(["profiler", "start", "--categories", "devtools.timeline"]);
+    const result = measure(probe, data, markup);
+    browser(["profiler", "stop", trace]);
+    const counts = JSON.parse(readFileSync(trace, "utf8"))
+      .traceEvents.filter(({ name }) => name === "UpdateLayoutTree")
+      .sort((a, b) => a.ts - b.ts)
+      .map(({ args }) => args.elementCount);
+    return { result, counts };
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 }
 
 export function opacityFrames(name, count) {
