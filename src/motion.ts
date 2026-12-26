@@ -87,6 +87,12 @@ export function duration(name: SpinnerName): string {
   return `var(${DURATION_VAR}, ${SPINNER_MOTION[name]}ms)`;
 }
 
+export const CYCLES_PER_ITERATION = 100;
+
+export function iteration(name: SpinnerName): string {
+  return `calc(${duration(name)} * ${CYCLES_PER_ITERATION})`;
+}
+
 export function stagger(name: SpinnerName, count: number): string {
   return `calc(${duration(name)} * (var(${STEP_VAR}) - ${count}) / ${count})`;
 }

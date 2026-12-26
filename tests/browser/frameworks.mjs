@@ -114,6 +114,7 @@ function motion() {
           animation.playState,
           duration,
           Math.round(delay * 1000) / 1000,
+          getComputedStyle(animation.effect.target).animationTimingFunction,
         ];
       });
     return { width, height, animations };
