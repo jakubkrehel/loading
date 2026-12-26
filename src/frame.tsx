@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, cache, type ReactNode } from "react";
 import { motionOffsetY, opticalScale } from "./geometry";
 import { SIZE, SIZE_VAR, type SpinnerName, STEP_VAR } from "./motion";
 import { type PixelMask, pixelCss } from "./pixels";
@@ -54,6 +54,17 @@ ${css}
 `;
 }
 
+function spinnerStyles(name: SpinnerName, css: string, inlineDisplay: boolean) {
+  return (
+    <style href={`ld2-${name}`} precedence="loading-dev">
+      {frameCss(name, css, inlineDisplay)}
+    </style>
+  );
+}
+
+const renderStyles =
+  typeof window === "undefined" ? cache(spinnerStyles) : spinnerStyles;
+
 export function renderSpinner<Args extends unknown[]>(
   { artwork, name, css }: SpinnerDrawing<Args>,
   props: SpinnerProps,
@@ -62,9 +73,7 @@ export function renderSpinner<Args extends unknown[]>(
   const inlineDisplay = typeof CSSLayerBlockRule === "undefined";
   return (
     <>
-      <style href={`ld2-${name}`} precedence="loading-dev">
-        {frameCss(name, css, inlineDisplay)}
-      </style>
+      {renderStyles(name, css, inlineDisplay)}
       <span
         {...spinnerRoot(name, props)}
         ref={inlineDisplay ? undefined : ensureDisplay}
