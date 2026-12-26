@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { SPINNERS } from "loading-dev";
 import "./browser/frameworks.mjs";
 import "./browser/grids.mjs";
+import "./browser/mount.mjs";
 import "./browser/pixels.mjs";
 import {
   measure,

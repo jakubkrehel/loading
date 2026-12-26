@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { motionOffsetY, opticalScale } from "./geometry";
 import { SIZE, SIZE_VAR, type SpinnerName, STEP_VAR } from "./motion";
 import { type PixelMask, pixelCss } from "./pixels";
+import { ensureDisplay } from "./placement";
 import type { SquarePattern } from "./squares";
 import { spinnerStyle } from "./style";
 import type { SpinnerProps } from "./types";
@@ -12,12 +13,19 @@ export interface SpinnerDrawing<Args extends unknown[] = []> {
   name: SpinnerName;
 }
 
-export function frameCss(name: SpinnerName, css: string) {
+export function frameCss(
+  name: SpinnerName,
+  css: string,
+  includeDisplay = true
+) {
   const offset = motionOffsetY(name);
-  return `
-@layer base {
+  const display = includeDisplay
+    ? `@layer base {
   :where(.ld2-${name}) { display: inline-flex; }
-}
+}`
+    : "";
+  return `
+${display}
 .ld2-${name} {
   --ld-drawing-size: calc(${SIZE} * ${opticalScale(name)});
   flex: none;
@@ -51,12 +59,18 @@ export function renderSpinner<Args extends unknown[]>(
   props: SpinnerProps,
   ...args: Args
 ) {
+  const inlineDisplay = typeof CSSLayerBlockRule === "undefined";
   return (
     <>
       <style href={`ld2-${name}`} precedence="loading-dev">
-        {frameCss(name, css)}
+        {frameCss(name, css, inlineDisplay)}
       </style>
-      <span {...spinnerRoot(name, props)}>{artwork(...args)}</span>
+      <span
+        {...spinnerRoot(name, props)}
+        ref={inlineDisplay ? undefined : ensureDisplay}
+      >
+        {artwork(...args)}
+      </span>
     </>
   );
 }
