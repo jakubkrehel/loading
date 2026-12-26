@@ -96,3 +96,13 @@ test("styles that load after a spinner keep their own layer order", () => {
 test("an app without a base layer can still hide a spinner", () => {
   checkRestyles(layered.replaceAll("base", "theme"));
 });
+
+test("a spinner respects layers inside active media and support queries", () => {
+  checkRestyles(`
+    @media print { @layer paper; }
+    @supports (display: unknown) { @layer missing; }
+    @media screen {
+      @supports (display: grid) { ${layered} }
+    }
+  `);
+});
