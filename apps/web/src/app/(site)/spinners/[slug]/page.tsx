@@ -30,6 +30,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const item = getSpinner(slug);
   return {
+    alternates: item ? { canonical: item.href } : null,
     description: item?.description ?? SITE_DESCRIPTION,
     title: item?.name ?? "Spinners",
   };

@@ -10,7 +10,7 @@ import Heading from "@/components/ui/heading";
 import IconButton from "@/components/ui/icon-button";
 import PageHeader from "@/components/ui/page-header";
 import { SPINNER_GROUPS } from "@/lib/catalog";
-import { SITE_DESCRIPTION } from "@/lib/constants";
+import { DOMAIN, SITE_DESCRIPTION } from "@/lib/constants";
 
 function observePreviews(groups: HTMLDivElement | null) {
   if (!groups || typeof IntersectionObserver === "undefined") {
@@ -83,6 +83,7 @@ export default function Home() {
 
   return (
     <div className="@container flex flex-col gap-6">
+      <link href={DOMAIN} rel="canonical" />
       <CardGridDefinitions />
       <PageHeader
         description={SITE_DESCRIPTION}
