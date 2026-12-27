@@ -1,0 +1,114 @@
+body {
+  padding: 3rem 1.5rem;
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: light-dark(#111111, #ededed);
+  color-scheme: light dark;
+  background: light-dark(#ffffff, #111111);
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+h2 {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+section p {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  opacity: 0.6;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.cell {
+  display: grid;
+  gap: 0.625rem;
+  justify-items: center;
+}
+
+.label {
+  font-size: 0.75rem;
+  opacity: 0.6;
+}
+
+.example {
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.intro {
+  margin: 0 0 3rem;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.inherited-color {
+  color: #e5484d;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 6rem);
+}
+
+.preview {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.slow {
+  --ld-duration: 3s;
+}
+
+.gallery button {
+  padding: 0;
+  font: inherit;
+  font-size: 0.875rem;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  opacity: 0.6;
+}
+
+@supports (font-family: ui-sans-serif) {
+  body {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@supports (text-wrap: balance) {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@supports (text-wrap: pretty) {
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}

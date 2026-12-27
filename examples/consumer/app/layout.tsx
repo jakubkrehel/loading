@@ -1,3 +1,4 @@
+import "./styles.css";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
@@ -17,18 +18,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body
-        style={{
-          background: "light-dark(#ffffff, #111111)",
-          color: "light-dark(#111111, #ededed)",
-          colorScheme: "light dark",
-          fontFamily: "ui-sans-serif, system-ui, sans-serif",
-          margin: 0,
-          padding: "3rem 1.5rem",
-        }}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

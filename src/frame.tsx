@@ -13,6 +13,10 @@ export interface SpinnerDrawing<Args extends unknown[] = []> {
   name: SpinnerName;
 }
 
+function drawingClass(name: SpinnerName) {
+  return `ld2-${name}-drawing`;
+}
+
 export function frameCss(
   name: SpinnerName,
   css: string,
@@ -36,7 +40,7 @@ ${display}
   width: ${SIZE};
   height: ${SIZE};
 }
-.ld2-${name}-drawing {
+.${drawingClass(name)} {
   ${SIZE_VAR}: var(--ld-drawing-size);
   flex: none;
   width: ${SIZE};
@@ -45,7 +49,7 @@ ${display}
 }
 ${css}
 @media (prefers-reduced-motion: reduce) {
-  ${offset ? `.ld2-${name}-drawing { translate: none; }` : ""}
+  ${offset ? `.${drawingClass(name)} { translate: none; }` : ""}
   .ld2-${name},
   .ld2-${name} * {
     animation: none;
@@ -123,7 +127,7 @@ export function pixelDrawing(
     css: pixelCss(name, mask),
     artwork() {
       return (
-        <span className={`ld2-${name}-drawing`}>
+        <span className={drawingClass(name)}>
           <span />
         </span>
       );
@@ -141,7 +145,7 @@ export function squareDrawing({
     css,
     artwork() {
       return (
-        <span className={`ld2-${name}-drawing`}>
+        <span className={drawingClass(name)}>
           {rows.map((row, y) =>
             row.map((beat, x) =>
               beat === null ? null : (

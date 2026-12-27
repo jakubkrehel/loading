@@ -71,7 +71,7 @@ import {
   Vortex,
   Wave,
 } from "loading-dev";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 const ENTRIES = Object.entries({
   arc: Arc,
@@ -163,54 +163,23 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section style={{ marginBottom: "3rem" }}>
-      <h2
-        className="text-balance"
-        style={{
-          fontSize: "0.875rem",
-          fontWeight: 600,
-          margin: "0 0 0.25rem",
-          textWrap: "balance",
-        }}
-      >
-        {title}
-      </h2>
-      <p
-        className="text-pretty"
-        style={{
-          fontSize: "0.8125rem",
-          margin: "0 0 1rem",
-          opacity: 0.6,
-          textWrap: "pretty",
-        }}
-      >
-        {note}
-      </p>
+    <section>
+      <h2 className="text-balance">{title}</h2>
+      <p className="text-pretty">{note}</p>
       {children}
     </section>
   );
 }
 
 function Row({ children }: { children: ReactNode }) {
-  return (
-    <div
-      style={{
-        alignItems: "center",
-        display: "flex",
-        flexWrap: "wrap",
-        gap: "2.5rem",
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <div className="row">{children}</div>;
 }
 
 function Cell({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div style={{ display: "grid", gap: "0.625rem", justifyItems: "center" }}>
+    <div className="cell">
       {children}
-      <code style={{ fontSize: "0.75rem", opacity: 0.6 }}>{label}</code>
+      <code className="label">{label}</code>
     </div>
   );
 }
@@ -219,19 +188,9 @@ export default async function Page() {
   const version = await installedVersion();
 
   return (
-    <main style={{ margin: "0 auto", maxWidth: "48rem" }}>
-      <h1 style={{ fontSize: "1.25rem", margin: "0 0 0.5rem" }}>
-        Published package check
-      </h1>
-      <p
-        className="text-pretty"
-        style={{
-          fontSize: "0.875rem",
-          margin: "0 0 3rem",
-          opacity: 0.7,
-          textWrap: "pretty",
-        }}
-      >
+    <main className="example">
+      <h1>Published package check</h1>
+      <p className="intro text-pretty">
         Rendering <code>loading-dev@{version}</code> installed from the npm
         registry — not the workspace copy. This page is a Server Component, so
         it also exercises the &ldquo;works in Server Components&rdquo; claim.
@@ -267,7 +226,7 @@ export default async function Page() {
         note="Spinners use currentColor, so they should pick up the parent's text colour."
         title="Colour inheritance"
       >
-        <div style={{ color: "#e5484d" }}>
+        <div className="inherited-color">
           <Row>
             {ENTRIES.map(([name, Component]) => (
               <Cell key={name} label={name}>
@@ -282,7 +241,7 @@ export default async function Page() {
         note="--ld-duration is set to 3s on the wrapper; every spinner should visibly slow down."
         title="Motion contract"
       >
-        <div style={{ "--ld-duration": "3s" } as CSSProperties}>
+        <div className="slow">
           <Row>
             {ENTRIES.map(([name, Component]) => (
               <Cell key={name} label={name}>
@@ -299,7 +258,7 @@ export default async function Page() {
       >
         <Row>
           {Object.entries(SPINNER_MOTION).map(([name, ms]) => (
-            <code key={name} style={{ fontSize: "0.75rem", opacity: 0.6 }}>
+            <code className="label" key={name}>
               {name}: {ms}ms
             </code>
           ))}
