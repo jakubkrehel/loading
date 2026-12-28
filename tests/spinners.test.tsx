@@ -1,8 +1,11 @@
+import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { SPINNERS } from "../src";
+import { SPINNER_OPTIONS, SPINNERS, type SpinnerName } from "../src";
 
 describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
+  const options = SPINNER_OPTIONS[name as SpinnerName] ?? [];
+
   it("renders decoratively without overriding inherited appearance or motion", () => {
     const html = renderToStaticMarkup(<Spinner />);
 
@@ -13,6 +16,8 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
     expect(html).not.toContain("--ld-duration:");
     expect(html).not.toContain("--ld-play-state:");
     expect(html).toContain("currentColor");
+    expect(html).toContain(`class="ld2-${name}-drawing"`);
+    expect(html).not.toMatch(/undefined|NaN|\[object Object\]/);
   });
 
   it("applies explicit appearance and motion props to the root", () => {
@@ -30,6 +35,10 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
     expect(html).toContain(
       'style="--ld-size:32px;color:rebeccapurple;--ld-duration:1500ms;--ld-play-state:paused"'
     );
+
+    const running = renderToStaticMarkup(<Spinner playState="running" />);
+
+    expect(running).toContain("--ld-play-state:running");
   });
 
   it("sizes the artwork independently of the requested square", () => {
@@ -73,5 +82,24 @@ describe.each(Object.entries(SPINNERS))("%s", (name, Spinner) => {
     expect(html.split("<style ")).toHaveLength(2);
     expect(html).toContain(`data-href="ld2-${name}"`);
     expect(html.split(`class="ld2-${name}"`)).toHaveLength(3);
+  });
+
+  it("changes markup for every declared option value", () => {
+    const baseline = renderToStaticMarkup(<Spinner />);
+
+    for (const { prop, values } of options) {
+      expect(
+        renderToStaticMarkup(createElement(Spinner, { [prop]: values[0] }))
+      ).toBe(baseline);
+
+      for (const value of values.slice(1)) {
+        const html = renderToStaticMarkup(
+          createElement(Spinner, { [prop]: value })
+        );
+
+        expect(html).not.toBe(baseline);
+        expect(html).not.toMatch(/undefined|NaN|\[object Object\]/);
+      }
+    }
   });
 });
