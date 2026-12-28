@@ -71,6 +71,7 @@
     "prepublishOnly": "tsdown",
     "test": "vitest run",
     "test:browser": "pnpm build && node --test tests/browser.mjs",
+    "test:loaders": "vitest run apps/web/src/lib/catalog/index.test.tsx tests/spinners.test.tsx tests/exports.test.tsx",
     "test:watch": "vitest",
     "test:web": "INTERFERE_ENVIRONMENT=preview pnpm build:web && playwright test",
     "typecheck": "pnpm build && tsc --noEmit && pnpm --filter web typecheck"
