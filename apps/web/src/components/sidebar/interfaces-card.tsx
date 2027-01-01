@@ -3,7 +3,8 @@ import { useId } from "react";
 import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
-const INTERFACES_URL = "https://interfaces.dev/?utm_source=loading.dev";
+const INTERFACES_URL =
+  "https://interfaces.dev/skills/better-motion?utm_source=loading.dev&utm_medium=referral&utm_campaign=interfaces-cta&utm_content=card";
 
 export default function InterfacesCard({ className }: { className?: string }) {
   return (

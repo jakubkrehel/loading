@@ -1,4 +1,4 @@
-<a href="https://interfaces.dev/?utm_source=loading.dev">
+<a href="https://interfaces.dev/skills/better-motion?utm_source=loading.dev&utm_medium=referral&utm_campaign=interfaces-cta&utm_content=readme">
   <img
     width="320"
     height="168"
@@ -7,7 +7,7 @@
   >
 </a>
 
-Read more in [Interfaces](https://interfaces.dev/?utm_source=loading.dev), the first design engineering magazine.
+Read more in [Interfaces](https://interfaces.dev/skills/better-motion?utm_source=loading.dev&utm_medium=referral&utm_campaign=interfaces-cta&utm_content=readme), the first design engineering magazine.
 
 # loading-dev
 
